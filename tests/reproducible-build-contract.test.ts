@@ -83,6 +83,18 @@ describe('reproducible build contract', () => {
     expect(dockerfile).not.toContain('@anthropic-ai/claude-agent-sdk');
     expect(dockerfile).not.toContain('@anthropic-ai/claude-code');
     expect(dockerfile).toContain('ARG AGENT_BROWSER_VERSION=latest');
+    expect(dockerfile).toContain(
+      'npm install --prefix /opt/agent-browser --no-save --package-lock=false',
+    );
+    expect(dockerfile).not.toContain(
+      'npm install --no-save --package-lock=false',
+    );
+    expect(dockerfile).toContain(
+      'ln -s /opt/agent-browser/node_modules/.bin/agent-browser /usr/local/bin/agent-browser',
+    );
+    expect(read('container/entrypoint.sh')).toContain(
+      'export PATH="/opt/agent-browser/node_modules/.bin:/app/node_modules/.bin:${PATH}"',
+    );
     expect(dockerfile).toContain('ARG HEADROOM_VERSION=latest');
     expect(dockerfile).toContain('ARG FEISHU_CLI_VERSION=latest');
     expect(dockerfile).toContain('ARG OH_MY_ZSH_REF=master');

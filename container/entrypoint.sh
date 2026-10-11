@@ -28,7 +28,7 @@ miniclaw_source_runtime_env
 
 # Make the Pi runner's local tools (including agent-browser) available to the
 # selected runtime and to commands launched by capability tools.
-export PATH="/app/node_modules/.bin:${PATH}"
+export PATH="/opt/agent-browser/node_modules/.bin:/app/node_modules/.bin:${PATH}"
 
 # Keep the historical config location as a writable compatibility surface for
 # Skills and provider settings; Pi stores its own sessions below this root.

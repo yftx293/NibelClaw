@@ -123,15 +123,16 @@ WORKDIR /app
 COPY agent-runner/package.json agent-runner/package-lock.json ./
 
 # Runtime tools default to their newest npm releases at image-build time. Exact
-# versions remain available as build args for rollback/reproduction. These are
-# deliberately installed without rewriting the committed lockfile.
+# versions remain available as build args for rollback/reproduction. Install
+# tools separately so npm cannot re-resolve the runner's locked Pi peers.
 ARG AGENT_BROWSER_VERSION=latest
 RUN npm ci \
-    && npm install --no-save --package-lock=false \
+    && mkdir -p /opt/agent-browser \
+    && npm install --prefix /opt/agent-browser --no-save --package-lock=false \
       "agent-browser@${AGENT_BROWSER_VERSION}" \
     && npm cache clean --force \
-    && ln -s /app/node_modules/.bin/agent-browser /usr/local/bin/agent-browser \
-    && node -e "const fs=require('node:fs'); for (const p of ['@earendil-works/pi-coding-agent','@tintinweb/pi-subagents','agent-browser']) { const j=JSON.parse(fs.readFileSync('/app/node_modules/'+p+'/package.json','utf8')); console.log(p+' '+j.version); }"
+    && ln -s /opt/agent-browser/node_modules/.bin/agent-browser /usr/local/bin/agent-browser \
+    && node -e "const fs=require('node:fs'); for (const p of ['@earendil-works/pi-coding-agent','@tintinweb/pi-subagents']) { const j=JSON.parse(fs.readFileSync('/app/node_modules/'+p+'/package.json','utf8')); console.log(p+' '+j.version); } const browser=JSON.parse(fs.readFileSync('/opt/agent-browser/node_modules/agent-browser/package.json','utf8')); console.log('agent-browser '+browser.version);"
 
 # Headroom - 工具输出/RAG/日志压缩.
 # 装上 binary 但默认不启用——用户在 /mcp-servers 自行添加才生效, 配置:
@@ -245,7 +246,7 @@ RUN set -eu; \
       printf 'node=%s\n' "$(node --version)"; \
       printf 'npm=%s\n' "$(npm --version)"; \
       printf 'uv=%s\n' "$(uv --version | awk '{print $2}')"; \
-      node -e "const fs=require('node:fs'); for (const p of ['@earendil-works/pi-coding-agent','@tintinweb/pi-subagents','agent-browser']) { const j=JSON.parse(fs.readFileSync('/app/node_modules/'+p+'/package.json','utf8')); console.log(p+'='+j.version); }"; \
+      node -e "const fs=require('node:fs'); for (const p of ['@earendil-works/pi-coding-agent','@tintinweb/pi-subagents']) { const j=JSON.parse(fs.readFileSync('/app/node_modules/'+p+'/package.json','utf8')); console.log(p+'='+j.version); } const browser=JSON.parse(fs.readFileSync('/opt/agent-browser/node_modules/agent-browser/package.json','utf8')); console.log('agent-browser='+browser.version);"; \
       printf 'feishu-cli=%s\n' "$(cat /usr/local/share/feishu-cli-version)"; \
       printf 'headroom=%s\n' "$(python3 -c "from importlib.metadata import version; print(version('headroom-ai'))")"; \
       printf 'chromium=%s\n' "$(chromium --version | awk '{print $2}')"; \
