@@ -16360,16 +16360,14 @@ async function processAgentConversation(
       runtimeAgentId: agentId,
       runtimeAgentKind: agent.kind,
     });
-    const miniclawOwnerProfileEnabled = isMiniclawOwnerProfileRuntimeEligible(
-      {
-        group: effectiveGroup,
-        profile: agentProfile,
-        turnId: lastProcessed.id,
-        isScheduledTask: Boolean(lastProcessed.task_id),
-        runtimeAgentId: agentId,
-        runtimeAgentKind: agent.kind,
-      },
-    );
+    const miniclawOwnerProfileEnabled = isMiniclawOwnerProfileRuntimeEligible({
+      group: effectiveGroup,
+      profile: agentProfile,
+      turnId: lastProcessed.id,
+      isScheduledTask: Boolean(lastProcessed.task_id),
+      runtimeAgentId: agentId,
+      runtimeAgentKind: agent.kind,
+    });
     const containerInput: ContainerInput = {
       prompt,
       sessionId,
@@ -17306,7 +17304,7 @@ async function startMessageLoop(): Promise<void> {
           // already active this IPC path (not the cold-start runContainerAgent
           // path) handles delivery, so it must carry task_id too — otherwise the
           // task's send_message output loses task attribution and the host skips
-          // the notify_channels broadcast (helsome/miniclaw#559).
+          // the notify_channels broadcast.
           const injectionTaskId = extractLastTaskId(messagesToSend);
 
           const sendResult = queue.sendMessage(

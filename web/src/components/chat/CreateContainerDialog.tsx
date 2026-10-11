@@ -624,7 +624,7 @@ export function CreateContainerDialog({
                                   setInitGitUrl(e.target.value);
                                   clearSubmissionErrors();
                                 }}
-                                placeholder="https://github.com/user/repo"
+                                placeholder="https://github.com/yftx293/miniclaw"
                               />
                             </div>
                           )}

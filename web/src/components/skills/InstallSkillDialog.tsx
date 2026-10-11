@@ -477,7 +477,7 @@ export function InstallSkillDialog({
                 type="url"
                 value={gitUrl}
                 onChange={(e) => setGitUrl(e.target.value)}
-                placeholder="https://github.com/owner/repo.git"
+                placeholder="https://github.com/yftx293/miniclaw.git"
                 disabled={isInstalling}
               />
             </div>

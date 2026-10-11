@@ -1,36 +1,38 @@
 # Miniclaw 品牌清理记录
 
-本文记录 Miniclaw 独立品牌清理时发现的旧项目引用、处理范围和有意保留的第三方引用。除本记录的审计词表外，公开项目身份统一使用 Miniclaw 与 `https://github.com/helsome/miniclaw`。
+本文记录 Miniclaw 的项目身份清理范围。项目维护者统一使用 `yftx293`，公开仓库统一使用 `https://github.com/yftx293/miniclaw`。
 
 ## 清理规则
 
-| 旧引用 | 范围 | 处理方式 |
-| --- | --- | --- |
-| `HappyClaw` / `happyclaw` / `HAPPYCLAW` | `src/`、`web/`、`container/`、`scripts/`、`tests/`、`docs/`、Makefile、CI、配置和 prompts | 统一改为 Miniclaw 的品牌、类型名、环境变量、标记和运行时命名 |
-| `riba2534/happyclaw` | 根 `package.json`、`web/package.json`、Agent Runner metadata、README、About/Bug Report、CI 与测试契约 | 改为 `helsome/miniclaw`，并同步 lockfile |
-| `https://happyclaw.cc/` | README、网页元信息和链接 | 移除旧站点链接；项目首页使用 GitHub 仓库 |
-| 旧项目 badges、homepage、bugs、repository URL、author | README、package metadata、网页设置页和诊断页面 | 改为 Miniclaw 仓库、问题反馈地址和维护者 metadata |
-| `happyclaw-bootstrap`、`bootstrap.happyclaw.md`、旧测试文件名 | `src/`、`container/agent-runner/prompts/`、`tests/` | 重命名为 `miniclaw-*`，并同步 import、prompt loader 和测试路径 |
-| `happyclaw-agent`、`happyclaw-backup-*`、旧容器缓存目录 | Makefile、Dockerfile、GitHub Actions、`.gitignore`、脚本 | 改为 `miniclaw-agent`、`miniclaw-backup-*` 和 `miniclaw-*` |
+| 信息                             | 范围                                                    | 处理方式                                                                         |
+| -------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 项目仓库、homepage、bugs、author | 根目录、Web、Agent Runner、Electron 的 package metadata | 仓库改为 `yftx293/miniclaw`，作者改为 `yftx293`                                  |
+| 项目展示与反馈入口               | README、登录页、About、分享卡片、Bug Report、桌面菜单   | 所有项目链接和问题反馈统一指向当前仓库                                           |
+| 其他项目推广和旧 Issue 编号      | About、源码注释、历史清理文档                           | 移除外链与旧作者信息；保留行为说明，不把历史 Issue 编号转移到当前仓库            |
+| Agent 容器镜像                   | Makefile、运行时配置、GitHub Actions、文档、测试        | 统一使用 `ghcr.io/yftx293/miniclaw-agent:latest`；工作流使用 `GITHUB_TOKEN` 发布 |
+| 版权                             | LICENSE、桌面安装包                                     | 增加 `yftx293` 的修改版权信息，保留 MIT 要求的既有版权声明与许可条款             |
 
 ## 兼容性说明
 
-本轮以独立品牌为目标，运行时暴露的项目级名称、MCP namespace、Owner Profile key、输出 marker、容器环境变量和 cookie 名称统一改为 Miniclaw 命名。已有部署如依赖旧的项目级 key 或环境变量，应在升级前按当前文档迁移配置；SQLite 数据和运行时备份仍由现有迁移/恢复流程负责。
+本轮只更新项目身份与镜像发布归属。数据库、工作区、会话、用户资料和 Provider 配置沿用现有迁移与恢复流程。已部署实例可通过 `MINICLAW_CONTAINER_IMAGE` 或 `CONTAINER_IMAGE` 指定镜像。
+
+首次 GitHub Actions 构建完成后，需要在 GitHub Packages 中将镜像设为 Public 才能匿名拉取；使用私有镜像时先登录 `ghcr.io`。镜像尚未发布时可使用 Host 执行模式。
 
 ## 有意保留的外部引用
 
-`riba2534/feishu-cli` 是独立的第三方 Feishu CLI 上游仓库，不是 Miniclaw 的项目身份。Dockerfile、`scripts/install-host-tools.sh` 和相关可复现构建测试保留该上游下载地址，并不作为品牌或 repository metadata 使用。
+第三方工具的安装来源、官方 API、GitHub Actions 依赖、npm lockfile 中的依赖 metadata 和许可声明属于运行或构建依赖，不代表 Miniclaw 的项目归属。将它们指向当前仓库会导致下载失败、功能异常或错误归属，因此保留原始来源。
+
+Git 提交历史沿用已有记录，清理工作区文件不会改写已经发布的历史提交。
 
 ## 验证
 
 清理完成后应检查：
 
 ```bash
-rg -n -i 'happyclaw|happyclaw\.cc|riba2534/happyclaw' \
-  --glob '!docs/miniclaw-migration-cleanup.md' \
-  --glob '!node_modules/**' --glob '!dist/**' --glob '!web/dist/**' .
-
+npm run docs:check
 npm run typecheck
 npm run desktop:typecheck
 npm test -- --run
+npm run build:all
+git diff --check
 ```

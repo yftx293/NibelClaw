@@ -41,7 +41,7 @@ export const AGENT_CAPABILITIES: AgentCapability[] = [
     binary: 'feishu-cli',
     required: false,
     installHint:
-      'See scripts/install-host-tools.sh or: curl -fsSL https://github.com/riba2534/feishu-cli/releases/latest/download/install.sh | sh',
+      'See scripts/install-host-tools.sh: https://github.com/yftx293/miniclaw/blob/main/scripts/install-host-tools.sh',
   },
   {
     name: 'agent-browser',

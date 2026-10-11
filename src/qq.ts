@@ -7,7 +7,7 @@
  * - REST API for sending messages
  * - Message deduplication (LRU 1000 / 30min TTL)
  *
- * Reference: https://github.com/sliverp/qqbot (QQ Bot API v2)
+ * Protocol: QQ Bot API v2
  */
 import crypto from 'crypto';
 import fs from 'node:fs';

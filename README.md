@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/helsome/miniclaw">GitHub</a> ·
+  <a href="https://github.com/yftx293/miniclaw">GitHub</a> ·
   <a href="docs/API.md">API</a> ·
   <a href="docs/ACL-MATRIX.md">权限模型</a> ·
   <a href="SECURITY.md">安全策略</a>
@@ -145,7 +145,7 @@ Web Client / Electron Desktop / Message Channels
 ### 启动 Backend 与 Web Client
 
 ```bash
-git clone https://github.com/helsome/miniclaw.git
+git clone https://github.com/yftx293/miniclaw.git
 cd miniclaw
 
 npm install
@@ -169,7 +169,12 @@ npm run dev:all
 
 首次进入时完成管理员初始化和 Provider 配置即可。Provider/渠道接入步骤现在可以选择“稍后设置”，跳过后仍可进入工作台，之后在设置中补齐模型和渠道配置。
 
-Agent 容器镜像默认使用 `helsome/miniclaw-agent:latest`，可以通过 `MINICLAW_CONTAINER_IMAGE` 或 `CONTAINER_IMAGE` 覆盖。
+Agent 容器镜像默认使用 `ghcr.io/yftx293/miniclaw-agent:latest`，可以通过 `MINICLAW_CONTAINER_IMAGE` 或 `CONTAINER_IMAGE` 覆盖。
+
+镜像由本仓库的 GitHub Actions 构建并发布到 GitHub Container Registry，使用内置的
+`GITHUB_TOKEN`，无需 Docker Hub 凭据。首次发布后，在 GitHub Packages 中将
+`miniclaw-agent` 的可见性设为 Public，才能直接匿名拉取；私有镜像需要先执行
+`docker login ghcr.io`。首次镜像构建完成前，可以使用 Host 执行模式。
 
 ### 启动 Electron Desktop
 
@@ -211,31 +216,31 @@ npm run desktop:package
 
 ## 常用命令
 
-| 命令 | 说明 |
-| --- | --- |
-| `npm run dev:all` | 启动 Backend 与 Vite Web Client |
-| `npm run build:all` | 构建 Backend、Web Client 与 Agent Runner |
-| `npm run typecheck` | 检查 Backend TypeScript |
-| `make typecheck` | 执行 Backend、Web、Agent Runner 的完整类型与文档检查 |
-| `npm test -- --run` | 运行 Vitest 测试 |
-| `npm run desktop:typecheck` | 检查 Electron Main/Preload 类型 |
-| `npm run desktop:build` | 构建 Electron Main/Preload bundle |
-| `npm run desktop:package:dir` | 构建并生成目录形式的桌面应用 |
-| `npm run desktop:package` | 构建并打包桌面应用 |
-| `make backup` | 创建运行时数据备份 |
-| `make restore FILE=...` | 恢复指定备份 |
-| `make status` | 查看 Backend、日志和 Docker 状态 |
-| `make stop` | 停止当前端口上的 Miniclaw 服务 |
+| 命令                          | 说明                                                 |
+| ----------------------------- | ---------------------------------------------------- |
+| `npm run dev:all`             | 启动 Backend 与 Vite Web Client                      |
+| `npm run build:all`           | 构建 Backend、Web Client 与 Agent Runner             |
+| `npm run typecheck`           | 检查 Backend TypeScript                              |
+| `make typecheck`              | 执行 Backend、Web、Agent Runner 的完整类型与文档检查 |
+| `npm test -- --run`           | 运行 Vitest 测试                                     |
+| `npm run desktop:typecheck`   | 检查 Electron Main/Preload 类型                      |
+| `npm run desktop:build`       | 构建 Electron Main/Preload bundle                    |
+| `npm run desktop:package:dir` | 构建并生成目录形式的桌面应用                         |
+| `npm run desktop:package`     | 构建并打包桌面应用                                   |
+| `make backup`                 | 创建运行时数据备份                                   |
+| `make restore FILE=...`       | 恢复指定备份                                         |
+| `make status`                 | 查看 Backend、日志和 Docker 状态                     |
+| `make stop`                   | 停止当前端口上的 Miniclaw 服务                       |
 
 ## 配置入口
 
-| 环境变量 | 用途 | 默认值 |
-| --- | --- | --- |
-| `MINICLAW_SERVER_URL` | Electron 要连接的 Backend 地址 | `http://127.0.0.1:3000` |
-| `MINICLAW_RENDERER_URL` | Electron 要加载的 Renderer 地址，适合本地 Vite 开发 | 与 Server URL 相同 |
-| `MINICLAW_CONTAINER_IMAGE` | Agent Runner 使用的容器镜像 | `helsome/miniclaw-agent:latest` |
-| `CONTAINER_IMAGE` | 容器镜像的兼容覆盖项 | 同上 |
-| `WEB_PORT` | Makefile 启动 Backend 使用的端口 | `3000` |
+| 环境变量                   | 用途                                                | 默认值                                  |
+| -------------------------- | --------------------------------------------------- | --------------------------------------- |
+| `MINICLAW_SERVER_URL`      | Electron 要连接的 Backend 地址                      | `http://127.0.0.1:3000`                 |
+| `MINICLAW_RENDERER_URL`    | Electron 要加载的 Renderer 地址，适合本地 Vite 开发 | 与 Server URL 相同                      |
+| `MINICLAW_CONTAINER_IMAGE` | Agent Runner 使用的容器镜像                         | `ghcr.io/yftx293/miniclaw-agent:latest` |
+| `CONTAINER_IMAGE`          | 容器镜像的兼容覆盖项                                | 同上                                    |
+| `WEB_PORT`                 | Makefile 启动 Backend 使用的端口                    | `3000`                                  |
 
 不要把 API Key、Session Cookie 或其他凭证写入命令行历史、截图或提交到仓库。远程部署时使用 HTTPS/WSS，并为反向代理、Cookie 和访问控制配置独立的安全边界。
 

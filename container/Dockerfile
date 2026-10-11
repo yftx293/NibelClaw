@@ -133,7 +133,7 @@ RUN npm ci \
     && ln -s /app/node_modules/.bin/agent-browser /usr/local/bin/agent-browser \
     && node -e "const fs=require('node:fs'); for (const p of ['@earendil-works/pi-coding-agent','@tintinweb/pi-subagents','agent-browser']) { const j=JSON.parse(fs.readFileSync('/app/node_modules/'+p+'/package.json','utf8')); console.log(p+' '+j.version); }"
 
-# Headroom (https://github.com/chopratejas/headroom) - 工具输出/RAG/日志压缩.
+# Headroom - 工具输出/RAG/日志压缩.
 # 装上 binary 但默认不启用——用户在 /mcp-servers 自行添加才生效, 配置:
 #   { "command": "headroom", "args": ["mcp", "serve"] }
 # 只选 [code,mcp] 两个 extras: [memory] 通过 sentence-transformers 强依赖

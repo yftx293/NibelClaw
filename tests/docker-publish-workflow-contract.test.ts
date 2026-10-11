@@ -40,8 +40,12 @@ describe('Docker image distribution contract', () => {
     expect(workflow).toContain('--tag "${IMAGE_NAME}:latest"');
     expect(workflow).toContain('for attempt in {1..12}');
     expect(workflow).toContain('if [ "$latest_digest" = "$MANIFEST_DIGEST" ]');
-    expect(workflow).toContain('username: ${{ secrets.DOCKERHUB_USERNAME }}');
-    expect(workflow).toContain('password: ${{ secrets.DOCKERHUB_TOKEN }}');
+    expect(workflow).toContain('IMAGE_NAME: ghcr.io/yftx293/miniclaw-agent');
+    expect(workflow).toContain('packages: write');
+    expect(workflow).toContain('registry: ghcr.io');
+    expect(workflow).toContain('username: ${{ github.repository_owner }}');
+    expect(workflow).toContain('password: ${{ secrets.GITHUB_TOKEN }}');
+    expect(workflow).not.toContain('DOCKERHUB_');
     expect(workflow).not.toContain(`${['dckr', 'pat'].join('_')}_`);
     expect(workflow).not.toContain('docker/setup-qemu-action');
 
@@ -63,11 +67,11 @@ describe('Docker image distribution contract', () => {
 
   test('builds only in GitHub Actions and pulls published images at runtime', () => {
     expect(read('src/config.ts')).toContain(
-      "'helsome/miniclaw-agent:latest'",
+      "'ghcr.io/yftx293/miniclaw-agent:latest'",
     );
     const makefile = read('Makefile');
     expect(makefile).toContain(
-      'CONTAINER_IMAGE ?= helsome/miniclaw-agent:latest',
+      'CONTAINER_IMAGE ?= ghcr.io/yftx293/miniclaw-agent:latest',
     );
     expect(makefile).toContain('docker-pull:');
     expect(makefile).toContain('docker pull "$(CONTAINER_IMAGE)"');
