@@ -1,0 +1,507 @@
+{
+  "capturedOn": "2026-10-18",
+  "source": "real frontend + real isolated backend; no response mocks",
+  "frontend": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:3107",
+  "viewport": [
+    1440,
+    960
+  ],
+  "modelConfigured": false,
+  "modelInvoked": false,
+  "channelConnected": false,
+  "screenshots": [
+    {
+      "file": "setup-1440.png",
+      "requestedRoute": "/setup",
+      "role": "anonymous",
+      "actualRoute": "/setup",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "Miniclaw 初始设置",
+        "创建管理员账号"
+      ]
+    },
+    {
+      "file": "provider-onboarding-1440.png",
+      "requestedRoute": "/setup/providers",
+      "role": "admin-unconfigured",
+      "actualRoute": "/setup/providers",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "系统接入初始化",
+        "飞书配置（可选）",
+        "Claude Code 配置（二选一）"
+      ]
+    },
+    {
+      "file": "workbench-1440.png",
+      "requestedRoute": "/chat",
+      "role": "admin",
+      "actualRoute": "/chat",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "开始主会话"
+      ]
+    },
+    {
+      "file": "agents-1440.png",
+      "requestedRoute": "/agent-profiles",
+      "role": "admin",
+      "actualRoute": "/agent-profiles",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "自定义智能体"
+      ]
+    },
+    {
+      "file": "tasks-1440.png",
+      "requestedRoute": "/tasks",
+      "role": "admin",
+      "actualRoute": "/tasks",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "定时任务管理"
+      ]
+    },
+    {
+      "file": "memory-1440.png",
+      "requestedRoute": "/memory",
+      "role": "admin",
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "Workspace Memory",
+        "全部工作区记忆",
+        "选择一条工作区记忆"
+      ]
+    },
+    {
+      "file": "skills-1440.png",
+      "requestedRoute": "/capabilities/skills",
+      "role": "admin",
+      "actualRoute": "/capabilities/skills",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "Skills"
+      ]
+    },
+    {
+      "file": "mcp-1440.png",
+      "requestedRoute": "/capabilities/mcp",
+      "role": "admin",
+      "actualRoute": "/capabilities/mcp",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "MCP 服务器"
+      ]
+    },
+    {
+      "file": "plugins-1440.png",
+      "requestedRoute": "/capabilities/plugins",
+      "role": "admin",
+      "actualRoute": "/capabilities/plugins",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "Claude Code 插件"
+      ]
+    },
+    {
+      "file": "models-1440.png",
+      "requestedRoute": "/settings?tab=claude",
+      "role": "admin",
+      "actualRoute": "/settings?tab=claude",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "模型配置"
+      ]
+    },
+    {
+      "file": "preferences-1440.png",
+      "requestedRoute": "/settings?tab=preferences",
+      "role": "admin",
+      "actualRoute": "/settings?tab=preferences",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "常规"
+      ]
+    },
+    {
+      "file": "usage-1440.png",
+      "requestedRoute": "/usage",
+      "role": "admin",
+      "actualRoute": "/usage",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "用量分析",
+        "还没有智能体用量数据"
+      ]
+    },
+    {
+      "file": "billing-1440.png",
+      "requestedRoute": "/billing",
+      "role": "admin",
+      "actualRoute": "/settings?tab=billing",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "计费管理",
+        "计费设置"
+      ]
+    },
+    {
+      "file": "monitor-1440.png",
+      "requestedRoute": "/monitor",
+      "role": "admin",
+      "actualRoute": "/monitor",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "系统监控",
+        "Anthropic 服务状态",
+        "Docker 镜像"
+      ]
+    },
+    {
+      "file": "users-1440.png",
+      "requestedRoute": "/users",
+      "role": "admin",
+      "actualRoute": "/users",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "用户管理"
+      ]
+    },
+    {
+      "file": "member-workbench-1440.png",
+      "requestedRoute": "/chat",
+      "role": "member-no-admin-permissions",
+      "actualRoute": "/chat",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "开始主会话"
+      ]
+    },
+    {
+      "file": "member-restricted-1440.png",
+      "requestedRoute": "/users",
+      "role": "member-no-admin-permissions",
+      "actualRoute": "/chat",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "开始主会话"
+      ]
+    },
+    {
+      "file": "member-preferences-1440.png",
+      "requestedRoute": "/settings?tab=preferences",
+      "role": "member-no-admin-permissions",
+      "actualRoute": "/settings?tab=preferences",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "常规"
+      ]
+    },
+    {
+      "file": "workbench-390.png",
+      "requestedRoute": "/chat",
+      "role": "admin",
+      "actualRoute": "/chat",
+      "title": "Miniclaw",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "开始主会话"
+      ]
+    },
+    {
+      "file": "preferences-390.png",
+      "requestedRoute": "/settings?tab=preferences",
+      "role": "admin",
+      "actualRoute": "/settings?tab=preferences",
+      "title": "Miniclaw",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "常规"
+      ]
+    },
+    {
+      "file": "login-live-1440.png",
+      "requestedRoute": "/login",
+      "role": "anonymous-initialized",
+      "actualRoute": "/login",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "你的私有AI 智能体平台",
+        "欢迎回来"
+      ]
+    },
+    {
+      "file": "workbench-session-390.png",
+      "requestedRoute": "/chat/main",
+      "role": "admin",
+      "actualRoute": "/chat/main",
+      "title": "Miniclaw",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "Miniclaw",
+        "开始主会话"
+      ]
+    },
+    {
+      "file": "workbench-dark-1440.png",
+      "requestedRoute": "/chat",
+      "role": "admin",
+      "actualRoute": "/chat",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "开始主会话"
+      ]
+    },
+    {
+      "file": "preferences-dark-1440.png",
+      "requestedRoute": "/settings?tab=preferences",
+      "role": "admin",
+      "actualRoute": "/settings?tab=preferences",
+      "title": "Miniclaw",
+      "viewport": [
+        1440,
+        960
+      ],
+      "overflow": false,
+      "missingImages": [],
+      "headings": [
+        "常规"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "method": "GET",
+      "route": "/api/auth/status",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/auth/setup",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "PUT",
+      "route": "/api/config/system",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/auth/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/groups",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/users",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/users",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "operation": "member real login form",
+      "result": "passed"
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/users",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "method": "GET",
+      "route": "/api/config/system",
+      "expected": 403,
+      "actual": 403
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [
+    {
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ],
+  "consoleErrors": [
+    {
+      "route": "/setup",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "route": "/login",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "result": "completed",
+  "supplement": "Four additional real-API screenshots collected after the primary run; same isolated database and session."
+}

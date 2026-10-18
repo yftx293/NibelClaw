@@ -1,0 +1,26 @@
+{
+  "checkedOn": "2026-10-18",
+  "unchanged": true,
+  "paths": [
+    {
+      "path": ".env",
+      "exists": false,
+      "fileCount": 0
+    },
+    {
+      "path": "data/db",
+      "exists": false,
+      "fileCount": 0
+    },
+    {
+      "path": "data/config",
+      "exists": true,
+      "fileCount": 1
+    },
+    {
+      "path": "data/groups",
+      "exists": false,
+      "fileCount": 0
+    }
+  ]
+}

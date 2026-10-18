@@ -14,6 +14,6 @@
 
 已知运行问题：登录请求 `/api/auth/me`、`/api/auth/status`、`/api/auth/register/status` 因代理目标后端未启动返回 500；组件检查页请求 `/favicon.ico` 返回 404。这些是本次基线的实际观察，不是新设计的回归结论。
 
-尚缺真实后端工作台、权限、模型输出、工具执行和 Electron 基线。旧 `docs/design/cobalt/` 与 `docs/screenshots/` 的截图保留作历史参考，不能冒充本次重新采集的业务运行证据。
+以上为规划阶段的最初采集记录。执行第一阶段后已补齐真实隔离后端、管理员/成员权限及桌面深浅/手机基线，共新增 24 张运行截图；详见[环境与验收记录](environment.md)及[运行报告](runtime/report.json)。模型输出、工具执行和 Electron 实际运行仍未验证。旧 `docs/design/cobalt/` 与 `docs/screenshots/` 的截图保留作历史参考，不能冒充本次重新采集的业务运行证据。
 
 本目录不含账号、密钥或认证状态；后续基线截图使用隔离测试数据，不能直接公开含个人会话的截图。
