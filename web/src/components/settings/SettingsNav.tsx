@@ -141,7 +141,7 @@ export function SettingsNav({
     <>
       {sections.map((section, index) => (
         <div key={section.label} className={index > 0 ? 'mt-6' : ''}>
-          <div className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="mb-2 px-3 text-xs font-semibold text-muted-foreground">
             {section.label}
           </div>
           <div className="space-y-1">
@@ -150,12 +150,13 @@ export function SettingsNav({
                 key={item.key}
                 type="button"
                 disabled={disabled(item)}
+                aria-current={activeTab === item.key ? 'page' : undefined}
                 onClick={() => {
                   if (disabled(item)) return;
                   onTabChange(item.key);
                   onOpenChange?.(false);
                 }}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`settings-nav-item flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   activeTab === item.key
                     ? 'bg-brand-50 font-medium text-primary'
                     : disabled(item)
@@ -174,12 +175,13 @@ export function SettingsNav({
         <button
           type="button"
           disabled={mustChangePassword}
+          aria-current={activeTab === aboutItem.key ? 'page' : undefined}
           onClick={() => {
             if (mustChangePassword) return;
             onTabChange(aboutItem.key);
             onOpenChange?.(false);
           }}
-          className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+          className={`settings-nav-item flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
             activeTab === aboutItem.key
               ? 'bg-brand-50 font-medium text-primary'
               : mustChangePassword
@@ -196,7 +198,7 @@ export function SettingsNav({
 
   return (
     <>
-      <nav className="hidden w-56 shrink-0 border-r border-border bg-background px-3 py-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start lg:overflow-y-auto">
+      <nav aria-label="设置导航" className="hidden w-[17.5rem] shrink-0 border-r border-border bg-sidebar px-4 py-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start lg:overflow-y-auto">
         {navigation}
       </nav>
       <Sheet open={open} onOpenChange={onOpenChange}>

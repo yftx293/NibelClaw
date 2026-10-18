@@ -43,6 +43,11 @@ const SCHEME_OPTIONS: {
   preview: { bg: string; accent: string; text: string };
 }[] = [
   {
+    value: 'cobalt',
+    label: '钴蓝',
+    preview: { bg: '#f3f5f8', accent: '#2454e6', text: '#202733' },
+  },
+  {
     value: 'default',
     label: '经典绿',
     preview: { bg: '#f8fafc', accent: '#0d9488', text: '#0f172a' },
@@ -69,7 +74,7 @@ const FONT_OPTIONS: {
     value: 'default',
     label: 'Miniclaw',
     sample: 'Hello 你好',
-    fontFamily: "'Inter Variable', system-ui, sans-serif",
+    fontFamily: "'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif",
   },
   {
     value: 'anthropic',
@@ -274,7 +279,7 @@ export function PreferencesSection() {
       >
         <div>
           <Label className="mb-2 text-xs text-muted-foreground">配色方案</Label>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
             {SCHEME_OPTIONS.map((option) => (
               <OptionButton
                 key={option.value}

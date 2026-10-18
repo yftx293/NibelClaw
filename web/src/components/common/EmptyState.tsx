@@ -24,13 +24,13 @@ export function EmptyState({
       )}
     >
       {Icon && (
-        <div className="mb-3 rounded-full bg-muted p-3">
-          <Icon className="size-6 text-muted-foreground" />
+        <div className="mb-3 rounded-lg bg-accent p-3">
+          <Icon className="size-6 text-accent-foreground" />
         </div>
       )}
-      <h3 className="text-sm font-medium text-foreground">{title}</h3>
+      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
       {description && (
-        <p className="mt-1 text-sm text-muted-foreground max-w-xs">
+        <p className="mt-2 text-sm leading-6 text-muted-foreground max-w-xs">
           {description}
         </p>
       )}

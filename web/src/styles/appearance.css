@@ -1,0 +1,171 @@
+/* Cobalt instrument room. Existing palettes retain their stored identities. */
+html.theme-cobalt {
+  color-scheme: light;
+  --background: #f3f5f8;
+  --foreground: #202733;
+  --card: #ffffff;
+  --card-foreground: #202733;
+  --popover: #ffffff;
+  --popover-foreground: #202733;
+  --surface: #ffffff;
+  --surface-raised: #f8f9fc;
+  --primary: #2454e6;
+  --primary-foreground: #ffffff;
+  --primary-hover: #1c43ba;
+  --secondary: #eaf0ff;
+  --secondary-foreground: #2454e6;
+  --muted: #edf0f5;
+  --muted-foreground: #626f82;
+  --accent: #eaf0ff;
+  --accent-foreground: #2454e6;
+  --border: #d5dce6;
+  --input: #8391a5;
+  --control-border: #8391a5;
+  --ring: #2454e6;
+  --destructive: #b43140;
+  --destructive-foreground: #ffffff;
+  --success: #16734d;
+  --success-bg: #eaf6ef;
+  --warning: #8b580b;
+  --warning-bg: #fff5dc;
+  --error: #b43140;
+  --error-bg: #fff0f1;
+  --brand-50: #eaf0ff;
+  --brand-100: #dce5ff;
+  --brand-200: #b9cbff;
+  --brand-300: #9aafff;
+  --brand-400: #6688f2;
+  --brand-500: #2454e6;
+  --brand-600: #1c43ba;
+  --brand-700: #173795;
+  --chart-1: #2454e6;
+  --chart-2: #8b580b;
+  --chart-3: #16734d;
+  --chart-4: #8254c6;
+  --chart-5: #b43140;
+  --sidebar: #f3f5f8;
+  --sidebar-background: #f3f5f8;
+  --sidebar-foreground: #202733;
+  --sidebar-primary: #2454e6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaf0ff;
+  --sidebar-accent-foreground: #2454e6;
+  --sidebar-border: #d5dce6;
+  --sidebar-ring: #2454e6;
+  --rail-bg: #2454e6;
+  --rail-text: #ffffff;
+  --rail-hover: #1c43ba;
+  --rail-active-bg: #ffffff;
+  --rail-active-text: #2454e6;
+  --code-block-bg: #f8f9fc;
+  --inline-code-bg: #eaf0ff;
+  --inline-code-text: #2454e6;
+  --card-shadow: none;
+  --popover-shadow: 0 8px 24px rgb(20 28 40 / 12%);
+}
+
+html.dark.theme-cobalt {
+  color-scheme: dark;
+  --background: #151c27;
+  --foreground: #eef2f9;
+  --card: #1c2533;
+  --card-foreground: #eef2f9;
+  --popover: #1c2533;
+  --popover-foreground: #eef2f9;
+  --surface: #1c2533;
+  --surface-raised: #222e40;
+  --primary: #9aafff;
+  --primary-foreground: #151c27;
+  --primary-hover: #b2c1ff;
+  --secondary: #253554;
+  --secondary-foreground: #b2c1ff;
+  --muted: #222e40;
+  --muted-foreground: #a8b5c9;
+  --accent: #253554;
+  --accent-foreground: #b2c1ff;
+  --border: #3b4b63;
+  --input: #7486a1;
+  --control-border: #7486a1;
+  --ring: #9aafff;
+  --destructive: #ffacb6;
+  --destructive-foreground: #151c27;
+  --success: #8ed7b0;
+  --success-bg: #203e32;
+  --warning: #f1cc82;
+  --warning-bg: #453720;
+  --error: #ffacb6;
+  --error-bg: #472b36;
+  --brand-50: #253554;
+  --brand-100: #2f4269;
+  --brand-200: #435e93;
+  --brand-300: #6688f2;
+  --brand-400: #829ff5;
+  --brand-500: #9aafff;
+  --brand-600: #b2c1ff;
+  --brand-700: #dce5ff;
+  --chart-1: #9aafff;
+  --chart-2: #f1cc82;
+  --chart-3: #8ed7b0;
+  --chart-4: #bc9ff2;
+  --chart-5: #ffacb6;
+  --sidebar: #151c27;
+  --sidebar-background: #151c27;
+  --sidebar-foreground: #eef2f9;
+  --sidebar-primary: #9aafff;
+  --sidebar-primary-foreground: #151c27;
+  --sidebar-accent: #253554;
+  --sidebar-accent-foreground: #b2c1ff;
+  --sidebar-border: #3b4b63;
+  --sidebar-ring: #9aafff;
+  --code-block-bg: #222e40;
+  --inline-code-bg: #253554;
+  --inline-code-text: #b2c1ff;
+  --popover-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+}
+
+.app-nav-rail {
+  background: var(--rail-bg);
+  color: var(--rail-text);
+}
+
+.app-nav-item {
+  color: var(--rail-text);
+}
+
+.app-nav-item:hover {
+  background: var(--rail-hover);
+}
+
+.app-nav-item.is-active {
+  background: var(--rail-active-bg);
+  color: var(--rail-active-text);
+}
+
+.app-nav-item:focus-visible,
+.app-nav-avatar:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.settings-nav-item[aria-current='page'] {
+  box-shadow: inset 3px 0 var(--primary);
+}
+
+.cn-toast {
+  box-shadow: var(--popover-shadow);
+}
+
+.cn-toast[data-type='success'] [data-icon] { color: var(--success); }
+.cn-toast[data-type='warning'] [data-icon] { color: var(--warning); }
+.cn-toast[data-type='error'] [data-icon] { color: var(--error); }
+.cn-toast[data-type='info'] [data-icon] { color: var(--primary); }
+
+/* Preserve compact controls on desktop; primary controls remain touchable. */
+@media (pointer: coarse) {
+  [data-slot='button'][data-size='default'],
+  [data-slot='button'][data-size='icon'],
+  [data-slot='input'],
+  [data-slot='select-trigger'][data-size='default'] {
+    min-height: 44px;
+  }
+}

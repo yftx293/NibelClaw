@@ -1,0 +1,348 @@
+{
+  "capturedOn": "2026-10-18",
+  "branch": "codex/frontend-cobalt",
+  "baseCommit": "12300dbae96a7767a0726e490f515c1597d0536b",
+  "scope": "68 pre-existing frontend, design and test files; excludes runtime data and credentials",
+  "files": [
+    {
+      "path": "docs/design/cobalt/agents-light.png",
+      "bytes": 90140,
+      "sha256": "35f7e8b0e650320a6917cfc750970f1e1ac089098cfc56fc37736704a0566365"
+    },
+    {
+      "path": "docs/design/cobalt/chat-dark.png",
+      "bytes": 89049,
+      "sha256": "cf7d71727cf02bd5d5bbf9a29ba3b8fec151874f6bbb7c458e5beeed2dc8b6de"
+    },
+    {
+      "path": "docs/design/cobalt/chat-empty.png",
+      "bytes": 72157,
+      "sha256": "137ef9d98acd1eecb7e800945b244c982bcee1f0d233f9907d199f0ef2cab2a6"
+    },
+    {
+      "path": "docs/design/cobalt/chat-light.png",
+      "bytes": 89125,
+      "sha256": "f0b771e40488128565dde693cc5bbc263842ee9d8ac8c7bd02c13f5db0ecc9e9"
+    },
+    {
+      "path": "docs/design/cobalt/chat-mobile.png",
+      "bytes": 47532,
+      "sha256": "f57df9aaf6e9b65c5331cd64752199359bd755f6ce9e76fbe4ca0bbb42dcacd9"
+    },
+    {
+      "path": "docs/design/cobalt/components-light.png",
+      "bytes": 63877,
+      "sha256": "28e45ead1c997d27ce1b6718098633e0186b7c75b8ae08ae9d36e8b39136ca77"
+    },
+    {
+      "path": "docs/design/cobalt/index.html",
+      "bytes": 8348,
+      "sha256": "cc15f1f0fe8ff8439a2b4cded42cd56b444811e10254184c1c64ded8a0c68da4"
+    },
+    {
+      "path": "docs/design/cobalt/mockup.css",
+      "bytes": 24475,
+      "sha256": "4bfe1edce400afcbcd1a2d2c6257fc033794582c77497bdf74b95d2d27d29f42"
+    },
+    {
+      "path": "docs/design/cobalt/mockup.js",
+      "bytes": 21270,
+      "sha256": "da0852a84914f2056b18691c7feae62c963ae23cdf94db57eefb15c116c5b587"
+    },
+    {
+      "path": "docs/design/cobalt/phase-1-design-spec.md",
+      "bytes": 18534,
+      "sha256": "283b1a0471eabde6ce09f0711e4af6259779100422701d3387c6b17e49ca6573"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-agents-light.png",
+      "bytes": 31073,
+      "sha256": "44982b7fd8172d15b6681b6d114f4f22cf71f68e2cbf3fe176193b435169463f"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-app.json",
+      "bytes": 2035,
+      "sha256": "36b95089e0966caba8b14dbcec97480f12782332c1563dbc19d8def5d14dc298"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-chat-light.png",
+      "bytes": 33989,
+      "sha256": "943ff1dfae5b84db49a13d51ece3d500f3c2c8fe5d2a125abe80a3a3ed63f55b"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-preferences-dark.png",
+      "bytes": 87319,
+      "sha256": "b3bbf4752dbd101d2fd1545b0338351a1456dd2bd3c59e91c80cb045c59d8a48"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-preferences-light.png",
+      "bytes": 86824,
+      "sha256": "2241c9c50911762ccaea1a13718d8bc9723c3a7b26c1eb833968493f72c9644f"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-preferences-mobile.png",
+      "bytes": 38618,
+      "sha256": "cc746a86f64fdccf8d045ae223578724c2c7ea3db57ad485b768a6ba06cc29d7"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/after-settings-light.png",
+      "bytes": 45891,
+      "sha256": "b540b5c345ec7ee460f987316943236e07efcbbea4f59534f8125425bc90a22d"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-agents-light.png",
+      "bytes": 32041,
+      "sha256": "2719ab8158122bfea1e3716d45a0b471ed1490d0aa71ca86c4d563964e07309d"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-app.json",
+      "bytes": 2160,
+      "sha256": "3a4ee836635d0b82dc8ba6f96e9a64d882f0855e714b1880517dca58753728bd"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-chat-light.png",
+      "bytes": 34295,
+      "sha256": "c3558cb21d03d30b28a0d01a196e06c6d8c281358dae2a3ede54cb4d28655ee3"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-preferences-dark.png",
+      "bytes": 90328,
+      "sha256": "d1a1f0f9d662cc61ff9b6c1c5bd533e28b5888c42b8fe3042f110508258fb7ba"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-preferences-light.png",
+      "bytes": 89823,
+      "sha256": "225c9334c34448e384073a30a79ca4664e8f6afd0d84147c58bb0e1b889bd504"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-preferences-mobile.png",
+      "bytes": 45655,
+      "sha256": "b9caec2be2bc6993db981e40f09825c94e6e46b627c314fd8957def527a51e4f"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/baseline-settings-light.png",
+      "bytes": 46046,
+      "sha256": "f801c362a341e73d01190c800f648b051246373f20782f8fdc0e88a64fc682f9"
+    },
+    {
+      "path": "docs/design/cobalt/phase-2/capture-app.mjs",
+      "bytes": 4322,
+      "sha256": "00a3f96c1a0da9bfbfd71bb52ad1097b206cb3a0e413201df7d95f9c64c647c4"
+    },
+    {
+      "path": "docs/design/cobalt/preferences-light.png",
+      "bytes": 64716,
+      "sha256": "0ff49d045b2ef705159c837a1f4c84500eb1572537fe38fcc6a0d444f1a52c20"
+    },
+    {
+      "path": "docs/design/cobalt/preview.html",
+      "bytes": 687,
+      "sha256": "76131b5a2fa57bd375ef1a2fee5522f921f2dc52a95d9a5add5a584d3d0a7111"
+    },
+    {
+      "path": "docs/design/cobalt/render-previews.mjs",
+      "bytes": 8846,
+      "sha256": "041bbe42d150fe086419b03016995ac7b512a0777d5cab7d9ff66823f53b46d9"
+    },
+    {
+      "path": "docs/design/cobalt/settings-light.png",
+      "bytes": 60128,
+      "sha256": "c147b0980a191a887aec55c097afbfb0ac7254280aad349c1f2cfce267506c2b"
+    },
+    {
+      "path": "docs/design/cobalt/verification.json",
+      "bytes": 28483,
+      "sha256": "186c8882b613dabd934d5694f9a69b1780316686099085dac2a14fa151d58a07"
+    },
+    {
+      "path": "docs/design/yanling-protocol/baseline/README.md",
+      "bytes": 1655,
+      "sha256": "0e669bd02797cc643d0edbc94e63ec59fe37fa6b322b0cc6f16faeebfcc99a14"
+    },
+    {
+      "path": "docs/design/yanling-protocol/baseline/components-1440.png",
+      "bytes": 48758,
+      "sha256": "4c5d934a518599e74ad5044d459d0a76b4921cb931b3fa1e1e5c1b872adc15af"
+    },
+    {
+      "path": "docs/design/yanling-protocol/baseline/components-390.png",
+      "bytes": 35274,
+      "sha256": "104ab673b302acdb0138a7d161eabe2a11bb633ea07640daf6955bc91b34e436"
+    },
+    {
+      "path": "docs/design/yanling-protocol/baseline/login-1440.png",
+      "bytes": 824020,
+      "sha256": "24bc6d95c5fb03e7064a8157b9239b7ef3aba921b32ae3245fd6d2abedaaca07"
+    },
+    {
+      "path": "docs/design/yanling-protocol/design-proposal.md",
+      "bytes": 12235,
+      "sha256": "42b07254066d2e889d0df5ba8f3b9f19cb215be2bb8fa9ea06b71cf063628dc4"
+    },
+    {
+      "path": "docs/frontend-cobalt-development-plan.md",
+      "bytes": 9186,
+      "sha256": "4e9f1d75314daa549f89041d98e2bf5201b0fa4f6c66137b96d9a064243d4bab"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-18-yanling-protocol-frontend.md",
+      "bytes": 26553,
+      "sha256": "355cc60d0ec4b43f379d695e41c0775fc7e8917b4aac81c5782d856698c018c0"
+    },
+    {
+      "path": "web/src/styles/appearance.css",
+      "bytes": 4370,
+      "sha256": "5da83cf5bdc292792b1bdfb3c6a716f158c2fdf59875cbb3deb6c64715b44d0d"
+    },
+    {
+      "path": "web/tests/e2e/appearance-harness.html",
+      "bytes": 323,
+      "sha256": "118601c73c459f19e59154ea3374fff532d74bd8be443d3f5452f78bd24e06c6"
+    },
+    {
+      "path": "web/tests/e2e/appearance-harness.tsx",
+      "bytes": 7025,
+      "sha256": "7ea46e9cdd689b1eae01ac375d44d99183b24ea5ecbc661eb0e0b62301a13b93"
+    },
+    {
+      "path": "web/tests/e2e/appearance.spec.ts",
+      "bytes": 10611,
+      "sha256": "486ec678237a72b9814d5d6bd107943bc6d304ba01f88bbb5920d63b607592ec"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 2955,
+      "sha256": "b2ef036fa7f24c823e7bc1a785ab4e8a02ddb3cef0ee25f9da447b260c7a40a0"
+    },
+    {
+      "path": "web/public/manifest.webmanifest",
+      "bytes": 655,
+      "sha256": "0a064e8870bd598b7e188996934f9ccc8012afe6466544d0cdfc75c2a55eeaef"
+    },
+    {
+      "path": "web/src/components/common/EmptyState.tsx",
+      "bytes": 948,
+      "sha256": "87f1f5990eab2b66a4175b9597a99ae671399e237e940f884d590ba1b97382aa"
+    },
+    {
+      "path": "web/src/components/common/PageHeader.tsx",
+      "bytes": 868,
+      "sha256": "af12c8301601020102838edc5b820084f5b5ab20681a0a1252995291e1774878"
+    },
+    {
+      "path": "web/src/components/layout/AppLayout.tsx",
+      "bytes": 6940,
+      "sha256": "23a2eb0d2af9dd260d4d462a32d2f9a5d8ba55cbe6f9d29fa81ab4b9eabf41d3"
+    },
+    {
+      "path": "web/src/components/layout/UnifiedSidebar.tsx",
+      "bytes": 17069,
+      "sha256": "fcfeb74c0e8aa5e7158441e1d28566234ed436035fb1e12262b8922315db896f"
+    },
+    {
+      "path": "web/src/components/settings/PreferencesSection.tsx",
+      "bytes": 11044,
+      "sha256": "85446100cf123d4412b6751fe61c8f4420c6f417a5227a714a61c2e62451f907"
+    },
+    {
+      "path": "web/src/components/settings/SettingsCard.tsx",
+      "bytes": 843,
+      "sha256": "f5644eae2f4460b9dc613347396a26c92110c440433f65bd76cee6516cb6b695"
+    },
+    {
+      "path": "web/src/components/settings/SettingsNav.tsx",
+      "bytes": 6444,
+      "sha256": "fed30f2ef59bccbdb5b8881436db80243dfba4b5303baf03b4b36754cad1e429"
+    },
+    {
+      "path": "web/src/components/ui/alert-dialog.tsx",
+      "bytes": 5603,
+      "sha256": "2e56bc7638237e8a40b0a69e048ab695faff61bc265b680e2cefaf6ea15490a9"
+    },
+    {
+      "path": "web/src/components/ui/badge.tsx",
+      "bytes": 2095,
+      "sha256": "28ab57a785a82683ab85ec5bd33ab152a3685a117063a9fa8e2d65ab36f935eb"
+    },
+    {
+      "path": "web/src/components/ui/button.tsx",
+      "bytes": 3383,
+      "sha256": "4c0de89ef1646eb7cd7bc307133ae95725ae04ca9c911dfcd091a9cb2bb8b445"
+    },
+    {
+      "path": "web/src/components/ui/card.tsx",
+      "bytes": 2623,
+      "sha256": "32021532a795acbfd4138b338751355e8e3d176d0456d5bf817f4b2e5f9fd5c4"
+    },
+    {
+      "path": "web/src/components/ui/checkbox.tsx",
+      "bytes": 1450,
+      "sha256": "140351be5144a2e5cdf22d69d3151009ecbc9b7ab673bce7ffd470504587e151"
+    },
+    {
+      "path": "web/src/components/ui/dialog.tsx",
+      "bytes": 4175,
+      "sha256": "6176050e967302af39224ea136ca229292e4c144f729742156127f4b062a18a4"
+    },
+    {
+      "path": "web/src/components/ui/dropdown-menu.tsx",
+      "bytes": 10235,
+      "sha256": "b71eeb6e0cf57bd5883e68f8cef2d498bf205588df155055425671b5082c21ce"
+    },
+    {
+      "path": "web/src/components/ui/input.tsx",
+      "bytes": 1014,
+      "sha256": "fc323aa31e530543b712baff8ab716c5aa455b9c456c681e8f8ccec53e2ca5e9"
+    },
+    {
+      "path": "web/src/components/ui/popover.tsx",
+      "bytes": 2361,
+      "sha256": "8d3ce4bf82c59c69b36404c3720c13f1955d842e7e6d258fb9c59480c29f93c4"
+    },
+    {
+      "path": "web/src/components/ui/select.tsx",
+      "bytes": 7059,
+      "sha256": "c6ee1d7c4a4b9f7a0c80f3e72890290f3bbf15a315630332c95c7c4c470bd3ac"
+    },
+    {
+      "path": "web/src/components/ui/sheet.tsx",
+      "bytes": 4625,
+      "sha256": "c7489a5f722e1317ba77d81f8a08aa1d2013254c54e00e532d931c47a13d078c"
+    },
+    {
+      "path": "web/src/components/ui/skeleton.tsx",
+      "bytes": 275,
+      "sha256": "e506bdde3da3ce0259de4add21125b62ae51b42e44d19ebf00026bfea8055dd3"
+    },
+    {
+      "path": "web/src/components/ui/switch.tsx",
+      "bytes": 1758,
+      "sha256": "443bb9cbe0b4e9cb192797174757d2102285dbcdaa138bb6044fd4643b570823"
+    },
+    {
+      "path": "web/src/components/ui/tabs.tsx",
+      "bytes": 3421,
+      "sha256": "c3aba6ebc7cc5864d1d44ab9865c788d82579e57c4c8a1663b986b04ef1afba2"
+    },
+    {
+      "path": "web/src/components/ui/textarea.tsx",
+      "bytes": 887,
+      "sha256": "559118d089378ee3c34d021604eec65b9c2dc8c5a5b3ab3fc3a62df0a7d67f2d"
+    },
+    {
+      "path": "web/src/components/ui/tooltip.tsx",
+      "bytes": 2097,
+      "sha256": "4d7c42923d34d196f4fde29ef5ba38c7cf26da432f53aff50549592ef75d69ee"
+    },
+    {
+      "path": "web/src/hooks/useTheme.ts",
+      "bytes": 5265,
+      "sha256": "c1f955f42b8d3efd25a1ca05bccb7a7058b18919aef39597266a86cb3dc4b47a"
+    },
+    {
+      "path": "web/src/styles/globals.css",
+      "bytes": 33335,
+      "sha256": "a2b1b5d8ac3025fbdb0922004e847331329f0dd9b5b16ad4a15e93c96da8dbcd"
+    }
+  ]
+}

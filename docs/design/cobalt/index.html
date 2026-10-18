@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Miniclaw · 钴蓝仪器室 · 设计总览</title>
+    <link rel="stylesheet" href="mockup.css" />
+    <style>
+      body {
+        background: #f3f5f8;
+        color: #202733;
+      }
+      .review-header {
+        border-top: 8px solid #2454e6;
+        background: #fff;
+        padding: 44px max(24px, calc((100vw - 1240px) / 2));
+        border-bottom: 1px solid #d5dce6;
+      }
+      .review-header h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+        margin: 12px 0 16px;
+      }
+      .review-header p {
+        color: #626f82;
+        max-width: 720px;
+        line-height: 1.8;
+      }
+      .review-header .row {
+        margin-bottom: 12px;
+      }
+      .review-header img {
+        border-radius: 7px;
+      }
+      .review-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 22px;
+      }
+      a {
+        color: #2454e6;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .review-main {
+        max-width: 1288px;
+        padding: 30px 24px 50px;
+        margin: auto;
+      }
+      .review-intro {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+      .review-intro h2 {
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .review-intro p {
+        color: #626f82;
+        font-size: 13px;
+      }
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .review-card {
+        background: #fff;
+        border: 1px solid #d5dce6;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .review-card > a {
+        display: block;
+        background: #e8edf4;
+        border-bottom: 1px solid #d5dce6;
+      }
+      .review-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+      }
+      .review-card .caption {
+        padding: 18px 20px;
+      }
+      .review-card h2 {
+        font-size: 16px;
+      }
+      .review-card p {
+        color: #626f82;
+        font-size: 12px;
+        margin: 8px 0 12px;
+      }
+      .review-footer {
+        padding-top: 30px;
+        color: #626f82;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      @media (max-width: 700px) {
+        .review-header {
+          padding: 28px 22px;
+        }
+        .review-header h1 {
+          font-size: 32px;
+        }
+        .review-grid,
+        .review-intro {
+          grid-template-columns: 1fr;
+        }
+        .review-main {
+          padding: 24px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="review-header">
+      <div class="row">
+        <img
+          src="../../../web/public/icons/icon-192.png"
+          width="32"
+          height="32"
+          alt=""
+        /><strong>Miniclaw</strong
+        ><span class="badge blue">第一阶段设计交付</span>
+      </div>
+      <h1>钴蓝仪器室</h1>
+      <p>
+        以连续钴蓝导航建立识别点，让对话与配置保有清晰的秩序。这里是独立效果稿，使用示例数据；应用代码尚未修改。
+      </p>
+      <nav class="review-links" aria-label="设计文档">
+        <a href="../../frontend-cobalt-development-plan.md">六阶段开发计划</a
+        ><a href="phase-1-design-spec.md">视觉规范与覆盖清单</a
+        ><a href="verification.json">静态检查记录</a>
+      </nav>
+    </header>
+    <main class="review-main">
+      <div class="review-intro">
+        <section>
+          <h2>布局有现有结构依据</h2>
+          <p>保留工作区与会话层级，智能体的列表与详情、设置的分组导航。</p>
+        </section>
+        <section>
+          <h2>同一风格覆盖多端</h2>
+          <p>桌面 1440×960，手机 390×844。点击图片可打开原型，调整窗口查看。</p>
+        </section>
+        <section>
+          <h2>设计待确认</h2>
+          <p>
+            重点确认导航色面、组件轮廓、浅深模式，以及钴蓝与旧配色的共存提案。
+          </p>
+        </section>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <a href="preview.html?page=chat"
+            ><img src="chat-light.png" alt="浅色聊天工作台效果稿"
+          /></a>
+          <div class="caption">
+            <h2>聊天工作台 · 浅色</h2>
+            <p>四区结构、对话阅读、工具记录、代码与输入框。</p>
+            <a href="preview.html?page=chat">打开效果稿</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=empty"
+            ><img src="chat-empty.png" alt="主会话空状态效果稿"
+          /></a>
+          <div class="caption">
+            <h2>开始主会话</h2>
+            <p>原有欢迎文案和四个常用起点，用新的排版与轮廓呈现。</p>
+            <a href="preview.html?page=empty">打开效果稿</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=agents"
+            ><img src="agents-light.png" alt="智能体列表与详情效果稿"
+          /></a>
+          <div class="caption">
+            <h2>智能体 · 列表与详情</h2>
+            <p>保留列表、身份与模型配置。原型向下滚动可查看提示词区域。</p>
+            <a href="preview.html?page=agents">打开效果稿</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=settings"
+            ><img src="settings-light.png" alt="设置与模型配置效果稿"
+          /></a>
+          <div class="caption">
+            <h2>设置 · 模型配置</h2>
+            <p>保持分组导航、模型列表与原有操作含义。</p>
+            <a href="preview.html?page=settings">打开效果稿</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=chat&amp;theme=dark"
+            ><img src="chat-dark.png" alt="深色聊天工作台效果稿"
+          /></a>
+          <div class="caption">
+            <h2>聊天工作台 · 深色</h2>
+            <p>独立蓝灰层次，正文区操作采用明亮蓝色。</p>
+            <a href="preview.html?page=chat&amp;theme=dark">打开效果稿</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=chat"
+            ><img src="chat-mobile.png" alt="手机聊天效果稿"
+          /></a>
+          <div class="caption">
+            <h2>聊天工作台 · 手机</h2>
+            <p>副信息、顶栏操作、输入区与底部导航。使用窄窗口查看原型。</p>
+            <a href="chat-mobile.png">查看手机图片</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=components"
+            ><img src="components-light.png" alt="公共组件状态效果稿"
+          /></a>
+          <div class="caption">
+            <h2>公共组件与状态</h2>
+            <p>焦点、禁用、表单错误、语义反馈与占位的视觉规范。</p>
+            <a href="preview.html?page=components">打开效果稿</a>
+          </div>
+        </article>
+        <article class="review-card">
+          <a href="preview.html?page=preferences"
+            ><img src="preferences-light.png" alt="钴蓝与已有配色共存提案"
+          /></a>
+          <div class="caption">
+            <h2>配色与偏好兼容提案</h2>
+            <p>新增钴蓝，保留经典绿、暖橙、素白与现有字体选项。</p>
+            <a href="preview.html?page=preferences">打开提案</a>
+          </div>
+        </article>
+      </div>
+      <p class="review-footer">
+        原型仅供视觉审阅，按钮与菜单不执行真实操作。它不连接
+        API，不读写应用存储。60 组静态布局检查和 15
+        组色值对比度检查的具体结果见记录；真实应用功能回归将在后续阶段进行。
+      </p>
+    </main>
+  </body>
+</html>

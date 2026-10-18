@@ -17,21 +17,21 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-4',
+        'flex flex-wrap items-center justify-between gap-4',
         className,
       )}
     >
       <div className="min-w-0">
-        <h1 className="text-lg font-semibold text-foreground truncate">
+        <h1 className="text-2xl sm:text-[28px] font-bold leading-tight tracking-tight text-foreground break-words">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-0.5 text-sm text-muted-foreground truncate">
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {subtitle}
           </p>
         )}
       </div>
-      {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

@@ -230,7 +230,7 @@ export function UnifiedSidebar({
   return (
     <TooltipProvider delayDuration={200}>
       <div className="h-full flex flex-shrink-0">
-        <nav className="w-[4.5rem] h-full bg-muted/30 flex flex-col items-center py-3 gap-1 flex-shrink-0">
+        <nav aria-label="主导航" className="app-nav-rail w-[4.5rem] h-full flex flex-col items-center py-3 gap-1 flex-shrink-0">
           <div className="w-11 h-11 rounded-xl overflow-hidden mb-3 flex-shrink-0">
             <img
               src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
@@ -243,16 +243,17 @@ export function UnifiedSidebar({
             const isChatItem = path === '/chat';
             const isActive = location.pathname.startsWith(path);
             const baseClass =
-              'w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors';
+              'app-nav-item w-12 h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors';
             const activeClass = isActive
-              ? 'bg-brand-50 text-primary'
-              : 'text-muted-foreground hover:bg-accent';
+              ? 'is-active'
+              : '';
 
             return (
               <Tooltip key={path}>
                 <TooltipTrigger asChild>
                   {isChatItem && isChatRoute ? (
                     <button
+                      aria-label={collapsed ? '展开智能体工作台' : '收起智能体工作台'}
                       onClick={onToggleCollapse}
                       className={cn(baseClass, activeClass)}
                     >
@@ -290,8 +291,9 @@ export function UnifiedSidebar({
           <Tooltip>
             <TooltipTrigger asChild>
               <button
+                aria-label="报告问题"
                 onClick={() => setShowBugReport(true)}
-                className="w-10 h-10 rounded-lg flex items-center justify-center text-muted-foreground hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors"
+                className="app-nav-item w-11 h-11 rounded-lg flex items-center justify-center transition-colors"
               >
                 <Bug className="w-4 h-4" />
               </button>
@@ -302,7 +304,7 @@ export function UnifiedSidebar({
           {/* User avatar popover */}
           <Popover>
             <PopoverTrigger asChild>
-              <button className="rounded-full hover:ring-2 hover:ring-brand-200 transition-all cursor-pointer mb-2">
+              <button aria-label="个人菜单" className="app-nav-avatar flex size-11 items-center justify-center rounded-full hover:ring-2 hover:ring-brand-200 transition-all cursor-pointer mb-2">
                 <EmojiAvatar
                   imageUrl={user?.avatar_url}
                   emoji={user?.avatar_emoji}
@@ -340,7 +342,7 @@ export function UnifiedSidebar({
           className="h-full overflow-hidden transition-[width] duration-200 ease-linear"
           style={{ width: panelWidth }}
         >
-          <div className="w-[16.5rem] h-full flex flex-col bg-muted/30">
+          <div className="w-[16.5rem] h-full flex flex-col bg-sidebar border-r border-border">
             <div className="flex items-center gap-2 px-4 pt-6 pb-3 mb-3 flex-shrink-0">
               <img
                 src={`${import.meta.env.BASE_URL}icons/logo-text.svg`}
@@ -349,6 +351,7 @@ export function UnifiedSidebar({
               />
               <div className="flex-1" />
               <button
+                aria-label="收起智能体工作台"
                 onClick={onToggleCollapse}
                 className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               >

@@ -1,0 +1,81 @@
+{
+  "scope": "Real frontend, local empty API fixtures; not backend functional regression.",
+  "screenshots": [
+    {
+      "file": "baseline-preferences-light.png",
+      "route": "/settings?tab=preferences",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-orange",
+      "primary": "oklch(0.553 0.195 38.402)",
+      "horizontalOverflow": false,
+      "themeColor": "#FAF9F5"
+    },
+    {
+      "file": "baseline-preferences-dark.png",
+      "route": "/settings?tab=preferences",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "scheme": "dark theme-orange",
+      "primary": "oklch(0.47 0.157 37.304)",
+      "horizontalOverflow": false,
+      "themeColor": "#0f172a"
+    },
+    {
+      "file": "baseline-settings-light.png",
+      "route": "/settings?tab=claude",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-orange",
+      "primary": "oklch(0.553 0.195 38.402)",
+      "horizontalOverflow": false,
+      "themeColor": "#FAF9F5"
+    },
+    {
+      "file": "baseline-agents-light.png",
+      "route": "/agent-profiles",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-orange",
+      "primary": "oklch(0.553 0.195 38.402)",
+      "horizontalOverflow": false,
+      "themeColor": "#FAF9F5"
+    },
+    {
+      "file": "baseline-chat-light.png",
+      "route": "/chat",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-orange",
+      "primary": "oklch(0.553 0.195 38.402)",
+      "horizontalOverflow": false,
+      "themeColor": "#FAF9F5"
+    },
+    {
+      "file": "baseline-preferences-mobile.png",
+      "route": "/settings?tab=preferences",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "scheme": "theme-orange",
+      "primary": "oklch(0.553 0.195 38.402)",
+      "horizontalOverflow": false,
+      "themeColor": "#FAF9F5"
+    }
+  ],
+  "requests": [
+    "/api/auth/me",
+    "/api/billing/status",
+    "/api/config/claude/providers",
+    "/api/agent-profiles",
+    "/api/skills",
+    "/api/mcp-servers",
+    "/api/groups"
+  ],
+  "errors": []
+}

@@ -152,7 +152,7 @@ export function AppLayout() {
   }, []);
 
   return (
-    <div className="h-screen supports-[height:100dvh]:h-dvh flex flex-col lg:flex-row overflow-hidden safe-area-top">
+    <div className="h-screen supports-[height:100dvh]:h-dvh flex flex-col lg:flex-row bg-background overflow-hidden safe-area-top">
       {/* `hidden lg:block` 只是视觉隐藏，移动端此前仍会挂载整棵侧边栏
           （含每个工作区一个 DropdownMenu/Tooltip）并触发数据加载；
           条件挂载让手机只渲染真正可见的那份列表。 */}

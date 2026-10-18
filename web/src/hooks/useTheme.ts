@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
 export type Theme = 'light' | 'dark' | 'system';
-export type ColorScheme = 'default' | 'orange' | 'neutral';
+export type ColorScheme = 'cobalt' | 'default' | 'orange' | 'neutral';
 export type FontStyle = 'default' | 'anthropic';
 
 const THEME_KEY = 'miniclaw-theme';
@@ -31,12 +31,12 @@ function readTheme(): Theme {
 }
 
 function readColorScheme(): ColorScheme {
-  if (typeof window === 'undefined') return 'orange';
+  if (typeof window === 'undefined') return 'cobalt';
   const stored =
     window.localStorage.getItem(SCHEME_KEY) ??
     window.localStorage.getItem(LEGACY_SCHEME_KEY);
-  if (stored === 'default' || stored === 'orange' || stored === 'neutral') return stored;
-  return 'orange';
+  if (stored === 'cobalt' || stored === 'default' || stored === 'orange' || stored === 'neutral') return stored;
+  return 'cobalt';
 }
 
 function readFontStyle(): FontStyle {
@@ -57,13 +57,14 @@ function syncMetaThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
   const isDark = document.documentElement.classList.contains('dark');
-  const isNeutral = document.documentElement.classList.contains('theme-neutral');
-  const isOrange = document.documentElement.classList.contains('theme-orange');
-  if (isDark) {
-    meta.setAttribute('content', isNeutral ? '#09090b' : '#0f172a');
-  } else {
-    meta.setAttribute('content', isOrange ? '#FAF9F5' : isNeutral ? '#ffffff' : '#ffffff');
-  }
+  // Keep these surface colors in sync with index.html's pre-render script.
+  const surfaces: Record<ColorScheme, [string, string]> = {
+    cobalt: ['#f3f5f8', '#151c27'],
+    default: ['#ffffff', '#0f172a'],
+    orange: ['#faf9f5', '#0a0a0a'],
+    neutral: ['#ffffff', '#09090b'],
+  };
+  meta.setAttribute('content', surfaces[readColorScheme()][isDark ? 1 : 0]);
 }
 
 export function applyTheme(theme: Theme) {
@@ -76,6 +77,7 @@ function applyColorScheme(scheme: ColorScheme) {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle('theme-orange', scheme === 'orange');
   document.documentElement.classList.toggle('theme-neutral', scheme === 'neutral');
+  document.documentElement.classList.toggle('theme-cobalt', scheme === 'cobalt');
   syncMetaThemeColor();
 }
 
@@ -91,7 +93,7 @@ function subscribe(cb: () => void) {
 
 export function useTheme() {
   const theme = useSyncExternalStore(subscribe, readTheme, () => 'light' as Theme);
-  const colorScheme = useSyncExternalStore(subscribe, readColorScheme, () => 'orange' as ColorScheme);
+  const colorScheme = useSyncExternalStore(subscribe, readColorScheme, () => 'cobalt' as ColorScheme);
   const fontStyle = useSyncExternalStore(subscribe, readFontStyle, () => 'default' as FontStyle);
 
   useEffect(() => { applyTheme(theme); }, [theme]);
@@ -115,8 +117,8 @@ export function useTheme() {
   }, []);
 
   const setColorScheme = useCallback((s: ColorScheme) => {
-    if (s === 'orange') window.localStorage.removeItem(SCHEME_KEY);
-    else window.localStorage.setItem(SCHEME_KEY, s);
+    // Persist every explicit choice, including the former default (orange).
+    window.localStorage.setItem(SCHEME_KEY, s);
     applyColorScheme(s);
     notify();
   }, []);

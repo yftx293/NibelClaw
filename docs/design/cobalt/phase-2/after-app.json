@@ -1,0 +1,81 @@
+{
+  "scope": "Real frontend, local empty API fixtures; not backend functional regression.",
+  "screenshots": [
+    {
+      "file": "after-preferences-light.png",
+      "route": "/settings?tab=preferences",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-cobalt",
+      "primary": "#2454e6",
+      "horizontalOverflow": false,
+      "themeColor": "#f3f5f8"
+    },
+    {
+      "file": "after-preferences-dark.png",
+      "route": "/settings?tab=preferences",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "scheme": "dark theme-cobalt",
+      "primary": "#9aafff",
+      "horizontalOverflow": false,
+      "themeColor": "#151c27"
+    },
+    {
+      "file": "after-settings-light.png",
+      "route": "/settings?tab=claude",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-cobalt",
+      "primary": "#2454e6",
+      "horizontalOverflow": false,
+      "themeColor": "#f3f5f8"
+    },
+    {
+      "file": "after-agents-light.png",
+      "route": "/agent-profiles",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-cobalt",
+      "primary": "#2454e6",
+      "horizontalOverflow": false,
+      "themeColor": "#f3f5f8"
+    },
+    {
+      "file": "after-chat-light.png",
+      "route": "/chat",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "scheme": "theme-cobalt",
+      "primary": "#2454e6",
+      "horizontalOverflow": false,
+      "themeColor": "#f3f5f8"
+    },
+    {
+      "file": "after-preferences-mobile.png",
+      "route": "/settings?tab=preferences",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "scheme": "theme-cobalt",
+      "primary": "#2454e6",
+      "horizontalOverflow": false,
+      "themeColor": "#f3f5f8"
+    }
+  ],
+  "requests": [
+    "/api/auth/me",
+    "/api/billing/status",
+    "/api/config/claude/providers",
+    "/api/agent-profiles",
+    "/api/skills",
+    "/api/mcp-servers",
+    "/api/groups"
+  ],
+  "errors": []
+}
