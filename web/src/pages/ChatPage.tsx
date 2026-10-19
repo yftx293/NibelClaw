@@ -28,6 +28,10 @@ import {
   partitionAgentWorkspaceSections,
 } from '../utils/agent-product';
 import { useDeleteWorkspace } from '../hooks/useDeleteWorkspace';
+import { SceneLayer } from '../components/scene/SceneLayer';
+import { BrandMark } from '../components/brand/BrandMark';
+import { PRODUCT_BRAND } from '../config/brand';
+import { Button } from '../components/ui/button';
 
 export function ChatPage() {
   const { groupFolder } = useParams<{ groupFolder?: string }>();
@@ -249,17 +253,17 @@ export function ChatPage() {
   };
 
   return (
-    <div className="h-full flex bg-muted/30">
+    <div className="h-full min-w-0 flex bg-background">
       {/* Mobile workspace list when no group selected */}
       {!groupFolder && (
-        <div className="block lg:hidden w-full overflow-y-auto">
+        <div className="archive-mobile-list block lg:hidden w-full overflow-y-auto">
+          <SceneLayer mode="welcome" assetId="rain-archive" />
           {/* Mobile header: horizontal logo + actions */}
           <div className="flex items-center gap-3 px-4 pt-5 pb-3">
-            <img
-              src={`${import.meta.env.BASE_URL}icons/logo-text.svg`}
-              alt={appearance?.appName || 'Miniclaw'}
-              className="h-8"
-            />
+            <BrandMark compact illustrated size={36} />
+            <span className="text-base font-semibold tracking-widest">
+              {appearance?.appName || PRODUCT_BRAND.name}
+            </span>
             <div className="flex-1" />
             <button
               type="button"
@@ -314,6 +318,15 @@ export function ChatPage() {
               </PopoverContent>
             </Popover>
           </div>
+          <div className="px-5 pt-5 pb-7">
+            <p className="archive-eyebrow">FIELD ARCHIVE / 工作台</p>
+            <h1 className="font-serif text-3xl text-foreground tracking-wider">
+              你的执行档案。
+            </h1>
+            <p className="mt-3 text-xs text-muted-foreground">
+              选择一个工作区，继续下一次探索。
+            </p>
+          </div>
           {hasAnyGroup ? (
             <div className="px-2 pb-nav-safe">
               {agentPartitions.primary && (
@@ -344,12 +357,11 @@ export function ChatPage() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center h-64 px-4">
-              <img
-                src={`${import.meta.env.BASE_URL}icons/logo-text.svg`}
-                alt={appearance?.appName || 'Miniclaw'}
-                className="h-12 mb-6"
-              />
+              <BrandMark illustrated className="mb-6" />
               <p className="text-muted-foreground text-sm">暂无智能体工作区</p>
+              <Button className="mt-4" onClick={() => setCreateOpen(true)}>
+                新建工作区
+              </Button>
             </div>
           )}
         </div>
@@ -359,26 +371,53 @@ export function ChatPage() {
       {activeGroupJid ? (
         <div
           ref={chatViewRef}
-          className={`${groupFolder ? 'flex-1 min-w-0 h-full overflow-hidden lg:pt-4' : 'hidden lg:block flex-1 min-w-0 h-full overflow-hidden lg:pt-4'}`}
+          className={`${groupFolder ? 'flex-1 min-w-0 h-full overflow-hidden' : 'hidden lg:block flex-1 min-w-0 h-full overflow-hidden'}`}
         >
           <ChatView groupJid={activeGroupJid} onBack={handleBackToList} />
         </div>
       ) : (
-        <div className="hidden lg:flex flex-1 items-center justify-center bg-background rounded-t-3xl rounded-b-none mt-5 mr-5 mb-0 ml-3 relative">
-          <div className="text-center max-w-sm">
-            {/* Logo */}
-            <div className="w-16 h-16 rounded-2xl overflow-hidden mx-auto mb-6">
-              <img
-                src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
-                alt="Miniclaw"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <h2 className="text-xl font-semibold text-foreground mb-2">
-              欢迎使用 {appearance?.appName || 'Miniclaw'}
-            </h2>
-            <p className="text-muted-foreground text-sm">
+        <div className="archive-landing hidden lg:block flex-1">
+          <SceneLayer mode="welcome" assetId="rain-archive" />
+          <div className="archive-landing-content">
+            <p className="archive-eyebrow">
+              YANLING PROTOCOL <span aria-hidden="true">/</span> EXECUTION
+              ARCHIVE
+            </p>
+            <h1 className="archive-hero-title">
+              以言为契，
+              <br />
+              与未知交锋。
+            </h1>
+            <p className="text-sm leading-7 text-muted-foreground">
+              欢迎使用 {appearance?.appName || PRODUCT_BRAND.name}
+              <br />
               从左侧选择一个工作区开始对话
+            </p>
+            <div className="archive-landing-actions">
+              <Button onClick={() => setCreateOpen(true)}>
+                <Plus className="size-4" />
+                新建工作区
+              </Button>
+              {hasAnyGroup && (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    const entry =
+                      Object.entries(groups).find(
+                        ([, group]) => group.is_my_home,
+                      ) ?? Object.entries(groups)[0];
+                    if (entry) {
+                      selectGroup(entry[0]);
+                      navigate(`/chat/${entry[1].folder}`);
+                    }
+                  }}
+                >
+                  选择工作区 <span aria-hidden="true">↗</span>
+                </Button>
+              )}
+            </div>
+            <p className="archive-landing-note">
+              个人 AI 工作台 · {Object.keys(groups).length} 个工作区
             </p>
           </div>
         </div>

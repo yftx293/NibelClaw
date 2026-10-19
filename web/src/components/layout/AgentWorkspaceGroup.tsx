@@ -80,7 +80,7 @@ export function AgentWorkspaceGroup({
 
   return (
     <section
-      className="mb-1"
+      className="archive-agent-group mb-1"
       data-hc-agent-group={agentId}
       data-collapsible={collapsible ? 'true' : 'false'}
     >

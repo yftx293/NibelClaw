@@ -17,6 +17,9 @@ import {
 import { useAuthStore } from '../../stores/auth';
 import { MessageList } from './MessageList';
 import { MessageInput } from './MessageInput';
+import { SceneLayer } from '../scene/SceneLayer';
+import { WorkspaceTransition } from '../scene/WorkspaceTransition';
+import { RunStatus } from './RunStatus';
 import { FilePanel } from './FilePanel';
 import { ContainerEnvPanel } from './ContainerEnvPanel';
 import {
@@ -90,6 +93,15 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
   const { mode: displayMode, toggle: toggleDisplayMode } = useDisplayMode();
   const { theme, toggle: toggleTheme } = useTheme();
   const [panelOpen, setPanelOpen] = useState(false);
+  const [desktopSessionsOpen, setDesktopSessionsOpen] = useState(false);
+  const [canDockPanel, setCanDockPanel] = useState(false);
+  const contextTriggerRef = useRef<HTMLButtonElement>(null);
+  const sessionTriggerRef = useRef<HTMLButtonElement>(null);
+  const [draftSuggestion, setDraftSuggestion] = useState<{
+    text: string;
+    id: number;
+    context: string;
+  } | null>(null);
   const [panelEverOpened, setPanelEverOpened] = useState(false);
   useEffect(() => {
     if (panelOpen) setPanelEverOpened(true);
@@ -154,6 +166,39 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
 
   // Drag state refs (not reactive — only used in event handlers)
   const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const observer = new ResizeObserver((entries) =>
+      setCanDockPanel(entries[0].contentRect.width >= 1080),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!panelOpen || canDockPanel) return;
+    // A new modal must not steal focus from an existing preview/dialog.
+    // Radix portals are direct body children. Wait for the top modal to close
+    // before migrating the docked panel; no duplicate modal stack is created.
+    let migrated = false;
+    const migrate = () => {
+      if (
+        migrated ||
+        document.querySelector(
+          '[data-workbench-preview], [role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
+        )
+      )
+        return;
+      migrated = true;
+      setPanelOpen(false);
+      setMobileContextOpen(true);
+    };
+    migrate();
+    if (migrated) return;
+    const observer = new MutationObserver(migrate);
+    observer.observe(document.body, { childList: true });
+    return () => observer.disconnect();
+  }, [panelOpen, canDockPanel]);
   const isDraggingRef = useRef(false);
   const dragStartYRef = useRef(0);
   const dragStartHeightRef = useRef(0);
@@ -402,6 +447,23 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
     activeAgentTab && isConversationTab
       ? !!agentWaiting[activeAgentTab] || !!agentStreaming[activeAgentTab]
       : isWaiting;
+  useEffect(() => {
+    setDraftSuggestion(null);
+    setDesktopSessionsOpen(false);
+  }, [groupJid, activeAgentTab]);
+  const suggestDraft = (text: string) =>
+    setDraftSuggestion({
+      text,
+      id: Date.now(),
+      context:
+        activeAgentTab && isConversationTab
+          ? `${groupJid}#agent:${activeAgentTab}`
+          : groupJid,
+    });
+  const hasConversation =
+    !!(activeAgentTab && isConversationTab
+      ? agentMessages[activeAgentTab]?.length
+      : groupMessages?.length) || currentContextWaiting;
   const agentProfileLabel = group?.agent_profile_name
     ? getAgentProfileDisplayName(group.agent_profile_name)
     : group?.is_home
@@ -779,6 +841,7 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
       onClose={mobile ? onBack : undefined}
       onSelectSession={(id) => {
         selectTab(id);
+        setDesktopSessionsOpen(false);
       }}
       onCreateSession={() => void handleCreateSession()}
       isCreatingSession={creatingSession}
@@ -793,7 +856,7 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
   );
 
   const handleContextPanelToggle = () => {
-    if (window.matchMedia('(min-width: 1024px)').matches) {
+    if (canDockPanel) {
       setPanelOpen((open) => !open);
     } else {
       setMobileContextOpen(true);
@@ -953,471 +1016,519 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
     <div
       ref={containerRef}
       data-hc-chat-view
-      className="h-full flex bg-surface dark:bg-background max-lg:rounded-none lg:rounded-t-2xl lg:rounded-b-none lg:mr-5 lg:ml-3 lg:overflow-hidden"
+      data-workbench-mode={hasConversation ? 'conversation' : 'welcome'}
+      className="yanling-workbench h-full min-w-0 relative overflow-hidden"
     >
-      <aside className="hidden h-full w-[17rem] shrink-0 border-r border-border/70 bg-muted/15 lg:flex">
-        {renderSessionSidebar()}
-      </aside>
-
-      <div
-        className={cn(
-          'min-w-0 flex-1 flex-col',
-          mobileSessionsVisible ? 'hidden lg:flex' : 'flex',
-        )}
+      <WorkspaceTransition
+        workspaceId={`${groupJid}:${activeAgentTab ?? 'main'}`}
       >
-        {/* Header */}
-        <div className="flex items-center gap-3 px-6 py-4 max-lg:px-4 max-lg:py-2.5 max-lg:bg-background/60 max-lg:backdrop-blur-xl max-lg:saturate-[1.8] max-lg:border-border/40">
-          {onBack && (
-            <button
-              onClick={handleBackAction}
-              className="lg:hidden p-2 -ml-2 hover:bg-muted rounded-lg transition-colors cursor-pointer"
-              aria-label="返回"
-            >
-              <ArrowLeft className="w-5 h-5 text-foreground/70" />
-            </button>
+        <div
+          className={cn(
+            'workbench-canvas min-w-0 flex-1 flex-col',
+            mobileSessionsVisible ? 'hidden lg:flex' : 'flex',
           )}
-          {headerLeft}
-          <div className="flex-1 min-w-0">
-            <h2 className="font-semibold text-foreground text-[15px] truncate">
-              {workspaceDisplayName}
-            </h2>
-            <div className="flex min-w-0 items-center gap-1.5 overflow-hidden text-xs text-muted-foreground">
-              <span className="truncate">{contextSummary}</span>
-              {group.execution_mode && (
-                <>
-                  <span className="hidden shrink-0 text-muted-foreground/40 sm:inline">
-                    ·
-                  </span>
-                  <span
-                    className={`hidden shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[10px] font-medium sm:inline-flex ${group.execution_mode === 'host' ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-800' : 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/30 dark:text-sky-300 dark:border-sky-800'}`}
-                  >
-                    {group.execution_mode === 'host' ? '宿主机' : 'Docker'}
-                  </span>
-                </>
-              )}
-              <span className="shrink-0 text-muted-foreground/40">·</span>
-              <span
-                className={cn(
-                  'inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium',
-                  interactionMode === 'proactive'
-                    ? 'border-primary/30 bg-primary/5 text-primary'
-                    : 'border-border bg-muted/50 text-muted-foreground',
-                )}
-                title={
-                  interactionMode === 'proactive'
-                    ? '主动模式：由智能体决定何时发送 0～多条独立消息'
-                    : 'Assistant 模式：框架在任务完成后交付一条主回复'
-                }
-                aria-label={
-                  interactionMode === 'proactive'
-                    ? '当前为主动模式'
-                    : '当前为 Assistant 模式'
-                }
+        >
+          {/* Header */}
+          <div className="workbench-toolbar flex items-center gap-3 px-6 py-3 max-lg:px-3 max-lg:py-2">
+            <button
+              ref={sessionTriggerRef}
+              type="button"
+              className="hidden lg:inline-flex archive-session-trigger"
+              aria-label="对话列表"
+              onClick={() => setDesktopSessionsOpen(true)}
+            >
+              <span aria-hidden="true">☷</span>
+              <span className="hidden xl:inline">对话</span>
+            </button>
+            {onBack && (
+              <button
+                onClick={handleBackAction}
+                className="lg:hidden p-2 -ml-2 hover:bg-muted rounded-lg transition-colors cursor-pointer"
+                aria-label="返回"
               >
-                {interactionMode === 'proactive' ? '主动' : 'Assistant'}
-              </span>
-              {isOwnHome &&
-                imStatus &&
-                Object.entries(imStatus).some(([, v]) => v) && (
+                <ArrowLeft className="w-5 h-5 text-foreground/70" />
+              </button>
+            )}
+            {headerLeft}
+            <div className="flex-1 min-w-0">
+              <h2 className="font-semibold text-foreground text-[15px] truncate">
+                {workspaceDisplayName}
+              </h2>
+              <div className="flex min-w-0 items-center gap-1.5 overflow-hidden text-xs text-muted-foreground">
+                <span className="truncate">{contextSummary}</span>
+                {group.execution_mode && (
                   <>
-                    <span className="shrink-0 text-muted-foreground/40">·</span>
-                    {Object.entries(imStatus)
-                      .filter(([, connected]) => connected)
-                      .map(([channel]) => (
-                        <span
-                          key={channel}
-                          // `body { word-break: break-word }` drops the
-                          // min-content floor to a single character, so an
-                          // unguarded badge collapses into a vertical column on
-                          // narrow headers instead of keeping its label intact.
-                          className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap"
-                        >
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-                          {CHANNEL_LABEL[channel] ?? channel}
-                        </span>
-                      ))}
+                    <span className="hidden shrink-0 text-muted-foreground/40 sm:inline">
+                      ·
+                    </span>
+                    <span
+                      className={`hidden shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[10px] font-medium sm:inline-flex ${group.execution_mode === 'host' ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-800' : 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/30 dark:text-sky-300 dark:border-sky-800'}`}
+                    >
+                      {group.execution_mode === 'host' ? '宿主机' : 'Docker'}
+                    </span>
                   </>
                 )}
+                <span className="shrink-0 text-muted-foreground/40">·</span>
+                <span
+                  className={cn(
+                    'inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium',
+                    interactionMode === 'proactive'
+                      ? 'border-primary/30 bg-primary/5 text-primary'
+                      : 'border-border bg-muted/50 text-muted-foreground',
+                  )}
+                  title={
+                    interactionMode === 'proactive'
+                      ? '主动模式：由智能体决定何时发送 0～多条独立消息'
+                      : 'Assistant 模式：框架在任务完成后交付一条主回复'
+                  }
+                  aria-label={
+                    interactionMode === 'proactive'
+                      ? '当前为主动模式'
+                      : '当前为 Assistant 模式'
+                  }
+                >
+                  {interactionMode === 'proactive' ? '主动' : 'Assistant'}
+                </span>
+                {isOwnHome &&
+                  imStatus &&
+                  Object.entries(imStatus).some(([, v]) => v) && (
+                    <>
+                      <span className="shrink-0 text-muted-foreground/40">
+                        ·
+                      </span>
+                      {Object.entries(imStatus)
+                        .filter(([, connected]) => connected)
+                        .map(([channel]) => (
+                          <span
+                            key={channel}
+                            // `body { word-break: break-word }` drops the
+                            // min-content floor to a single character, so an
+                            // unguarded badge collapses into a vertical column on
+                            // narrow headers instead of keeping its label intact.
+                            className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap"
+                          >
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                            {CHANNEL_LABEL[channel] ?? channel}
+                          </span>
+                        ))}
+                    </>
+                  )}
+              </div>
             </div>
-          </div>
-          {currentContextWaiting && (
-            <span className="hidden h-8 shrink-0 items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 sm:inline-flex">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-              运行中
-            </span>
-          )}
-          {canModifyWorkspaceConfig && (
-            <button
-              type="button"
-              onClick={() => setShowInteractionModeDialog(true)}
-              className="inline-flex h-11 w-11 items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:h-9 sm:w-auto sm:px-2.5"
-              title="工作区设置"
-              aria-label="工作区设置"
-            >
-              <Settings2 className="h-4 w-4" />
-              <span className="hidden xl:inline">工作区设置</span>
-            </button>
-          )}
-          {canModifyWorkspaceConfig && (
-            <button
-              type="button"
-              onClick={() => setBindingAgentId(WORKSPACE_BINDING)}
-              className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-              title="管理工作区群聊绑定"
-              aria-label="管理工作区群聊绑定"
-            >
-              <Link className="h-4 w-4" />
-              <span className="hidden sm:inline">渠道绑定</span>
-            </button>
-          )}
-          <button
-            onClick={toggleTheme}
-            className="hidden min-h-9 min-w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex cursor-pointer"
-            title={
-              theme === 'light'
-                ? '切换到暗色模式'
-                : theme === 'dark'
-                  ? '跟随系统'
-                  : '切换到亮色模式'
-            }
-            aria-label={
-              theme === 'light'
-                ? '切换到暗色模式'
-                : theme === 'dark'
-                  ? '跟随系统'
-                  : '切换到亮色模式'
-            }
-          >
-            {theme === 'light' ? (
-              <Moon className="w-5 h-5" />
-            ) : theme === 'dark' ? (
-              <Monitor className="w-5 h-5" />
-            ) : (
-              <Sun className="w-5 h-5" />
-            )}
-          </button>
-          <button
-            onClick={handleContextPanelToggle}
-            className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
-            title={panelOpen ? '收起上下文面板' : '展开上下文面板'}
-            aria-label={panelOpen ? '收起上下文面板' : '展开上下文面板'}
-          >
-            {panelOpen ? (
-              <PanelRightClose className="h-4 w-4" />
-            ) : (
-              <PanelRightOpen className="h-4 w-4" />
-            )}
-          </button>
-        </div>
-
-        {/* Message channel setup banner for home container without channel config */}
-        {isOwnHome &&
-          imStatus &&
-          !Object.values(imStatus).some(Boolean) &&
-          !imBannerDismissed && (
-            <div className="flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-sm">
-              <Link className="w-4 h-4 flex-shrink-0" />
-              <span className="flex-1 min-w-0">
-                未配置消息渠道（飞书 / Telegram / Discord / QQ / 微信 / 钉钉 /
-                WhatsApp），消息无法与 Miniclaw 的直接对话互通
+            {currentContextWaiting && (
+              <span className="hidden h-8 shrink-0 items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 sm:inline-flex">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                运行中
               </span>
-              <button
-                onClick={() => navigate('/setup/channels')}
-                className="flex-shrink-0 px-3 py-1 text-xs font-medium rounded-md bg-amber-600 text-white hover:bg-amber-700 transition-colors cursor-pointer"
-              >
-                去配置
-              </button>
-              <button
-                onClick={() => {
-                  setImBannerDismissed(true);
-                  localStorage.setItem('im-banner-dismissed', '1');
-                }}
-                className="flex-shrink-0 p-0.5 rounded hover:bg-amber-200/60 transition-colors cursor-pointer"
-                aria-label="关闭"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-
-        {/* Main conversation canvas */}
-        <div className="flex-1 flex overflow-hidden min-h-0">
-          {/* Messages Area */}
-          <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
-            {activeAgentTab && isConversationTab ? (
-              <>
-                <MessageList
-                  key={`conv-${activeAgentTab}`}
-                  messages={agentMessages[activeAgentTab] || []}
-                  loading={false}
-                  hasMore={!!agentHasMore[activeAgentTab]}
-                  onLoadMore={() =>
-                    loadAgentMessages(groupJid, activeAgentTab, true)
-                  }
-                  scrollTrigger={scrollTrigger}
-                  groupJid={groupJid}
-                  isWaiting={currentContextWaiting}
-                  agentId={activeAgentTab}
-                  contextLabel={currentContextName}
-                  agentName={agentProfileLabel}
-                  agentAvatarUrl={group?.agent_profile_avatar_url}
-                  agentAvatarEmoji={group?.agent_profile_avatar_emoji}
-                  agentAvatarColor={group?.agent_profile_avatar_color}
-                  interactionMode={interactionMode}
-                  onSend={(content) => {
-                    handleActiveAgentSend(content);
-                  }}
-                />
-                <MessageInput
-                  onSend={handleActiveAgentSend}
-                  groupJid={groupJid}
-                  contextLabel={currentContextName}
-                  isRunning={currentContextWaiting}
-                  onStop={
-                    agentStreaming[activeAgentTab]?.interrupted
-                      ? undefined
-                      : () =>
-                          interruptQuery(`${groupJid}#agent:${activeAgentTab}`)
-                  }
-                  queuedFollowUps={queuedFollowUps}
-                  onFollowUpAction={(item, action, content) =>
-                    actOnFollowUp(
-                      followUpChatJid,
-                      item.id,
-                      action,
-                      item.delivery_run_id,
-                      content,
-                    )
-                  }
-                  onResetSession={
-                    canModifyWorkspaceConfig
-                      ? () => {
-                          setResetAgentId(activeAgentTab);
-                          setShowResetConfirm(true);
-                        }
-                      : undefined
-                  }
-                />
-              </>
-            ) : (
-              <>
-                <MessageList
-                  key={`main-${groupJid}`}
-                  messages={groupMessages || []}
-                  loading={loading}
-                  hasMore={hasMoreMessages}
-                  onLoadMore={handleLoadMore}
-                  scrollTrigger={scrollTrigger}
-                  groupJid={groupJid}
-                  isWaiting={isWaiting}
-                  agentName={agentProfileLabel}
-                  agentAvatarUrl={group?.agent_profile_avatar_url}
-                  agentAvatarEmoji={group?.agent_profile_avatar_emoji}
-                  agentAvatarColor={group?.agent_profile_avatar_color}
-                  interactionMode={interactionMode}
-                  onSend={(content) => handleSend(content)}
-                />
-                <MessageInput
-                  onSend={handleSend}
-                  groupJid={groupJid}
-                  isRunning={currentContextWaiting}
-                  onStop={
-                    mainInterrupted ? undefined : () => interruptQuery(groupJid)
-                  }
-                  queuedFollowUps={queuedFollowUps}
-                  onFollowUpAction={(item, action, content) =>
-                    actOnFollowUp(
-                      followUpChatJid,
-                      item.id,
-                      action,
-                      item.delivery_run_id,
-                      content,
-                    )
-                  }
-                  onResetSession={
-                    canModifyWorkspaceConfig
-                      ? () => {
-                          setResetAgentId(null);
-                          setShowResetConfirm(true);
-                        }
-                      : undefined
-                  }
-                  onToggleTerminal={
-                    canUseTerminal ? handleTerminalToggle : undefined
-                  }
-                />
-              </>
             )}
-          </div>
-        </div>
-
-        {/* Desktop: Bottom terminal panel with drag handle */}
-        {canUseTerminal && terminalMounted && (
-          <>
-            {/* Drag handle */}
-            {terminalVisible && (
-              <div
-                onMouseDown={handleDragStart}
-                onTouchStart={handleTouchDragStart}
-                className="hidden lg:flex h-1 bg-muted hover:bg-brand-400 cursor-row-resize items-center justify-center transition-colors group"
+            {canModifyWorkspaceConfig && (
+              <button
+                type="button"
+                onClick={() => setShowInteractionModeDialog(true)}
+                className="inline-flex h-11 w-11 items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer sm:h-9 sm:w-auto sm:px-2.5"
+                title="工作区设置"
+                aria-label="工作区设置"
               >
-                <div className="w-8 h-0.5 rounded-full bg-muted-foreground group-hover:bg-primary transition-colors" />
+                <Settings2 className="h-4 w-4" />
+                <span className="hidden xl:inline">工作区设置</span>
+              </button>
+            )}
+            {canModifyWorkspaceConfig && (
+              <button
+                type="button"
+                onClick={() => setBindingAgentId(WORKSPACE_BINDING)}
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                title="管理工作区群聊绑定"
+                aria-label="管理工作区群聊绑定"
+              >
+                <Link className="h-4 w-4" />
+                <span className="hidden sm:inline">渠道绑定</span>
+              </button>
+            )}
+            <button
+              onClick={toggleTheme}
+              className="hidden min-h-9 min-w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex cursor-pointer"
+              title={
+                theme === 'light'
+                  ? '切换到暗色模式'
+                  : theme === 'dark'
+                    ? '跟随系统'
+                    : '切换到亮色模式'
+              }
+              aria-label={
+                theme === 'light'
+                  ? '切换到暗色模式'
+                  : theme === 'dark'
+                    ? '跟随系统'
+                    : '切换到亮色模式'
+              }
+            >
+              {theme === 'light' ? (
+                <Moon className="w-5 h-5" />
+              ) : theme === 'dark' ? (
+                <Monitor className="w-5 h-5" />
+              ) : (
+                <Sun className="w-5 h-5" />
+              )}
+            </button>
+            <button
+              ref={contextTriggerRef}
+              onClick={handleContextPanelToggle}
+              className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              title={panelOpen ? '收起上下文面板' : '展开上下文面板'}
+              aria-label={panelOpen ? '收起上下文面板' : '展开上下文面板'}
+            >
+              {panelOpen ? (
+                <PanelRightClose className="h-4 w-4" />
+              ) : (
+                <PanelRightOpen className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+          <RunStatus
+            groupJid={groupJid}
+            agentId={activeAgentTab}
+            waiting={currentContextWaiting}
+          />
+
+          {/* Message channel setup banner for home container without channel config */}
+          {isOwnHome &&
+            imStatus &&
+            !Object.values(imStatus).some(Boolean) &&
+            !imBannerDismissed && (
+              <div className="workbench-channel-notice flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-sm">
+                <Link className="w-4 h-4 flex-shrink-0" />
+                <span className="flex-1 min-w-0">
+                  未配置消息渠道（飞书 / Telegram / Discord / QQ / 微信 / 钉钉 /
+                  WhatsApp），消息无法与 Miniclaw 的直接对话互通
+                </span>
+                <button
+                  onClick={() => navigate('/setup/channels')}
+                  className="flex-shrink-0 px-3 py-1 text-xs font-medium rounded-md bg-amber-600 text-white hover:bg-amber-700 transition-colors cursor-pointer"
+                >
+                  去配置
+                </button>
+                <button
+                  onClick={() => {
+                    setImBannerDismissed(true);
+                    localStorage.setItem('im-banner-dismissed', '1');
+                  }}
+                  className="flex-shrink-0 p-0.5 rounded hover:bg-amber-200/60 transition-colors cursor-pointer"
+                  aria-label="关闭"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
             )}
-            {/* Terminal panel */}
-            <div
-              className={`hidden lg:block flex-shrink-0 overflow-hidden transition-[height] duration-200 ${
-                terminalVisible ? 'border-t border-border' : 'border-t-0'
-              }`}
-              style={{ height: terminalVisible ? terminalHeight : 0 }}
-            >
-              <Suspense fallback={null}>
-                <TerminalPanel
-                  groupJid={groupJid}
-                  visible={terminalVisible}
-                  onHide={() => setTerminalVisible(false)}
-                  onDelete={() => {
-                    setTerminalVisible(false);
-                    setTerminalMounted(false);
-                  }}
-                />
-              </Suspense>
+
+          {/* Main conversation canvas */}
+          <div className="workbench-conversation relative isolate flex-1 flex overflow-hidden min-h-0">
+            <SceneLayer
+              mode={hasConversation ? 'conversation' : 'welcome'}
+              assetId="rain-archive"
+            />
+            {/* Messages Area */}
+            <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+              {activeAgentTab && isConversationTab ? (
+                <>
+                  <MessageList
+                    key={`conv-${activeAgentTab}`}
+                    messages={agentMessages[activeAgentTab] || []}
+                    loading={false}
+                    hasMore={!!agentHasMore[activeAgentTab]}
+                    onLoadMore={() =>
+                      loadAgentMessages(groupJid, activeAgentTab, true)
+                    }
+                    scrollTrigger={scrollTrigger}
+                    groupJid={groupJid}
+                    isWaiting={currentContextWaiting}
+                    agentId={activeAgentTab}
+                    contextLabel={currentContextName}
+                    agentName={agentProfileLabel}
+                    agentAvatarUrl={group?.agent_profile_avatar_url}
+                    agentAvatarEmoji={group?.agent_profile_avatar_emoji}
+                    agentAvatarColor={group?.agent_profile_avatar_color}
+                    interactionMode={interactionMode}
+                    onSuggestDraft={suggestDraft}
+                  />
+                  <MessageInput
+                    draftSuggestion={draftSuggestion}
+                    onSend={handleActiveAgentSend}
+                    groupJid={groupJid}
+                    conversationId={activeAgentTab}
+                    contextLabel={currentContextName}
+                    isRunning={currentContextWaiting}
+                    onStop={
+                      agentStreaming[activeAgentTab]?.interrupted
+                        ? undefined
+                        : () =>
+                            interruptQuery(
+                              `${groupJid}#agent:${activeAgentTab}`,
+                            )
+                    }
+                    queuedFollowUps={queuedFollowUps}
+                    onFollowUpAction={(item, action, content) =>
+                      actOnFollowUp(
+                        followUpChatJid,
+                        item.id,
+                        action,
+                        item.delivery_run_id,
+                        content,
+                      )
+                    }
+                    onResetSession={
+                      canModifyWorkspaceConfig
+                        ? () => {
+                            setResetAgentId(activeAgentTab);
+                            setShowResetConfirm(true);
+                          }
+                        : undefined
+                    }
+                  />
+                </>
+              ) : (
+                <>
+                  <MessageList
+                    key={`main-${groupJid}`}
+                    messages={groupMessages || []}
+                    loading={loading}
+                    hasMore={hasMoreMessages}
+                    onLoadMore={handleLoadMore}
+                    scrollTrigger={scrollTrigger}
+                    groupJid={groupJid}
+                    isWaiting={isWaiting}
+                    agentName={agentProfileLabel}
+                    agentAvatarUrl={group?.agent_profile_avatar_url}
+                    agentAvatarEmoji={group?.agent_profile_avatar_emoji}
+                    agentAvatarColor={group?.agent_profile_avatar_color}
+                    interactionMode={interactionMode}
+                    onSuggestDraft={suggestDraft}
+                  />
+                  <MessageInput
+                    draftSuggestion={draftSuggestion}
+                    onSend={handleSend}
+                    groupJid={groupJid}
+                    isRunning={currentContextWaiting}
+                    onStop={
+                      mainInterrupted
+                        ? undefined
+                        : () => interruptQuery(groupJid)
+                    }
+                    queuedFollowUps={queuedFollowUps}
+                    onFollowUpAction={(item, action, content) =>
+                      actOnFollowUp(
+                        followUpChatJid,
+                        item.id,
+                        action,
+                        item.delivery_run_id,
+                        content,
+                      )
+                    }
+                    onResetSession={
+                      canModifyWorkspaceConfig
+                        ? () => {
+                            setResetAgentId(null);
+                            setShowResetConfirm(true);
+                          }
+                        : undefined
+                    }
+                    onToggleTerminal={
+                      canUseTerminal ? handleTerminalToggle : undefined
+                    }
+                  />
+                </>
+              )}
             </div>
-          </>
-        )}
-      </div>
+          </div>
 
-      <aside
-        className={cn(
-          'hidden h-full shrink-0 overflow-hidden transition-[width] duration-200 ease-out lg:flex',
-          panelOpen ? 'w-80 border-l border-border/70' : 'w-0',
-        )}
-        aria-hidden={!panelOpen}
-        inert={!panelOpen}
-      >
-        {/* 首次打开前不挂载：面板默认关闭，w-0+inert 只是视觉隐藏，此前
+          {/* Desktop: Bottom terminal panel with drag handle */}
+          {canUseTerminal && terminalMounted && (
+            <>
+              {/* Drag handle */}
+              {terminalVisible && (
+                <div
+                  onMouseDown={handleDragStart}
+                  onTouchStart={handleTouchDragStart}
+                  className="hidden lg:flex h-1 bg-muted hover:bg-brand-400 cursor-row-resize items-center justify-center transition-colors group"
+                >
+                  <div className="w-8 h-0.5 rounded-full bg-muted-foreground group-hover:bg-primary transition-colors" />
+                </div>
+              )}
+              {/* Terminal panel */}
+              <div
+                className={`hidden lg:block flex-shrink-0 overflow-hidden transition-[height] duration-200 ${
+                  terminalVisible ? 'border-t border-border' : 'border-t-0'
+                }`}
+                style={{ height: terminalVisible ? terminalHeight : 0 }}
+              >
+                <Suspense fallback={null}>
+                  <TerminalPanel
+                    groupJid={groupJid}
+                    visible={terminalVisible}
+                    onHide={() => setTerminalVisible(false)}
+                    onDelete={() => {
+                      setTerminalVisible(false);
+                      setTerminalMounted(false);
+                    }}
+                  />
+                </Suspense>
+              </div>
+            </>
+          )}
+        </div>
+
+        <aside
+          className={cn(
+            'hidden h-full shrink-0 overflow-hidden transition-[width] duration-200 ease-out lg:flex',
+            panelOpen ? 'w-80 border-l border-border/70' : 'w-0',
+          )}
+          aria-hidden={!panelOpen}
+          inert={!panelOpen}
+        >
+          {/* 首次打开前不挂载：面板默认关闭，w-0+inert 只是视觉隐藏，此前
             FilePanel 首屏就会发 /files 请求。打开过之后保持挂载以保留收起动画。 */}
-        <div className="h-full w-80 shrink-0">
-          {panelEverOpened && renderContextPanel()}
-        </div>
-      </aside>
+          <div className="h-full w-80 shrink-0">
+            {panelEverOpened && renderContextPanel()}
+          </div>
+        </aside>
 
-      {mobileSessionsVisible && (
-        <div className="flex h-full min-w-0 flex-1 bg-background pt-[env(safe-area-inset-top)] lg:hidden">
-          {renderSessionSidebar(true)}
-        </div>
-      )}
+        {mobileSessionsVisible && (
+          <div className="flex h-full min-w-0 flex-1 bg-background pt-[env(safe-area-inset-top)] lg:hidden">
+            {renderSessionSidebar(true)}
+          </div>
+        )}
 
-      <Sheet open={mobileContextOpen} onOpenChange={setMobileContextOpen}>
-        {/* The height must carry the same `data-[side=bottom]` variant as the
+        <Sheet open={mobileContextOpen} onOpenChange={setMobileContextOpen}>
+          {/* The height must carry the same `data-[side=bottom]` variant as the
             default it replaces. An unvariated `h-[80dvh]` survives merging but
             loses on specificity, leaving the sheet at `h-auto` — it then grows
             with the file list, covers the viewport and cannot scroll. */}
-        <SheetContent
-          side="bottom"
-          data-testid="mobile-context-sheet"
-          className="gap-0 p-0 data-[side=bottom]:h-[80dvh]"
-        >
-          <SheetHeader className="sr-only">
-            <SheetTitle>上下文面板</SheetTitle>
-            <SheetDescription>
-              查看当前上下文的文件和运行信息。
-            </SheetDescription>
-          </SheetHeader>
-          {renderContextPanel(true)}
-        </SheetContent>
-      </Sheet>
+          <SheetContent
+            side="bottom"
+            data-testid="mobile-context-sheet"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              contextTriggerRef.current?.focus();
+            }}
+            className="gap-0 p-0 data-[side=bottom]:h-[80dvh]"
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>上下文面板</SheetTitle>
+              <SheetDescription>
+                查看当前上下文的文件和运行信息。
+              </SheetDescription>
+            </SheetHeader>
+            {renderContextPanel(true)}
+          </SheetContent>
+        </Sheet>
+        <Sheet open={desktopSessionsOpen} onOpenChange={setDesktopSessionsOpen}>
+          <SheetContent
+            side="left"
+            className="gap-0 p-0"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              sessionTriggerRef.current?.focus();
+            }}
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>对话列表</SheetTitle>
+              <SheetDescription>选择当前工作区的对话。</SheetDescription>
+            </SheetHeader>
+            {renderSessionSidebar()}
+          </SheetContent>
+        </Sheet>
 
-      <WorkspaceInteractionModeDialog
-        open={showInteractionModeDialog}
-        workspaceName={workspaceDisplayName}
-        currentMode={interactionMode}
-        onClose={() => setShowInteractionModeDialog(false)}
-        onSave={(mode) => updateInteractionMode(groupJid, mode)}
-      />
-
-      {/* Mobile: Terminal sheet */}
-      <Sheet
-        open={mobileTerminal}
-        onOpenChange={(v) => !v && setMobileTerminal(false)}
-      >
-        <SheetContent
-          side="bottom"
-          className="p-0 data-[side=bottom]:h-[85dvh]"
-        >
-          <SheetHeader className="px-4 pt-4 pb-2">
-            <SheetTitle>终端</SheetTitle>
-            <SheetDescription className="sr-only">
-              使用当前工作区的终端。
-            </SheetDescription>
-          </SheetHeader>
-          <div className="flex-1 overflow-hidden h-[calc(85dvh-56px)]">
-            <Suspense fallback={null}>
-              <TerminalPanel
-                groupJid={groupJid}
-                visible
-                onHide={() => setMobileTerminal(false)}
-                onDelete={() => setMobileTerminal(false)}
-              />
-            </Suspense>
-          </div>
-        </SheetContent>
-      </Sheet>
-
-      {/* Reset session confirm dialog */}
-      <ConfirmDialog
-        open={showResetConfirm}
-        onClose={() => setShowResetConfirm(false)}
-        onConfirm={handleResetSession}
-        title="清除上下文"
-        message={
-          resetAgentId
-            ? '将清除该子对话的 Claude 会话上下文，下次发送消息时将开始全新会话。聊天记录不受影响。'
-            : '将清除当前对话的 Claude 上下文并停止运行中的智能体进程，下次发送消息时将开始全新会话。聊天记录和其他对话不受影响。'
-        }
-        confirmText="清除"
-        confirmVariant="danger"
-        loading={resetLoading}
-      />
-
-      {/* IM binding dialog */}
-      {bindingAgentId && (
-        <ImBindingDialog
-          open={!!bindingAgentId}
-          groupJid={groupJid}
-          agentId={
-            bindingAgentId === MAIN_BINDING ||
-            bindingAgentId === WORKSPACE_BINDING
-              ? null
-              : bindingAgentId
-          }
-          targetMode={
-            bindingAgentId === WORKSPACE_BINDING ? 'workspace' : 'session'
-          }
-          agent={
-            bindingAgentId !== MAIN_BINDING &&
-            bindingAgentId !== WORKSPACE_BINDING
-              ? agents.find((a) => a.id === bindingAgentId)
-              : undefined
-          }
-          onClose={() => {
-            setBindingAgentId(null);
-          }}
+        <WorkspaceInteractionModeDialog
+          open={showInteractionModeDialog}
+          workspaceName={workspaceDisplayName}
+          currentMode={interactionMode}
+          onClose={() => setShowInteractionModeDialog(false)}
+          onSave={(mode) => updateInteractionMode(groupJid, mode)}
         />
-      )}
 
-      <PromptDialog
-        open={renameTarget !== null}
-        title="重命名对话"
-        label="对话名称"
-        placeholder="输入新名称"
-        defaultValue={renameTarget?.name ?? ''}
-        onConfirm={(name) => {
-          if (renameTarget)
-            renameConversation(groupJid, renameTarget.agentId, name);
-        }}
-        onClose={() => setRenameTarget(null)}
-      />
+        {/* Mobile: Terminal sheet */}
+        <Sheet
+          open={mobileTerminal}
+          onOpenChange={(v) => !v && setMobileTerminal(false)}
+        >
+          <SheetContent
+            side="bottom"
+            className="p-0 data-[side=bottom]:h-[85dvh]"
+          >
+            <SheetHeader className="px-4 pt-4 pb-2">
+              <SheetTitle>终端</SheetTitle>
+              <SheetDescription className="sr-only">
+                使用当前工作区的终端。
+              </SheetDescription>
+            </SheetHeader>
+            <div className="flex-1 overflow-hidden h-[calc(85dvh-56px)]">
+              <Suspense fallback={null}>
+                <TerminalPanel
+                  groupJid={groupJid}
+                  visible
+                  onHide={() => setMobileTerminal(false)}
+                  onDelete={() => setMobileTerminal(false)}
+                />
+              </Suspense>
+            </div>
+          </SheetContent>
+        </Sheet>
+
+        {/* Reset session confirm dialog */}
+        <ConfirmDialog
+          open={showResetConfirm}
+          onClose={() => setShowResetConfirm(false)}
+          onConfirm={handleResetSession}
+          title="清除上下文"
+          message={
+            resetAgentId
+              ? '将清除该子对话的 Claude 会话上下文，下次发送消息时将开始全新会话。聊天记录不受影响。'
+              : '将清除当前对话的 Claude 上下文并停止运行中的智能体进程，下次发送消息时将开始全新会话。聊天记录和其他对话不受影响。'
+          }
+          confirmText="清除"
+          confirmVariant="danger"
+          loading={resetLoading}
+        />
+
+        {/* IM binding dialog */}
+        {bindingAgentId && (
+          <ImBindingDialog
+            open={!!bindingAgentId}
+            groupJid={groupJid}
+            agentId={
+              bindingAgentId === MAIN_BINDING ||
+              bindingAgentId === WORKSPACE_BINDING
+                ? null
+                : bindingAgentId
+            }
+            targetMode={
+              bindingAgentId === WORKSPACE_BINDING ? 'workspace' : 'session'
+            }
+            agent={
+              bindingAgentId !== MAIN_BINDING &&
+              bindingAgentId !== WORKSPACE_BINDING
+                ? agents.find((a) => a.id === bindingAgentId)
+                : undefined
+            }
+            onClose={() => {
+              setBindingAgentId(null);
+            }}
+          />
+        )}
+
+        <PromptDialog
+          open={renameTarget !== null}
+          title="重命名对话"
+          label="对话名称"
+          placeholder="输入新名称"
+          defaultValue={renameTarget?.name ?? ''}
+          onConfirm={(name) => {
+            if (renameTarget)
+              renameConversation(groupJid, renameTarget.agentId, name);
+          }}
+          onClose={() => setRenameTarget(null)}
+        />
+      </WorkspaceTransition>
     </div>
   );
 }

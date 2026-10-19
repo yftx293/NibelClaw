@@ -20,7 +20,7 @@ export function BottomTabBar() {
     <>
       <div className="pwa-bottom-guard" aria-hidden="true" />
       <div className={`floating-nav-container ${isCompact ? 'compact' : ''}`}>
-        <nav className="floating-nav">
+        <nav className="floating-nav archive-mobile-nav">
           {navItems.map(({ path, icon: Icon, label }) => {
             const isActive = location.pathname.startsWith(path);
             return (

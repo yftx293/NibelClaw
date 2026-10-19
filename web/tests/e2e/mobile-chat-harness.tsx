@@ -128,10 +128,17 @@ useFileStore.setState({
   saveFileContent: async () => true,
 });
 
+function HarnessView() {
+  const selected = useChatStore((state) => state.currentGroup) || groupJid;
+  return (
+    <main className="workbench-app h-[100dvh] overflow-hidden bg-background">
+      <ChatView groupJid={selected} />
+    </main>
+  );
+}
+
 createRoot(document.getElementById('root')!).render(
   <MemoryRouter initialEntries={['/chat/e2e-mobile']}>
-    <main className="h-[100dvh] overflow-hidden bg-background">
-      <ChatView groupJid={groupJid} />
-    </main>
+    <HarnessView />
   </MemoryRouter>,
 );

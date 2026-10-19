@@ -1008,7 +1008,7 @@ export function FilePanel({ groupJid, onClose }: FilePanelProps) {
   };
 
   return (
-    <div className="w-full h-full border-l border-border bg-background flex flex-col">
+    <div className="workbench-panel w-full h-full border-l border-border bg-background flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <h3 className="font-semibold text-foreground text-sm">

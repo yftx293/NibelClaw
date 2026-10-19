@@ -59,6 +59,7 @@ interface PendingImage {
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 
 interface MessageInputProps {
+  draftSuggestion?: { text: string; id: number; context: string } | null;
   /**
    * 发送回调。返回 boolean 表示发送是否成功：
    * - true：MessageInput 清空输入框和附件
@@ -70,6 +71,7 @@ interface MessageInputProps {
     followUpBehavior?: FollowUpMode,
   ) => Promise<boolean> | boolean;
   groupJid?: string;
+  conversationId?: string | null;
   disabled?: boolean;
   contextLabel?: string;
   onResetSession?: () => void;
@@ -86,8 +88,10 @@ interface MessageInputProps {
 }
 
 export function MessageInput({
+  draftSuggestion,
   onSend,
   groupJid,
+  conversationId,
   disabled = false,
   contextLabel,
   onResetSession,
@@ -97,6 +101,12 @@ export function MessageInput({
   queuedFollowUps = [],
   onFollowUpAction,
 }: MessageInputProps) {
+  // Keep main-conversation keys compatible; sub-conversations get stable IDs.
+  const draftKey = groupJid
+    ? conversationId
+      ? `${groupJid}#agent:${conversationId}`
+      : groupJid
+    : undefined;
   const [content, setContent] = useState('');
   const [showActions, setShowActions] = useState(false);
   const [pendingFiles, setPendingFiles] = useState<PendingFile[]>([]);
@@ -124,7 +134,7 @@ export function MessageInput({
   const draftTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
-  const prevGroupJidRef = useRef<string | undefined>(groupJid);
+  const prevDraftKeyRef = useRef<string | undefined>(draftKey);
   const groupJidRef = useRef(groupJid);
   groupJidRef.current = groupJid;
 
@@ -167,21 +177,21 @@ export function MessageInput({
     };
   }, []);
 
-  // Restore draft when groupJid changes (including initial mount)
+  // Restore by conversation, including switches inside the same workspace.
   useEffect(() => {
     // Save current draft before switching
-    if (prevGroupJidRef.current && prevGroupJidRef.current !== groupJid) {
+    if (prevDraftKeyRef.current && prevDraftKeyRef.current !== draftKey) {
       const currentText = content.trim();
       if (currentText) {
-        saveDraft(prevGroupJidRef.current, currentText);
+        saveDraft(prevDraftKeyRef.current, currentText);
       } else {
-        clearDraft(prevGroupJidRef.current);
+        clearDraft(prevDraftKeyRef.current);
       }
     }
-    prevGroupJidRef.current = groupJid;
+    prevDraftKeyRef.current = draftKey;
 
     // Load draft for new group
-    const draft = groupJid ? drafts[groupJid] || '' : '';
+    const draft = draftKey ? drafts[draftKey] || '' : '';
     setContent(draft);
     // Drop pending attachments staged for the previous group — they must not
     // leak into the newly-selected conversation (会话隔离). Release image
@@ -197,7 +207,7 @@ export function MessageInput({
       draftTimerRef.current = undefined;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groupJid]);
+  }, [draftKey]);
 
   // Cleanup debounce timer on unmount, save current draft
   useEffect(() => {
@@ -215,15 +225,22 @@ export function MessageInput({
         clearTimeout(draftTimerRef.current);
       }
       draftTimerRef.current = setTimeout(() => {
-        if (groupJid) {
-          saveDraft(groupJid, text.trim());
+        if (draftKey) {
+          saveDraft(draftKey, text.trim());
         }
       }, 300);
     },
-    [groupJid, saveDraft],
+    [draftKey, saveDraft],
   );
 
   // Auto-resize textarea (1-6 lines)
+  useEffect(() => {
+    if (!draftSuggestion || draftSuggestion.context !== draftKey) return;
+    setContent(draftSuggestion.text);
+    debouncedSaveDraft(draftSuggestion.text);
+    textareaRef.current?.focus();
+  }, [draftSuggestion, draftKey, debouncedSaveDraft]);
+
   // useLayoutEffect runs BEFORE paint → height update is invisible to the user (no jitter)
   useLayoutEffect(() => {
     const textarea = textareaRef.current;
@@ -307,7 +324,7 @@ export function MessageInput({
     if (ok) {
       successTap();
       setContent('');
-      if (groupJid) clearDraft(groupJid);
+      if (draftKey) clearDraft(draftKey);
       if (draftTimerRef.current) {
         clearTimeout(draftTimerRef.current);
         draftTimerRef.current = undefined;
@@ -319,7 +336,7 @@ export function MessageInput({
       }
     } else {
       // 失败：保留输入、保留附件；同步保存草稿，刷新/崩溃也能恢复。
-      if (groupJid && trimmed) saveDraft(groupJid, trimmed);
+      if (draftKey && trimmed) saveDraft(draftKey, trimmed);
       setSendError('发送失败，输入已保留，请重试');
       setTimeout(() => setSendError(null), 4000);
     }
@@ -790,7 +807,7 @@ export function MessageInput({
 
   return (
     <div
-      className="pt-1 pb-3 bg-surface dark:bg-background max-lg:bg-background/60 max-lg:backdrop-blur-xl max-lg:saturate-[1.8] max-lg:border-t max-lg:border-border/40 relative"
+      className="workbench-composer pt-1 pb-3 relative"
       style={{
         paddingBottom: `max(0.75rem, env(safe-area-inset-bottom, 0px), var(--keyboard-height, 0px))`,
       }}
@@ -991,6 +1008,7 @@ export function MessageInput({
 
         {/* Main input card */}
         <div
+          data-workbench-input
           className={
             isCompact
               ? 'bg-surface border border-border rounded-lg'
@@ -1109,6 +1127,7 @@ export function MessageInput({
           {/* Textarea */}
           <div className="px-4 pt-3 pb-1">
             <textarea
+              aria-label="消息草稿"
               ref={textareaRef}
               value={content}
               onChange={(e) => {
@@ -1203,7 +1222,7 @@ export function MessageInput({
                 showStop && !disabled && !stopping
                   ? 'bg-foreground text-background hover:bg-foreground/90'
                   : canSend && !disabled && !sending
-                    ? 'bg-primary text-white hover:bg-primary/90 max-lg:shadow-[0_2px_8px_rgba(249,115,22,0.3)]'
+                    ? 'bg-action text-action-foreground hover:bg-action-hover'
                     : 'bg-muted text-muted-foreground'
               } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
             >

@@ -56,6 +56,7 @@ export function PreviewDialog({
           )}
         />
         <DialogPrimitive.Content
+          data-workbench-preview
           aria-describedby={undefined}
           onCloseAutoFocus={(event) => {
             onCloseAutoFocus?.(event);

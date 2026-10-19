@@ -227,24 +227,24 @@ export function UnifiedSidebar({
     );
   };
 
-  const panelWidth = showWorkspaceList ? '16.5rem' : '0';
+  const panelWidth = showWorkspaceList ? '248px' : '0';
 
   return (
     <TooltipProvider delayDuration={200}>
       <div className="h-full flex flex-shrink-0">
         <nav
           aria-label="主导航"
-          className="app-nav-rail w-[4.5rem] h-full flex flex-col items-center py-3 gap-1 flex-shrink-0"
+          className="app-nav-rail w-[72px] h-full flex flex-col items-center py-3 gap-1 flex-shrink-0"
         >
-          <div className="w-11 h-11 mb-3 flex-shrink-0">
-            <BrandMark compact size={44} />
+          <div className="w-[44px] h-[44px] mb-3 flex-shrink-0">
+            <BrandMark compact illustrated size={44} />
           </div>
 
           {navItems.map(({ path, icon: Icon, label }) => {
             const isChatItem = path === '/chat';
             const isActive = location.pathname.startsWith(path);
             const baseClass =
-              'app-nav-item w-12 h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors';
+              'app-nav-item w-[48px] h-[48px] rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors';
             const activeClass = isActive ? 'is-active' : '';
 
             return (
@@ -346,11 +346,19 @@ export function UnifiedSidebar({
           className="h-full overflow-hidden transition-[width] duration-200 ease-linear"
           style={{ width: panelWidth }}
         >
-          <div className="w-[16.5rem] h-full flex flex-col bg-sidebar border-r border-border">
-            <div className="flex items-center gap-2 px-4 pt-6 pb-3 mb-3 flex-shrink-0">
-              <span className="min-w-0 truncate text-lg font-semibold tracking-wider">
-                {appearance?.appName || PRODUCT_BRAND.name}
-              </span>
+          <div className="archive-sidebar w-[248px] h-full flex flex-col">
+            <div className="archive-sidebar-heading flex items-center gap-2 px-5 py-4 mb-3 flex-shrink-0">
+              <div className="min-w-0">
+                <span
+                  data-brand-name
+                  className="block min-w-0 truncate text-lg font-semibold tracking-wider"
+                >
+                  {appearance?.appName || PRODUCT_BRAND.name}
+                </span>
+                <span className="block mt-1 text-[9px] tracking-[0.19em] text-primary uppercase">
+                  Yanling Protocol
+                </span>
+              </div>
               <div className="flex-1" />
               <button
                 aria-label="收起智能体工作台"

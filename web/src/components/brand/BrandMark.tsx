@@ -1,15 +1,18 @@
 import { PRODUCT_BRAND } from '../../config/brand';
 import { cn } from '../../lib/utils';
+import { SCENE_ASSETS } from '../scene/assets';
 
 /** Typographic brand for the foundation stage; illustrated insignia arrives with assets. */
 export function BrandMark({
   compact = false,
   size = 40,
   className,
+  illustrated = false,
 }: {
   compact?: boolean;
   size?: number;
   className?: string;
+  illustrated?: boolean;
 }) {
   return (
     <span
@@ -22,7 +25,15 @@ export function BrandMark({
         aria-hidden="true"
         style={{ width: size, height: size, fontSize: size * 0.52 }}
       >
-        言
+        {illustrated ? (
+          <img
+            src={SCENE_ASSETS['dragon-flame'].src}
+            alt=""
+            className="h-full w-full object-contain p-0.5"
+          />
+        ) : (
+          '言'
+        )}
       </span>
       {!compact && (
         <span className="min-w-0 text-left" aria-hidden="true">

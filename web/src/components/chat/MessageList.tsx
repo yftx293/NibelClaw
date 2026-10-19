@@ -57,8 +57,8 @@ interface MessageListProps {
   agentAvatarEmoji?: string | null;
   agentAvatarColor?: string | null;
   interactionMode?: InteractionMode;
-  /** Callback to send a message (used for quick prompts in empty state) */
-  onSend?: (content: string) => void;
+  /** A quick prompt seeds an editable draft; it never submits. */
+  onSuggestDraft?: (content: string) => void;
 }
 
 type FlatItem =
@@ -98,7 +98,7 @@ export function MessageList({
   agentAvatarEmoji,
   agentAvatarColor,
   interactionMode = 'assistant',
-  onSend,
+  onSuggestDraft,
 }: MessageListProps) {
   const { mode: displayMode } = useDisplayMode();
   const thinkingCache = useChatStore((s) => s.thinkingCache ?? {});
@@ -300,6 +300,20 @@ export function MessageList({
     const parent = parentRef.current;
     if (!parent) return;
 
+    // Real reading intent cancels pending alignment/catch-up immediately,
+    // before the browser dispatches its asynchronous scroll event.
+    const yieldToReader = () => {
+      smoothScrollUntilRef.current = 0;
+      scrollStateRef.current.autoScroll = false;
+      setAutoScroll(false);
+      if (smoothCatchUpTimerRef.current !== null) {
+        window.clearTimeout(smoothCatchUpTimerRef.current);
+        smoothCatchUpTimerRef.current = null;
+      }
+    };
+    const handleWheel = (event: WheelEvent) => {
+      if (event.deltaY < 0) yieldToReader();
+    };
     const handleScroll = () => {
       // While a programmatic smooth scroll is animating, ignore intermediate
       // scroll events — they would briefly set autoScroll=false mid-animation
@@ -325,13 +339,20 @@ export function MessageList({
     };
 
     parent.addEventListener('scroll', handleScroll);
-    return () => parent.removeEventListener('scroll', handleScroll);
+    parent.addEventListener('wheel', handleWheel, { passive: true });
+    parent.addEventListener('touchmove', yieldToReader, { passive: true });
+    return () => {
+      parent.removeEventListener('scroll', handleScroll);
+      parent.removeEventListener('wheel', handleWheel);
+      parent.removeEventListener('touchmove', yieldToReader);
+    };
   }, [hasMore, loading, onLoadMore, groupJid]);
 
   // 新消息自动滚到底部
   useEffect(() => {
     if (autoScroll && timelineMessages.length > prevMessageCount.current) {
       requestAnimationFrame(() => {
+        if (!scrollStateRef.current.autoScroll) return;
         const parent = parentRef.current;
         if (!parent) return;
         smoothScrollUntilRef.current = Date.now() + SMOOTH_SCROLL_LOCK_MS;
@@ -373,7 +394,7 @@ export function MessageList({
       let handle: number;
       const correct = (depth: number) => {
         handle = requestAnimationFrame(() => {
-          if (parentRef.current) {
+          if (parentRef.current && scrollStateRef.current.autoScroll) {
             parentRef.current.scrollTop = parentRef.current.scrollHeight;
           }
           if (depth < 3) correct(depth + 1);
@@ -395,7 +416,7 @@ export function MessageList({
       timers.push(
         window.setTimeout(() => {
           const el = parentRef.current;
-          if (!el) return;
+          if (!el || !scrollStateRef.current.autoScroll) return;
           const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
           if (gap > 100) {
             el.scrollTop = el.scrollHeight;
@@ -477,9 +498,10 @@ export function MessageList({
   const showScrollButtons = timelineMessages.length > 0;
 
   return (
-    <div className="relative flex-1 overflow-hidden overflow-x-hidden">
+    <div className="workbench-messages relative flex-1 min-h-0 overflow-hidden overflow-x-hidden">
       <div
         ref={parentRef}
+        data-message-scroll-root
         className="h-full overflow-y-auto overflow-x-hidden pb-10 pt-6"
       >
         <div
@@ -646,9 +668,18 @@ export function MessageList({
           {timelineMessages.length === 0 && !loading && (
             <div
               data-hc-empty-state
-              className="absolute inset-x-0 top-0 bottom-0 flex justify-center px-6 pt-[clamp(4.5rem,14vh,9rem)]"
+              className="workbench-empty absolute inset-x-0 top-0 bottom-0 flex justify-center overflow-y-auto px-6 pt-[clamp(3rem,9vh,6rem)]"
             >
               <div className="w-full max-w-3xl">
+                <p className="archive-eyebrow">
+                  YANLING PROTOCOL <span aria-hidden="true">/</span> FIELD
+                  ARCHIVE
+                </p>
+                <h2 className="archive-hero-title">
+                  以言为契，
+                  <br />
+                  开启下一次执行。
+                </h2>
                 <div className="flex items-start gap-3">
                   <EmojiAvatar
                     imageUrl={agentIdentity.imageUrl}
@@ -670,13 +701,13 @@ export function MessageList({
                   </div>
                 </div>
 
-                {onSend && (
+                {onSuggestDraft && (
                   <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
                     {quickPrompts.map((prompt) => (
                       <button
                         key={prompt.title}
-                        onClick={() => onSend(prompt.desc)}
-                        className="group min-h-[72px] rounded-lg border border-border/70 bg-background/70 px-3.5 py-3 text-left transition-colors hover:border-border hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] cursor-pointer"
+                        onClick={() => onSuggestDraft(prompt.desc)}
+                        className="archive-prompt group min-h-[72px] rounded-lg border border-border/70 bg-background/70 px-3.5 py-3 text-left transition-colors hover:border-border hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] cursor-pointer"
                       >
                         <div className="flex items-start gap-3">
                           <prompt.icon

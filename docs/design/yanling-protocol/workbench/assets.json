@@ -1,0 +1,36 @@
+{
+  "provenance": "Two pre-existing untracked source PNGs found in this workspace at task start. Original generation receipts were not present; not claimed as generated in this turn or copyright-verified. Local runtime use only; public asset provenance remains a stage-5/7 check.",
+  "transformations": "WebP encoding and proportional resizing only; no UI, lettering or character drawn into the image.",
+  "assets": [
+    {
+      "source": "docs/design/yanling-protocol/workbench/assets/rain-archive-source.png",
+      "target": "web/public/assets/yanling/rain-archive.webp",
+      "sourceSize": [1536, 1024],
+      "runtimeSize": [1536, 1024],
+      "hasAlpha": false,
+      "bytes": 362594,
+      "sha256": "c70719c8effc60a9ab855f83e542eb120a14b5694607bc68642b1ba35bbce4cc",
+      "sourceSha256": "fc448259c5a065b00049527b4eb45b75d6cb47ac5926f1348f0318c4ac5f434a"
+    },
+    {
+      "source": "docs/design/yanling-protocol/workbench/assets/rain-archive-source.png",
+      "target": "web/public/assets/yanling/rain-archive-mobile.webp",
+      "sourceSize": [1536, 1024],
+      "runtimeSize": [960, 640],
+      "hasAlpha": false,
+      "bytes": 175378,
+      "sha256": "fc5fe51237c514f506e91b1881d254acd5e7fd581d34c3fa87d7523276a55639",
+      "sourceSha256": "fc448259c5a065b00049527b4eb45b75d6cb47ac5926f1348f0318c4ac5f434a"
+    },
+    {
+      "source": "docs/design/yanling-protocol/workbench/assets/dragon-flame-source.png",
+      "target": "web/public/assets/yanling/dragon-flame.webp",
+      "sourceSize": [1254, 1254],
+      "runtimeSize": [256, 256],
+      "hasAlpha": true,
+      "bytes": 15856,
+      "sha256": "6fe4debcff6c42413d3b559c260c6d97de19a6d7cfe690562089659a9763a3f3",
+      "sourceSha256": "988265f96b1d4c1de0522d4ec9d4af40196f8530a8dd9833f4a68d009188cdcf"
+    }
+  ]
+}

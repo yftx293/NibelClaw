@@ -553,7 +553,10 @@ export const MessageBubble = memo(
     if (isUser) {
       // User message: right-aligned
       return (
-        <div className="group flex justify-end mb-4">
+        <div
+          data-workbench-message="user"
+          className="group flex justify-end mb-4"
+        >
           <div className="flex flex-col items-end min-w-0 max-w-[75%]">
             <div className="relative">
               {/* Image attachments */}
@@ -620,7 +623,7 @@ export const MessageBubble = memo(
     const senderName = agentIdentity.name;
 
     return (
-      <div className="group mb-4">
+      <div data-workbench-message="assistant" className="group mb-4">
         {/* Mobile: compact avatar + name row */}
         <div className="flex items-center gap-2 mb-1.5 lg:hidden">
           <EmojiAvatar
