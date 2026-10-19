@@ -4,7 +4,6 @@ import { UnifiedSidebar } from './UnifiedSidebar';
 import { BottomTabBar } from './BottomTabBar';
 import { ConnectionBanner } from '../common/ConnectionBanner';
 import { wsManager } from '../../api/ws';
-import { useTheme } from '../../hooks/useTheme';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useRouteRestore } from '../../hooks/useRouteRestore';
 import { useBillingStore } from '../../stores/billing';
@@ -12,13 +11,13 @@ import { useGroupsStore } from '../../stores/groups';
 import { useChatStore } from '../../stores/chat';
 import { useAuthStore } from '../../stores/auth';
 import { ErrorBoundary } from '../common/ErrorBoundary';
+import { PRODUCT_BRAND } from '../../config/brand';
 
 export function AppLayout() {
   const location = useLocation();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   const isChatRoute = location.pathname.startsWith('/chat');
   const hideMobileTabBar = /^\/chat\/.+/.test(location.pathname);
-  useTheme(); // 应用并同步持久化的主题偏好
   useRouteRestore(); // PWA 重启时恢复上次访问的路由（默认关闭，设置中启用）
 
   // Sidebar: expanded only on chat route, collapsed on other routes
@@ -124,7 +123,7 @@ export function AppLayout() {
   );
   const appearance = useAuthStore((s) => s.appearance);
   useEffect(() => {
-    const appName = appearance?.appName || 'Miniclaw';
+    const appName = appearance?.appName || PRODUCT_BRAND.name;
     document.title = totalUnread > 0 ? `(${totalUnread}) ${appName}` : appName;
   }, [totalUnread, appearance?.appName]);
 

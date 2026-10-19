@@ -17,6 +17,7 @@ import { AppLayout } from './components/layout/AppLayout';
 import { APP_BASE, shouldUseHashRouter } from './utils/url';
 import { shouldPreloadChatRoute } from './utils/chat-route-preload';
 import { Toaster } from '@/components/ui/sonner';
+import { useTheme } from './hooks/useTheme';
 
 let chatPagePromise:
   | Promise<{ default: typeof import('./pages/ChatPage').ChatPage }>
@@ -271,6 +272,7 @@ function getAppRouter() {
 }
 
 export function App() {
+  useTheme();
   return (
     <>
       <Toaster position="top-right" richColors />

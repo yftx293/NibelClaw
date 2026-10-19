@@ -37,6 +37,8 @@ import {
   partitionAgentWorkspaceSections,
 } from '../../utils/agent-product';
 import { useDeleteWorkspace } from '../../hooks/useDeleteWorkspace';
+import { BrandMark } from '../brand/BrandMark';
+import { PRODUCT_BRAND } from '../../config/brand';
 
 interface UnifiedSidebarProps {
   collapsed: boolean;
@@ -230,13 +232,12 @@ export function UnifiedSidebar({
   return (
     <TooltipProvider delayDuration={200}>
       <div className="h-full flex flex-shrink-0">
-        <nav aria-label="主导航" className="app-nav-rail w-[4.5rem] h-full flex flex-col items-center py-3 gap-1 flex-shrink-0">
-          <div className="w-11 h-11 rounded-xl overflow-hidden mb-3 flex-shrink-0">
-            <img
-              src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
-              alt="Miniclaw"
-              className="w-full h-full object-cover"
-            />
+        <nav
+          aria-label="主导航"
+          className="app-nav-rail w-[4.5rem] h-full flex flex-col items-center py-3 gap-1 flex-shrink-0"
+        >
+          <div className="w-11 h-11 mb-3 flex-shrink-0">
+            <BrandMark compact size={44} />
           </div>
 
           {navItems.map(({ path, icon: Icon, label }) => {
@@ -244,16 +245,16 @@ export function UnifiedSidebar({
             const isActive = location.pathname.startsWith(path);
             const baseClass =
               'app-nav-item w-12 h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors';
-            const activeClass = isActive
-              ? 'is-active'
-              : '';
+            const activeClass = isActive ? 'is-active' : '';
 
             return (
               <Tooltip key={path}>
                 <TooltipTrigger asChild>
                   {isChatItem && isChatRoute ? (
                     <button
-                      aria-label={collapsed ? '展开智能体工作台' : '收起智能体工作台'}
+                      aria-label={
+                        collapsed ? '展开智能体工作台' : '收起智能体工作台'
+                      }
                       onClick={onToggleCollapse}
                       className={cn(baseClass, activeClass)}
                     >
@@ -304,7 +305,10 @@ export function UnifiedSidebar({
           {/* User avatar popover */}
           <Popover>
             <PopoverTrigger asChild>
-              <button aria-label="个人菜单" className="app-nav-avatar flex size-11 items-center justify-center rounded-full hover:ring-2 hover:ring-brand-200 transition-all cursor-pointer mb-2">
+              <button
+                aria-label="个人菜单"
+                className="app-nav-avatar flex size-11 items-center justify-center rounded-full hover:ring-2 hover:ring-brand-200 transition-all cursor-pointer mb-2"
+              >
                 <EmojiAvatar
                   imageUrl={user?.avatar_url}
                   emoji={user?.avatar_emoji}
@@ -344,11 +348,9 @@ export function UnifiedSidebar({
         >
           <div className="w-[16.5rem] h-full flex flex-col bg-sidebar border-r border-border">
             <div className="flex items-center gap-2 px-4 pt-6 pb-3 mb-3 flex-shrink-0">
-              <img
-                src={`${import.meta.env.BASE_URL}icons/logo-text.svg`}
-                alt={appearance?.appName || 'Miniclaw'}
-                className="h-10"
-              />
+              <span className="min-w-0 truncate text-lg font-semibold tracking-wider">
+                {appearance?.appName || PRODUCT_BRAND.name}
+              </span>
               <div className="flex-1" />
               <button
                 aria-label="收起智能体工作台"

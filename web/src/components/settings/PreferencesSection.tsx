@@ -14,12 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import {
-  useTheme,
-  type ColorScheme,
-  type FontStyle,
-  type Theme,
-} from '../../hooks/useTheme';
+import { useTheme, type FontStyle, type Theme } from '../../hooks/useTheme';
 import {
   isRouteRestoreEnabled,
   setRouteRestoreEnabled,
@@ -30,6 +25,12 @@ import {
   type FollowUpPreference,
 } from '../../lib/follow-up-preferences';
 import { SettingsCard as Section } from './SettingsCard';
+import { BrandMark } from '../brand/BrandMark';
+import { PRODUCT_BRAND } from '../../config/brand';
+import {
+  useMotionPreference,
+  type MotionLevel,
+} from '../../hooks/useMotionPreference';
 
 const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: '浅色', icon: Sun },
@@ -37,31 +38,10 @@ const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
   { value: 'system', label: '跟随系统', icon: Monitor },
 ];
 
-const SCHEME_OPTIONS: {
-  value: ColorScheme;
-  label: string;
-  preview: { bg: string; accent: string; text: string };
-}[] = [
-  {
-    value: 'cobalt',
-    label: '钴蓝',
-    preview: { bg: '#f3f5f8', accent: '#2454e6', text: '#202733' },
-  },
-  {
-    value: 'default',
-    label: '经典绿',
-    preview: { bg: '#f8fafc', accent: '#0d9488', text: '#0f172a' },
-  },
-  {
-    value: 'orange',
-    label: '暖橙',
-    preview: { bg: '#faf9f5', accent: '#f97316', text: '#141413' },
-  },
-  {
-    value: 'neutral',
-    label: '素白',
-    preview: { bg: '#fafafa', accent: '#52525b', text: '#18181b' },
-  },
+const MOTION_OPTIONS: { value: MotionLevel; label: string }[] = [
+  { value: 'full', label: '完整动效' },
+  { value: 'reduced', label: '减少动态' },
+  { value: 'off', label: '关闭动效' },
 ];
 
 const FONT_OPTIONS: {
@@ -72,7 +52,7 @@ const FONT_OPTIONS: {
 }[] = [
   {
     value: 'default',
-    label: 'Miniclaw',
+    label: PRODUCT_BRAND.name,
     sample: 'Hello 你好',
     fontFamily: "'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif",
   },
@@ -100,7 +80,7 @@ function OptionButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-11 rounded-xl border-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+      className={`min-h-11 rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
         active
           ? 'border-primary bg-primary/5'
           : 'border-border hover:border-muted-foreground/40'
@@ -259,14 +239,8 @@ function FollowUpBehaviorSection() {
 }
 
 export function PreferencesSection() {
-  const {
-    theme,
-    setTheme,
-    colorScheme,
-    setColorScheme,
-    fontStyle,
-    setFontStyle,
-  } = useTheme();
+  const { theme, setTheme, fontStyle, setFontStyle } = useTheme();
+  const motion = useMotionPreference();
 
   return (
     <div className="space-y-4">
@@ -275,42 +249,24 @@ export function PreferencesSection() {
       <Section
         icon={Palette}
         title="界面外观"
-        desc="当前设备：主题、配色和字体不会同步到其他浏览器"
+        desc="当前设备：明暗、字体和动效偏好不会同步到其他浏览器"
       >
         <div>
-          <Label className="mb-2 text-xs text-muted-foreground">配色方案</Label>
-          <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
-            {SCHEME_OPTIONS.map((option) => (
-              <OptionButton
-                key={option.value}
-                active={colorScheme === option.value}
-                onClick={() => setColorScheme(option.value)}
-                className="flex flex-col gap-2 p-2.5"
-              >
-                <div
-                  className="flex h-10 w-full items-end gap-1 rounded-lg border border-border/60 p-1.5"
-                  style={{ background: option.preview.bg }}
-                >
-                  <div
-                    className="size-4 rounded-full"
-                    style={{ background: option.preview.accent }}
-                  />
-                  <div className="flex-1 space-y-0.5">
-                    <div
-                      className="h-1 w-3/4 rounded-full opacity-60"
-                      style={{ background: option.preview.text }}
-                    />
-                    <div
-                      className="h-1 w-1/2 rounded-full opacity-25"
-                      style={{ background: option.preview.text }}
-                    />
-                  </div>
-                </div>
-                <span className="text-xs font-medium text-foreground">
-                  {option.label}
-                </span>
-              </OptionButton>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-background p-4">
+            <BrandMark />
+            <span
+              className="flex gap-1.5"
+              aria-label="黑曜石、铁灰、旧金、暗红配色"
+            >
+              {['#101418', '#1B232A', '#C4A46A', '#943F45'].map((color) => (
+                <span
+                  key={color}
+                  aria-hidden="true"
+                  className="size-5 rounded-sm border border-control-border"
+                  style={{ background: color }}
+                />
+              ))}
+            </span>
           </div>
         </div>
 
@@ -358,6 +314,33 @@ export function PreferencesSection() {
               </OptionButton>
             ))}
           </div>
+        </div>
+        <div>
+          <Label className="mb-2 text-xs text-muted-foreground">交互动效</Label>
+          <div className="grid grid-cols-3 gap-2">
+            {MOTION_OPTIONS.map((option) => (
+              <OptionButton
+                key={option.value}
+                active={motion.level === option.value}
+                onClick={() => motion.setLevel(option.value)}
+                className="px-2 py-3 text-xs"
+              >
+                {option.label}
+              </OptionButton>
+            ))}
+          </div>
+          <p
+            role="status"
+            className="mt-2 text-xs leading-5 text-muted-foreground"
+          >
+            {motion.systemReducedMotion && motion.level === 'full'
+              ? '系统已启用减少动态，当前按减少动态呈现。'
+              : motion.level === 'full'
+                ? '保留短暂的状态过渡与加载提示。'
+                : motion.level === 'reduced'
+                  ? '保留必要状态，减少位移和持续动画。'
+                  : '立即呈现状态变化，停止装饰动画。'}
+          </p>
         </div>
       </Section>
 

@@ -20,21 +20,21 @@
 - 新用户推荐深色，提供浅色与跟随系统；已有明确明暗选择继续生效。动效具有完整、轻量、关闭档位，尊重系统减少动态。
 - 既有 API、认证、权限、路由、快捷键、消息和工具行为保持；不迁移技术栈，不扩大到 Agent Runtime 重构。
 - 保留 `data/`、用户自定义品牌与智能体身份、环境变量、IPC、工具名和历史持久化键的兼容。
-- 执行进度：阶段 0 已完成（2026-10-18），[验收记录](../../design/yanling-protocol/baseline/environment.md)；阶段 1 已完成（2026-10-19），用户选择内置生图及 B 工作台/A 登录人物表现，六张概念、视觉契约和图册检查已交付，见[概念记录](../../design/yanling-protocol/concept-review.md)。阶段 2–7 尚未执行，应用源码及远端未因本阶段改变。
+- 执行进度：阶段 0 已完成（2026-10-18），[验收记录](../../design/yanling-protocol/baseline/environment.md)；阶段 1 已完成（2026-10-19），用户选择内置生图及 B 工作台/A 登录人物表现，见[概念记录](../../design/yanling-protocol/concept-review.md)。阶段 2 已完成（2026-10-19），品牌、偏好、公共组件与 10 张运行/组件截图见[基础体系验收](../../design/yanling-protocol/foundation/README.md)。阶段 3–7 待执行，远端未更名。
 - 下一轮推荐在当前会话逐阶段原生执行；需要并行代理时再按适用技能与用户选择组织，不为写计划启动代理。
 
 ## 2. 源码理解与关键流程
 
-| 流程 | 已核对源码 | 改造必须保留的结果 |
-| --- | --- | --- |
-| 入口、认证与首次配置 | `web/src/App.tsx`、`components/auth/AuthGuard.tsx`、`stores/auth.ts` | 未初始化转 setup，未登录转 login，强制改密与管理员模型配置优先，权限受限入口不能绕过 |
-| 智能体与工作区导航 | `pages/ChatPage.tsx`、`pages/AgentProfilesPage.tsx`、`stores/agent-profiles.ts`、`stores/groups.ts` | Agent Profile → Workspace → Session 的关系清楚；现有新建、重命名和危险操作语义保持 |
-| 对话、运行与恢复 | `components/chat/ChatView.tsx`、`MessageInput.tsx`、`MessageList.tsx`、`stores/chat.ts`、`stores/run-lifecycle.ts` | 发送、停止、队列、历史、未读、切换、滚动和重连恢复保持；`/api/messages` 与 WS 为真实业务入口 |
-| 执行状态 | `components/layout/AppLayout.tsx`、`api/ws.ts`、`shared/stream-event.ts` | `run_started`、`run_finished`、`active_run_snapshot` 驱动显示；不能根据动画时长假定完成 |
-| 文件、终端与工具 | `FilePanel.tsx`、`PreviewDialog.tsx`、`TerminalPanel.tsx`、`ToolActivityCard.tsx`、`stores/files.ts` | 上传、预览、编辑、下载及终端由既有接口完成；文件操作仍受权限与工作区约束 |
-| 能力、记忆和任务 | 对应 pages/stores、`features/workspace-memory/`、`src/routes/` | 能力安装与 Agent 启用不同；记忆修订/遗忘、任务触发/历史/取消与权限保持 |
-| 设置与品牌 | `pages/SettingsPage.tsx`、`components/settings/`、`src/runtime-config.ts` | 保留模型、渠道、个人与系统设置；品牌 `appName` 和智能体 `aiName` 分别处理 |
-| Web 与桌面入口 | `web/src/utils/url.ts`、`web/public/manifest.webmanifest`、`electron/src/main/index.ts` | base path、Hash/Browser Router、PWA 和桌面数据位置连续可用 |
+| 流程                 | 已核对源码                                                                                                         | 改造必须保留的结果                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| 入口、认证与首次配置 | `web/src/App.tsx`、`components/auth/AuthGuard.tsx`、`stores/auth.ts`                                               | 未初始化转 setup，未登录转 login，强制改密与管理员模型配置优先，权限受限入口不能绕过         |
+| 智能体与工作区导航   | `pages/ChatPage.tsx`、`pages/AgentProfilesPage.tsx`、`stores/agent-profiles.ts`、`stores/groups.ts`                | Agent Profile → Workspace → Session 的关系清楚；现有新建、重命名和危险操作语义保持           |
+| 对话、运行与恢复     | `components/chat/ChatView.tsx`、`MessageInput.tsx`、`MessageList.tsx`、`stores/chat.ts`、`stores/run-lifecycle.ts` | 发送、停止、队列、历史、未读、切换、滚动和重连恢复保持；`/api/messages` 与 WS 为真实业务入口 |
+| 执行状态             | `components/layout/AppLayout.tsx`、`api/ws.ts`、`shared/stream-event.ts`                                           | `run_started`、`run_finished`、`active_run_snapshot` 驱动显示；不能根据动画时长假定完成      |
+| 文件、终端与工具     | `FilePanel.tsx`、`PreviewDialog.tsx`、`TerminalPanel.tsx`、`ToolActivityCard.tsx`、`stores/files.ts`               | 上传、预览、编辑、下载及终端由既有接口完成；文件操作仍受权限与工作区约束                     |
+| 能力、记忆和任务     | 对应 pages/stores、`features/workspace-memory/`、`src/routes/`                                                     | 能力安装与 Agent 启用不同；记忆修订/遗忘、任务触发/历史/取消与权限保持                       |
+| 设置与品牌           | `pages/SettingsPage.tsx`、`components/settings/`、`src/runtime-config.ts`                                          | 保留模型、渠道、个人与系统设置；品牌 `appName` 和智能体 `aiName` 分别处理                    |
+| Web 与桌面入口       | `web/src/utils/url.ts`、`web/public/manifest.webmanifest`、`electron/src/main/index.ts`                            | base path、Hash/Browser Router、PWA 和桌面数据位置连续可用                                   |
 
 重要发现：`src/runtime-config.ts` 当前用 `ASSISTANT_NAME` 同时初始化站点名和智能体名；`electron/src/main/index.ts` 用 `app.setName(APP_NAME)`，窗口状态读取 `app.getPath('userData')`。更名需要分别处理这两处耦合。
 
@@ -42,16 +42,16 @@
 
 ## 3. 阶段总览
 
-| 阶段 | 依赖 | 主要成果 | 完成条件 |
-| --- | --- | --- | --- |
-| 0．成果保存与运行基线（已完成） | 本计划进入执行 | 原分支检查点、新分支、隔离运行办法、基线记录 | 旧成果可恢复，真实后端基线与缺失项分明 |
-| 1．概念、来源与视觉契约（已完成） | 0；生成前取得来源选择 | 关键页面设计稿、素材表、组件映射 | 用户已选核心组合；六张图与衍生状态交付，不冒称每图都单独获批 |
-| 2．品牌与公共视觉体系 | 1 | 品牌、主题、基础组件、首屏同步 | 明暗/系统/偏好兼容与键盘操作通过 |
-| 3．聊天工作台与执行动效 | 2 | 页面壳、导航、对话、文件和工具面板 | 长内容可读，真实执行与重连状态准确 |
-| 4．认证与全站页面 | 2；共用 3 的布局 | 初始化、管理、能力、记忆、任务、设置等 | 页面/状态矩阵逐项交付 |
-| 5．素材、响应式与桌面整合 | 3、4 | 正式资源、多端和 Electron 显示品牌 | 裁切/图标/动效/数据路径符合契约 |
-| 6．运行验收与反馈修正 | 5 | 真实截图、隔离示例、回归报告 | 已执行证据可复现，缺凭据范围明确 |
-| 7．GitHub 更名与交付 | 6；目标名称可用 | 新仓库名、origin、链接与交付说明 | 远端身份核对成功，数据及历史保留 |
+| 阶段                              | 依赖                  | 主要成果                                     | 完成条件                                                     |
+| --------------------------------- | --------------------- | -------------------------------------------- | ------------------------------------------------------------ |
+| 0．成果保存与运行基线（已完成）   | 本计划进入执行        | 原分支检查点、新分支、隔离运行办法、基线记录 | 旧成果可恢复，真实后端基线与缺失项分明                       |
+| 1．概念、来源与视觉契约（已完成） | 0；生成前取得来源选择 | 关键页面设计稿、素材表、组件映射             | 用户已选核心组合；六张图与衍生状态交付，不冒称每图都单独获批 |
+| 2．品牌与公共视觉体系（已完成）   | 1                     | 品牌、主题、基础组件、首屏同步               | 明暗/系统/偏好兼容与键盘操作通过                             |
+| 3．聊天工作台与执行动效           | 2                     | 页面壳、导航、对话、文件和工具面板           | 长内容可读，真实执行与重连状态准确                           |
+| 4．认证与全站页面                 | 2；共用 3 的布局      | 初始化、管理、能力、记忆、任务、设置等       | 页面/状态矩阵逐项交付                                        |
+| 5．素材、响应式与桌面整合         | 3、4                  | 正式资源、多端和 Electron 显示品牌           | 裁切/图标/动效/数据路径符合契约                              |
+| 6．运行验收与反馈修正             | 5                     | 真实截图、隔离示例、回归报告                 | 已执行证据可复现，缺凭据范围明确                             |
+| 7．GitHub 更名与交付              | 6；目标名称可用       | 新仓库名、origin、链接与交付说明             | 远端身份核对成功，数据及历史保留                             |
 
 不预填完成日期与测试通过数量。每阶段完成后更新清单、改动提交、实际证据与遗留项；不因首页看起来完成而跳过后续页面。
 
@@ -98,13 +98,13 @@
 - `resolveColorScheme(stored: string | null): 'yanling'` 统一新品牌配色，不删除或重写历史配色存储；现有明暗/字体偏好继续读取。颜色选择 UI 改为新品牌方案，旧值保留供回退，不能产生两套主题类并存。
 - 站点默认 `appName` 改为品牌常量；`aiName` 仍按原 `ASSISTANT_NAME` 和已有配置处理。无法区分来源的已保存 `appName` 保留，由外观设置手动更新。
 
-- [ ] 为外观纯函数及持久化行为补充测试：全新用户推荐深色；明确 light/dark/system 保留；历史/未知配色键不被删除；存储不可访问仍能操作；首屏脚本与 Hook 解析一致。
-- [ ] 扩展 `tests/runtime-appearance-config.test.ts`：新站点默认名为「言灵序列」、旧自定义站点名不变、修改站点名不改变 `aiName` 与头像。
-- [ ] 实现上述接口、品牌组件、语义变量、深浅主题及动效档位；`web/index.html` 预渲染同步，避免暖橙/白色闪屏。解析逻辑应保持单一行为契约，测试其首屏与运行一致。
-- [ ] 完成按钮/输入/选择/标签/菜单/弹窗/抽屉/提示/空态及焦点、禁用、忙碌、危险状态；保留事件、label、ARIA、test ID 和 Radix 行为。
-- [ ] 更新 `appearance.spec.ts` 的已批准视觉预期，保留系统主题监听、偏好刷新恢复、菜单和焦点行为断言。运行组件检查页的桌面与手机截图。
+- [x] 为外观纯函数及持久化行为补充测试：全新用户推荐深色；明确 light/dark/system 保留；历史/未知配色键不被删除；存储不可访问仍能操作；首屏脚本与 Hook 解析一致。
+- [x] 扩展 `tests/runtime-appearance-config.test.ts`：新站点默认名为「言灵序列」、旧自定义站点名不变、修改站点名不改变 `aiName` 与头像。
+- [x] 实现上述接口、品牌组件、语义变量、深浅主题及动效档位；`web/index.html` 预渲染同步，避免暖橙/白色闪屏。解析逻辑应保持单一行为契约，测试其首屏与运行一致。
+- [x] 完成按钮/输入/选择/标签/菜单/弹窗/抽屉/提示/空态及焦点、禁用、忙碌、危险状态；保留事件、label、ARIA、test ID 和 Radix 行为。
+- [x] 更新 `appearance.spec.ts` 的已批准视觉预期，保留系统主题监听、偏好刷新恢复、菜单和焦点行为断言。运行组件检查页的桌面与手机截图。
 
-**验证：** `npm --prefix web run build`；`npx vitest run tests/runtime-appearance-config.test.ts web/src/features/appearance/preferences.test.ts`（后者随本阶段创建）；`npm --prefix web run test:e2e -- appearance.spec.ts`。
+**验证：** `npm --prefix web run build`；`npx vitest run tests/runtime-appearance-config.test.ts tests/appearance-preferences.test.ts tests/follow-up-web-product-contract.test.ts`（偏好测试复用根测试入口）；`npm --prefix web run test:e2e -- appearance.spec.ts`。实际结果与边界见[本阶段验收](../../design/yanling-protocol/foundation/README.md)。
 
 **验收：** 无首屏主题跳变，刷新后偏好不丢失，站点品牌与智能体身份分离。建议提交：`feat: add yanling brand and appearance system`。
 
@@ -128,20 +128,20 @@
 
 **文件：** `web/src/pages/` 中下表页面，以及 `components/settings/`、任务/记忆/智能体对应组件。优先复用公共组件，不在大型 store 中夹带视觉配置。
 
-| 路由族／页面 | 必须覆盖的状态与操作 | 真实入口／权限 |
-| --- | --- | --- |
-| `/login`、`/register` | 登录校验、提交中、错误、邀请及关闭注册 | `stores/auth.ts`、`src/routes/auth.ts` |
-| `/setup`、`/setup/providers`、`/setup/channels` | 初始化、模型未配、渠道跳过/配置；不对现有后端重新创建管理员 | 现有 setupStatus 与 AuthGuard |
-| `/chat/:groupFolder?` | 无工作区、空白、有历史、流式、工具、长内容、离线、只读 | chat/groups/files store 与 WS |
-| `/agent-profiles` | 列表、搜索、新建/编辑、能力、模型、工作区关联与权限 | agent-profiles store/routes |
-| `/capabilities/{skills,mcp,plugins}` | 三个子页的列表、详情、安装/配置、禁用、失败和授权 | 各自 stores 与 routes；能力库不是 Agent 启用状态 |
-| `/memory` | 工作区切换、搜索、空白、编辑、版本冲突、遗忘与历史 | `features/workspace-memory/`、`src/routes/memory.ts` |
-| `/tasks` | 新建/编辑、时区、下一次运行、暂停/恢复、运行历史、失败与回收站 | tasks store/routes |
-| `/usage`、`/billing` | 加载、无数据、真实统计/价格字段、图表和权限 | usage/billing store/routes，不添加支付业务 |
-| `/monitor` | 连接/运行状态、无数据、异常与系统配置权限 | `manage_system_config` 与 monitor store |
-| `/users` | 管理员、邀请、审计可见性与受限成员 | 任一现有 `manage_users/manage_invites/view_audit_log` 权限 |
-| `/settings` | 模型、注册、外观、系统、主智能体、Host、账单、个人、偏好、渠道、安全、关于 | 以当前 SettingsPage 的 tab 和权限分流为准 |
-| 兼容入口 | `/groups`、`/skills`、`/mcp-servers`、`/plugins`、旧 settings tab、Hash 路由 | 延续 App.tsx 与 SettingsPage 的重定向，不生成重复页面 |
+| 路由族／页面                                    | 必须覆盖的状态与操作                                                         | 真实入口／权限                                             |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `/login`、`/register`                           | 登录校验、提交中、错误、邀请及关闭注册                                       | `stores/auth.ts`、`src/routes/auth.ts`                     |
+| `/setup`、`/setup/providers`、`/setup/channels` | 初始化、模型未配、渠道跳过/配置；不对现有后端重新创建管理员                  | 现有 setupStatus 与 AuthGuard                              |
+| `/chat/:groupFolder?`                           | 无工作区、空白、有历史、流式、工具、长内容、离线、只读                       | chat/groups/files store 与 WS                              |
+| `/agent-profiles`                               | 列表、搜索、新建/编辑、能力、模型、工作区关联与权限                          | agent-profiles store/routes                                |
+| `/capabilities/{skills,mcp,plugins}`            | 三个子页的列表、详情、安装/配置、禁用、失败和授权                            | 各自 stores 与 routes；能力库不是 Agent 启用状态           |
+| `/memory`                                       | 工作区切换、搜索、空白、编辑、版本冲突、遗忘与历史                           | `features/workspace-memory/`、`src/routes/memory.ts`       |
+| `/tasks`                                        | 新建/编辑、时区、下一次运行、暂停/恢复、运行历史、失败与回收站               | tasks store/routes                                         |
+| `/usage`、`/billing`                            | 加载、无数据、真实统计/价格字段、图表和权限                                  | usage/billing store/routes，不添加支付业务                 |
+| `/monitor`                                      | 连接/运行状态、无数据、异常与系统配置权限                                    | `manage_system_config` 与 monitor store                    |
+| `/users`                                        | 管理员、邀请、审计可见性与受限成员                                           | 任一现有 `manage_users/manage_invites/view_audit_log` 权限 |
+| `/settings`                                     | 模型、注册、外观、系统、主智能体、Host、账单、个人、偏好、渠道、安全、关于   | 以当前 SettingsPage 的 tab 和权限分流为准                  |
+| 兼容入口                                        | `/groups`、`/skills`、`/mcp-servers`、`/plugins`、旧 settings tab、Hash 路由 | 延续 App.tsx 与 SettingsPage 的重定向，不生成重复页面      |
 
 - [ ] 将表内每项落实到页面/状态记录与截图编号，复用现有真实数据入口；表格不为露出背景而删列。
 - [ ] 完成登录/注册/初始化的雨夜视觉，使用真实表单；宣传文字依当前能力核对，不保留未经核实的量化或单一模型承诺。
@@ -197,13 +197,13 @@
 
 ## 12. 重点审阅与风险归属
 
-| 容易遗漏的条件 | 预期行为 | 负责阶段及验证 |
-| --- | --- | --- |
-| localStorage 不可用、未知旧值、首次与刷新 | 界面可操作、首屏无闪变、旧值保留 | 2；偏好单元测试 + 首屏/刷新浏览器断言 |
-| 已有自定义站点/智能体身份、桌面用户目录 | 品牌更新不覆盖身份、不打开空白配置 | 2、5；runtime-appearance 测试 + Electron 实际路径检查 |
-| 流式长消息期间切换/断线与工具执行 | 不重复发送、不提前完成、恢复准确 | 3；workbench 行为测试 + 实际 WS/隔离事件分别标记 |
-| 手机键盘、200% 缩放、嵌套预览与弹窗 | 操作可见、焦点可回、内容可滚动 | 3、5、6；mobile-chat 回归 + 同视口截图 |
-| 普通成员、强制改密、缺模型和缺渠道凭据 | 权限不能绕过、明确配置入口、不伪造成功 | 4、6；认证/权限浏览器用例 + 未验证清单 |
+| 容易遗漏的条件                            | 预期行为                               | 负责阶段及验证                                        |
+| ----------------------------------------- | -------------------------------------- | ----------------------------------------------------- |
+| localStorage 不可用、未知旧值、首次与刷新 | 界面可操作、首屏无闪变、旧值保留       | 2；偏好单元测试 + 首屏/刷新浏览器断言                 |
+| 已有自定义站点/智能体身份、桌面用户目录   | 品牌更新不覆盖身份、不打开空白配置     | 2、5；runtime-appearance 测试 + Electron 实际路径检查 |
+| 流式长消息期间切换/断线与工具执行         | 不重复发送、不提前完成、恢复准确       | 3；workbench 行为测试 + 实际 WS/隔离事件分别标记      |
+| 手机键盘、200% 缩放、嵌套预览与弹窗       | 操作可见、焦点可回、内容可滚动         | 3、5、6；mobile-chat 回归 + 同视口截图                |
+| 普通成员、强制改密、缺模型和缺渠道凭据    | 权限不能绕过、明确配置入口、不伪造成功 | 4、6；认证/权限浏览器用例 + 未验证清单                |
 
 ## 13. 本轮文档交付检查
 
@@ -213,4 +213,5 @@
 - [x] 给出阶段依赖、文件与接口、页面状态、素材来源选择、真实截图验收及更名兼容顺序。
 - [x] 阶段 0 已完成，原分支检查点、新分支、隔离运行和基线证据已交付。
 - [x] 阶段 1 已完成；用户已选内置生图与核心组合，六张概念和图册、来源、素材规格已交付。
-- [ ] 后续开始阶段 2–7，沿用已有生图来源和用户选择。
+- [x] 阶段 2 已完成；品牌、偏好与公共组件落地，测试及运行证据已交付。
+- [ ] 后续开始阶段 3–7，沿用已有生图来源和用户选择。

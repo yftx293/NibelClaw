@@ -17,6 +17,12 @@ afterAll(() => {
 });
 
 describe('system brand migration', () => {
+  test('defaults the product brand without changing the assistant identity', () => {
+    expect(runtime.getAppearanceConfig()).toMatchObject({
+      appName: '言灵序列',
+      aiName: 'Miniclaw',
+    });
+  });
   test('updates the site name without erasing legacy bot appearance data', () => {
     runtime.saveAppearanceConfig({
       appName: 'Before',

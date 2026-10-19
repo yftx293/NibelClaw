@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'shadcn/tailwind.css';
 @import './appearance.css';
+@import './yanling.css';
+@import './motion.css';
 /* DM Sans is the primary UI font — loaded locally below (no CDN dependency) */
 @plugin "tailwindcss-animate";
 
@@ -67,6 +69,9 @@
    e.g. --color-primary → bg-primary, text-primary, etc.
    ===================================================== */
 @theme inline {
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-foreground: var(--action-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -556,12 +561,14 @@ html.font-anthropic .font-mono {
 
 /* Tailwind v4 默认 border 使用 currentColor（黑色），
    覆盖为设计系统的 border 色 */
-*,
-::after,
-::before,
-::backdrop,
-::file-selector-button {
-  border-color: var(--border, #e2e8f0);
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border, #e2e8f0);
+  }
 }
 
 /* Lucide icons: nav items set strokeWidth inline (1.75 default, 2 active).
@@ -607,9 +614,8 @@ html.font-anthropic .font-mono {
 html {
   height: 100%;
   overflow: hidden;
-  /* 声明式禁双指缩放（替代全局非 passive touchmove 监听）：
-     允许单指平移滚动，pinch-zoom 不在允许列表内即被浏览器拦截。 */
-  touch-action: pan-x pan-y;
+  /* Allow browser zoom as well as ordinary touch scrolling. */
+  touch-action: pan-x pan-y pinch-zoom;
 }
 
 body {
@@ -864,7 +870,9 @@ pre code.hljs {
   height: 44px;
   border-radius: var(--radius);
   color: var(--muted-foreground);
-  transition: background-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }

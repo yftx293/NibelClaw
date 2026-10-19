@@ -5,6 +5,7 @@ import os from 'os';
 
 import { ASSISTANT_NAME, DATA_DIR } from './config.js';
 import { logger } from './logger.js';
+import { PRODUCT_BRAND } from './product-brand.js';
 
 const MAX_FIELD_LENGTH = 2000;
 const CURRENT_CONFIG_VERSION = 3;
@@ -3300,7 +3301,7 @@ export interface AppearanceConfig {
 }
 
 const DEFAULT_APPEARANCE_CONFIG: AppearanceConfig = {
-  appName: ASSISTANT_NAME,
+  appName: PRODUCT_BRAND.name,
   aiName: ASSISTANT_NAME,
   aiAvatarEmoji: '\u{1F431}',
   aiAvatarColor: '#0d9488',

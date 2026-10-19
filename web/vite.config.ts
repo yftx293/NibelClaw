@@ -2,6 +2,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { createAppearanceBootstrapScript } from './src/features/appearance/bootstrap';
 
 const API_PROXY_TARGET =
   process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:3000';
@@ -19,7 +20,18 @@ const APP_BASE = (() => {
 
 export default defineConfig({
   base: APP_BASE,
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'yanling-appearance-prepaint',
+      transformIndexHtml: (html) =>
+        html.replace(
+          '<!-- appearance-bootstrap -->',
+          `<script>${createAppearanceBootstrapScript()}</script>`,
+        ),
+    },
+  ],
   server: {
     port: 5173,
     host: '0.0.0.0',
