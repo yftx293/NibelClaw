@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-19",
+  "scope": "Static generated-design gallery only; not product runtime verification",
+  "pageErrors": [],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 960,
+      "decodedImages": [
+        {
+          "file": "workbench-b.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "workbench-a.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "login.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "conversation.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "light-workbench.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "mobile.png",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "filterPassed": true,
+      "dialogPassed": true,
+      "escapeAndFocusPassed": true,
+      "horizontalOverflow": false,
+      "screenshot": ".playwright-mcp/yanling-gallery-1440.png"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "decodedImages": [
+        {
+          "file": "workbench-b.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "workbench-a.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "login.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "conversation.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "light-workbench.png",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "mobile.png",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "filterPassed": true,
+      "dialogPassed": true,
+      "escapeAndFocusPassed": true,
+      "horizontalOverflow": false,
+      "screenshot": ".playwright-mcp/yanling-gallery-390.png"
+    }
+  ],
+  "result": "passed"
+}

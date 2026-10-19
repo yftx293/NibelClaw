@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "date": "2026-10-19",
+  "selectedService": "built-in image_gen.imagegen",
+  "sourceChosenByUser": true,
+  "compositionChosenByUser": "B workbench + A close-up character treatment for login",
+  "shippingAssetsProduced": false,
+  "records": [
+    {
+      "id": "workbench-a",
+      "file": "docs/design/yanling-protocol/concepts/workbench-a.png",
+      "role": "login-character-reference",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 2262088,
+      "sha256": "b26822d6e38df29f73e6b231ab0e341b17edf366cb1cad75f5a26b38b5708a1a",
+      "copyByteIdentical": true,
+      "originalGeneratedFilename": "exec-d6dc7fd0-4297-4e63-9a33-577e08e789eb.png",
+      "prompt": "docs/design/yanling-protocol/sources/workbench-a.prompt.txt",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "requestId": null,
+      "modelAndRequestIdAvailability": "Not provided by the built-in tool; output filename is not asserted to be a model request ID",
+      "referencedImages": [],
+      "transparentBackground": false,
+      "requestedViewport": [
+        1440,
+        960
+      ],
+      "actualCanvasIndependentOfRequestedViewport": true,
+      "classification": "AI-generated UI concept; not a product runtime screenshot",
+      "approval": "User selected its close-up character approach for login; not its workspace layout"
+    },
+    {
+      "id": "workbench-b",
+      "file": "docs/design/yanling-protocol/concepts/workbench-b.png",
+      "role": "user-selected-workbench-baseline",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 2156979,
+      "sha256": "e7900592751ed47df31bbadd9f86989f5fe007368bfd1e30e695ee97b66121e7",
+      "copyByteIdentical": true,
+      "originalGeneratedFilename": "exec-67bbd8df-4ae2-498b-9188-eccfc8dc65c7.png",
+      "prompt": "docs/design/yanling-protocol/sources/workbench-b.prompt.txt",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "requestId": null,
+      "modelAndRequestIdAvailability": "Not provided by the built-in tool; output filename is not asserted to be a model request ID",
+      "referencedImages": [],
+      "transparentBackground": false,
+      "requestedViewport": [
+        1440,
+        960
+      ],
+      "actualCanvasIndependentOfRequestedViewport": true,
+      "classification": "AI-generated UI concept; not a product runtime screenshot",
+      "approval": "User selected this workbench baseline"
+    },
+    {
+      "id": "login",
+      "file": "docs/design/yanling-protocol/concepts/login.png",
+      "role": "derived-login",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 2314701,
+      "sha256": "b99db33337321ae64627c76f8f9c74fd06dacc1448bb0c831c648d19daa0e05c",
+      "copyByteIdentical": true,
+      "originalGeneratedFilename": "exec-ede32571-263c-4379-851a-b25d4a1cf766.png",
+      "prompt": "docs/design/yanling-protocol/sources/login.prompt.txt",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "requestId": null,
+      "modelAndRequestIdAvailability": "Not provided by the built-in tool; output filename is not asserted to be a model request ID",
+      "referencedImages": [
+        "docs/design/yanling-protocol/concepts/workbench-a.png"
+      ],
+      "transparentBackground": false,
+      "requestedViewport": [
+        1440,
+        960
+      ],
+      "actualCanvasIndependentOfRequestedViewport": true,
+      "classification": "AI-generated UI concept; not a product runtime screenshot",
+      "approval": "Derived from selected reference; not separately user-approved"
+    },
+    {
+      "id": "conversation",
+      "file": "docs/design/yanling-protocol/concepts/conversation.png",
+      "role": "derived-working-state",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 1794430,
+      "sha256": "0f945d6f4825e7c2c709b49ec5bbaafb0001cffd6dfac7114c3f407147f2b0a8",
+      "copyByteIdentical": true,
+      "originalGeneratedFilename": "exec-1163685a-2351-4e20-8716-c67a34efbdc4.png",
+      "prompt": "docs/design/yanling-protocol/sources/conversation.prompt.txt",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "requestId": null,
+      "modelAndRequestIdAvailability": "Not provided by the built-in tool; output filename is not asserted to be a model request ID",
+      "referencedImages": [
+        "docs/design/yanling-protocol/concepts/workbench-b.png"
+      ],
+      "transparentBackground": false,
+      "requestedViewport": [
+        1440,
+        960
+      ],
+      "actualCanvasIndependentOfRequestedViewport": true,
+      "classification": "AI-generated UI concept; not a product runtime screenshot",
+      "approval": "Derived from selected reference; not separately user-approved"
+    },
+    {
+      "id": "light-workbench",
+      "file": "docs/design/yanling-protocol/concepts/light-workbench.png",
+      "role": "derived-light-appearance",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 2208040,
+      "sha256": "17edf8342705710a809646746c075a42f074acb84d697a4d0cf09fbd4fc843e5",
+      "copyByteIdentical": true,
+      "originalGeneratedFilename": "exec-8cf74993-a904-44df-8518-a2df4d8cd2ae.png",
+      "prompt": "docs/design/yanling-protocol/sources/light-workbench.prompt.txt",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "requestId": null,
+      "modelAndRequestIdAvailability": "Not provided by the built-in tool; output filename is not asserted to be a model request ID",
+      "referencedImages": [
+        "docs/design/yanling-protocol/concepts/workbench-b.png"
+      ],
+      "transparentBackground": false,
+      "requestedViewport": [
+        1440,
+        960
+      ],
+      "actualCanvasIndependentOfRequestedViewport": true,
+      "classification": "AI-generated UI concept; not a product runtime screenshot",
+      "approval": "Derived from selected reference; not separately user-approved"
+    },
+    {
+      "id": "mobile",
+      "file": "docs/design/yanling-protocol/concepts/mobile.png",
+      "role": "derived-mobile-sheet",
+      "size": [
+        1536,
+        1024
+      ],
+      "bytes": 1947692,
+      "sha256": "62a22d6a8f38c7e6944957eeca0ee28cd2af844113e0dd4a0348e810578647b8",
+      "copyByteIdentical": true,
+      "originalGeneratedFilename": "exec-0d805305-3787-4931-8694-b6b0e578e1cb.png",
+      "prompt": "docs/design/yanling-protocol/sources/mobile.prompt.txt",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "requestId": null,
+      "modelAndRequestIdAvailability": "Not provided by the built-in tool; output filename is not asserted to be a model request ID",
+      "referencedImages": [
+        "docs/design/yanling-protocol/concepts/workbench-b.png"
+      ],
+      "transparentBackground": false,
+      "requestedViewport": "Two approximately 390x844 viewports on a landscape concept sheet",
+      "actualCanvasIndependentOfRequestedViewport": true,
+      "classification": "AI-generated UI concept; not a product runtime screenshot",
+      "approval": "Derived from selected reference; not separately user-approved"
+    }
+  ]
+}

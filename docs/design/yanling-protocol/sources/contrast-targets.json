@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "scope": "Arithmetic checks of proposed solid-color text pairs, not measured generated images or product DOM. Background images require opaque text surfaces.",
+  "pairs": [
+    {
+      "role": "dark-body",
+      "foreground": "#E4E8E9",
+      "background": "#101418",
+      "ratio": 14.99,
+      "target": 4.5
+    },
+    {
+      "role": "dark-muted",
+      "foreground": "#9BA8B1",
+      "background": "#1B232A",
+      "ratio": 6.54,
+      "target": 4.5
+    },
+    {
+      "role": "dark-accent-text",
+      "foreground": "#C4A46A",
+      "background": "#101418",
+      "ratio": 7.81,
+      "target": 4.5
+    },
+    {
+      "role": "primary-button",
+      "foreground": "#E4E8E9",
+      "background": "#943F45",
+      "ratio": 5.57,
+      "target": 4.5
+    },
+    {
+      "role": "light-body",
+      "foreground": "#222C34",
+      "background": "#EEF1F2",
+      "ratio": 12.52,
+      "target": 4.5
+    },
+    {
+      "role": "light-accent-text",
+      "foreground": "#806137",
+      "background": "#EEF1F2",
+      "ratio": 5.02,
+      "target": 4.5
+    }
+  ]
+}

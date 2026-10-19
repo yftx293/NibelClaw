@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "updatedOn": "2026-10-19",
+  "selectedService": "built-in image_gen.imagegen",
+  "sourceSelection": "Explicit user choice",
+  "selectedConcept": "B workbench + A close-up character treatment for login",
+  "scope": "Asset specifications only; final shipping assets are not generated in this stage",
+  "plannedAssets": [
+    {
+      "id": "brand-mark",
+      "purpose": "BrandMark, favicon, PWA and desktop icon",
+      "ratio": "1:1",
+      "transparency": true,
+      "protectedArea": "Recognizable silhouette at 24/32/48px",
+      "sourceDimensions": null,
+      "runtimeDimensions": null,
+      "status": "after-concept-approval"
+    },
+    {
+      "id": "rain-city-desktop",
+      "purpose": "Login and welcome scene",
+      "ratio": "3:2 source; responsive crop",
+      "transparency": false,
+      "protectedArea": "Reading and composer area; face and scene focus outside controls",
+      "sourceDimensions": null,
+      "runtimeDimensions": null,
+      "status": "after-concept-approval"
+    },
+    {
+      "id": "rain-city-mobile",
+      "purpose": "Mobile scene variant or crop",
+      "ratio": "portrait, crop defined by approved mobile layout",
+      "transparency": false,
+      "protectedArea": "Header, keyboard, composer and character face",
+      "sourceDimensions": null,
+      "runtimeDimensions": null,
+      "status": "after-mobile-layout-approval"
+    },
+    {
+      "id": "chu-zihang-figure",
+      "purpose": "Optional separate character layer",
+      "ratio": "portrait; unflattened",
+      "transparency": true,
+      "protectedArea": "Face, eyes and silhouette",
+      "sourceDimensions": null,
+      "runtimeDimensions": null,
+      "status": "only-if-selected-layout-needs-separate-figure"
+    },
+    {
+      "id": "archive-material",
+      "purpose": "Small reusable texture for archive surfaces",
+      "ratio": "tileable material, not a full frame",
+      "transparency": false,
+      "protectedArea": "Low contrast behind text",
+      "sourceDimensions": null,
+      "runtimeDimensions": null,
+      "status": "only-if-needed"
+    }
+  ]
+}
