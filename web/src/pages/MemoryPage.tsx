@@ -916,7 +916,10 @@ export function MemoryPage() {
     searchHits?.find((hit) => hit.item.id === itemId)?.snippet;
 
   return (
-    <div className="min-h-full bg-background p-4 lg:p-8" data-memory-v2="true">
+    <div
+      className="archive-page archive-memory min-h-full bg-background p-4 lg:p-8"
+      data-memory-v2="true"
+    >
       <div className="mx-auto max-w-7xl space-y-4">
         <Card>
           <CardContent className="space-y-4">

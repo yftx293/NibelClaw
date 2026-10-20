@@ -47,7 +47,7 @@ export function McpServerCard({
 
   return (
     <div
-      className={`w-full overflow-hidden rounded-lg border text-left transition-all focus-within:ring-2 focus-within:ring-ring ${
+      className={`archive-resource-card w-full overflow-hidden rounded-lg border text-left transition-all focus-within:ring-2 focus-within:ring-ring ${
         selected
           ? 'border-primary bg-brand-50 ring-2 ring-ring'
           : 'border-border hover:bg-muted'

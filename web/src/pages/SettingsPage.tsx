@@ -174,7 +174,7 @@ export function SettingsPage() {
   return (
     <div
       data-settings-page="true"
-      className="min-h-full bg-background lg:flex lg:items-start"
+      className="archive-page archive-settings min-h-full bg-background lg:flex lg:items-start"
     >
       {/* Mobile header */}
       <div className="lg:hidden sticky top-0 z-10 flex items-center bg-background border-b border-border px-4 h-12">
@@ -216,7 +216,10 @@ export function SettingsPage() {
         ) : (
           <div className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
             <div className="mx-auto max-w-6xl">
-              <header className="mb-6">
+              <header className="archive-section-heading mb-6">
+                <span className="archive-eyebrow">
+                  CONFIGURATION / {activeTab.replaceAll('-', ' ').toUpperCase()}
+                </span>
                 <h1 className="text-2xl font-bold text-foreground">
                   {sectionTitle[activeTab]}
                 </h1>

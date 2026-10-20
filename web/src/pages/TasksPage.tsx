@@ -408,7 +408,7 @@ export function TasksPage() {
   };
 
   return (
-    <div className="min-h-full bg-background">
+    <div className="archive-page archive-tasks min-h-full bg-background">
       <div className="mx-auto max-w-6xl p-4 sm:p-6">
         <PageHeader
           title="定时任务管理"

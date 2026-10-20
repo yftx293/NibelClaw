@@ -19,7 +19,7 @@ export function CapabilitiesPage() {
   }
 
   return (
-    <div className="min-h-full bg-background">
+    <div className="archive-page archive-capabilities min-h-full bg-background">
       <div className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur lg:px-6">
         <div className="mx-auto flex max-w-7xl items-center gap-2">
           <span className="mr-2 text-sm font-semibold text-foreground">

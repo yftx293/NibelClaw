@@ -26,7 +26,8 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
 const PAGE_SIZE = 20;
 
 export default function AdminAuditLog() {
-  const { auditLogs, auditLogsTotal, loadAuditLog, allUsers, loadAllUsers } = useBillingStore();
+  const { auditLogs, auditLogsTotal, loadAuditLog, allUsers, loadAllUsers } =
+    useBillingStore();
 
   const [eventType, setEventType] = useState('');
   const [userFilter, setUserFilter] = useState('');
@@ -68,8 +69,7 @@ export default function AdminAuditLog() {
 
   const filteredLogs = auditLogs;
 
-  const eventLabel = (type: string) =>
-    EVENT_TYPE_LABELS[type] ?? type;
+  const eventLabel = (type: string) => EVENT_TYPE_LABELS[type] ?? type;
 
   // Unique event types from known labels + actual data
   const allEventTypes = Array.from(
@@ -107,7 +107,7 @@ export default function AdminAuditLog() {
           placeholder="用户 ID 筛选"
           className="sm:max-w-[200px]"
         />
-        <div className="flex items-center gap-1 ml-auto text-sm text-zinc-500">
+        <div className="flex items-center gap-1 ml-auto text-sm text-muted-foreground">
           共 {auditLogsTotal} 条
         </div>
       </div>
@@ -115,10 +115,7 @@ export default function AdminAuditLog() {
       {/* Log entries */}
       <div className="space-y-1">
         {filteredLogs.map((log) => (
-          <div
-            key={log.id}
-            className="bg-white dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700"
-          >
+          <div key={log.id} className="bg-card rounded-lg border border-border">
             <button
               onClick={() =>
                 setExpandedId(expandedId === log.id ? null : log.id)
@@ -126,26 +123,28 @@ export default function AdminAuditLog() {
               className="w-full flex items-center gap-2 p-3 text-left"
             >
               {expandedId === log.id ? (
-                <ChevronDown className="w-4 h-4 text-zinc-400 shrink-0" />
+                <ChevronDown className="w-4 h-4 text-muted-foreground shrink-0" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-zinc-400 shrink-0" />
+                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
               )}
               <span className="px-1.5 py-0.5 text-[10px] rounded bg-brand-100 text-brand-700 dark:bg-brand-700/30 dark:text-brand-300 shrink-0">
                 {eventLabel(log.event_type)}
               </span>
-              <span className="text-sm text-zinc-600 dark:text-zinc-400 truncate flex-1">
+              <span className="text-sm text-muted-foreground truncate flex-1">
                 {log.user_id && (
-                  <span className="text-zinc-400">
-                    用户 {userNameMap.get(log.user_id) ?? log.user_id.slice(0, 8)}
+                  <span className="text-muted-foreground">
+                    用户{' '}
+                    {userNameMap.get(log.user_id) ?? log.user_id.slice(0, 8)}
                   </span>
                 )}
                 {log.actor_id && log.actor_id !== log.user_id && (
-                  <span className="text-zinc-400 ml-2">
-                    操作者 {userNameMap.get(log.actor_id) ?? log.actor_id.slice(0, 8)}
+                  <span className="text-muted-foreground ml-2">
+                    操作者{' '}
+                    {userNameMap.get(log.actor_id) ?? log.actor_id.slice(0, 8)}
                   </span>
                 )}
               </span>
-              <span className="text-xs text-zinc-400 shrink-0">
+              <span className="text-xs text-muted-foreground shrink-0">
                 {new Date(log.created_at).toLocaleString()}
               </span>
             </button>
@@ -153,7 +152,7 @@ export default function AdminAuditLog() {
             {/* Expanded details */}
             {expandedId === log.id && log.details && (
               <div className="px-3 pb-3">
-                <pre className="text-xs text-zinc-500 bg-zinc-50 dark:bg-zinc-900 rounded-md p-3 overflow-x-auto max-h-48 overflow-y-auto">
+                <pre className="text-xs text-muted-foreground bg-muted rounded-md p-3 overflow-x-auto max-h-48 overflow-y-auto">
                   {JSON.stringify(log.details, null, 2)}
                 </pre>
               </div>
@@ -163,7 +162,9 @@ export default function AdminAuditLog() {
       </div>
 
       {filteredLogs.length === 0 && (
-        <p className="text-sm text-zinc-500 text-center py-8">暂无审计日志</p>
+        <p className="text-sm text-muted-foreground text-center py-8">
+          暂无审计日志
+        </p>
       )}
 
       {/* Pagination */}
@@ -185,7 +186,7 @@ export default function AdminAuditLog() {
           >
             <ChevronLeft className="w-4 h-4" />
           </Button>
-          <span className="text-sm text-zinc-500">
+          <span className="text-sm text-muted-foreground">
             {page + 1} / {totalPages}
           </span>
           <Button

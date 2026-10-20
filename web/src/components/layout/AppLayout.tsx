@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { UnifiedSidebar } from './UnifiedSidebar';
 import { BottomTabBar } from './BottomTabBar';
@@ -152,7 +151,7 @@ export function AppLayout() {
 
   return (
     <div
-      className={`h-screen supports-[height:100dvh]:h-dvh flex flex-col lg:flex-row bg-background overflow-hidden safe-area-top ${isChatRoute ? 'workbench-app' : ''}`}
+      className={`h-screen supports-[height:100dvh]:h-dvh flex flex-col lg:flex-row bg-background overflow-hidden safe-area-top ${isChatRoute ? 'workbench-app' : 'archive-app'}`}
     >
       {/* `hidden lg:block` 只是视觉隐藏，移动端此前仍会挂载整棵侧边栏
           （含每个工作区一个 DropdownMenu/Tooltip）并触发数据加载；
@@ -177,6 +176,7 @@ export function AppLayout() {
           }`}
         >
           <ErrorBoundary resetKeys={[location.pathname]}>
+            {!isChatRoute && <ArchiveMasthead />}
             <Outlet />
           </ErrorBoundary>
         </main>
@@ -186,3 +186,5 @@ export function AppLayout() {
     </div>
   );
 }
+import { useEffect, useState } from 'react';
+import { ArchiveMasthead } from './ArchiveMasthead';

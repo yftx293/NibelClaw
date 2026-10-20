@@ -1,8 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Loader2, Sparkles, X, SlidersHorizontal } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import {
   Select,
   SelectContent,
@@ -48,6 +54,11 @@ export function CreateTaskForm({
   isAdmin,
 }: CreateTaskFormProps) {
   const [mode, setMode] = useState<CreateMode>('ai');
+  const returnFocusRef = useRef(
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null,
+  );
 
   // --- AI mode state ---
   const [aiDescription, setAiDescription] = useState('');
@@ -383,12 +394,31 @@ export function CreateTaskForm({
   );
 
   return (
-    <div className="fixed inset-0 z-[11000] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4">
-      <div className="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-xl bg-card shadow-xl sm:max-h-[90vh] sm:rounded-xl">
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent
+        showCloseButton={false}
+        onPointerDownOutside={(event) => event.preventDefault()}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          returnFocusRef.current?.focus();
+        }}
+        className="archive-task-form z-[11000] flex max-h-[94dvh] w-full max-w-[calc(100%-1rem)] flex-col gap-0 overflow-hidden bg-card p-0 shadow-xl sm:max-h-[90dvh] sm:max-w-2xl"
+      >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-bold text-foreground">创建定时任务</h2>
+          <DialogTitle className="text-xl font-bold text-foreground">
+            创建定时任务
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            选择 AI 智能创建或手动配置任务、工作区及运行计划。
+          </DialogDescription>
           <button
+            aria-label="关闭任务表单"
             onClick={onClose}
             className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
           >
@@ -738,7 +768,7 @@ export function CreateTaskForm({
             </div>
           </form>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

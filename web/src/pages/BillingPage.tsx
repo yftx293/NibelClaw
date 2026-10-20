@@ -112,7 +112,7 @@ export default function BillingPage({
   const allTabs = managementOnly ? managementTabs : userTabs;
 
   return (
-    <div className="min-h-full">
+    <div className="archive-page archive-billing min-h-full">
       <div className="sticky top-0 z-10 border-b border-border bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <div className="flex items-center gap-4 overflow-x-auto">
           <h2 className="text-lg font-semibold flex items-center gap-2 shrink-0">

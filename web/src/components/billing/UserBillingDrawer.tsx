@@ -78,27 +78,30 @@ export default function UserBillingDrawer({
   const [adjDesc, setAdjDesc] = useState('');
   const [adjusting, setAdjusting] = useState(false);
 
-  const loadDetail = useCallback(async (uid: string) => {
-    setLoading(true);
-    try {
-      const [d, tx] = await Promise.all([
-        api.get<UserDetail>(`/api/billing/admin/users/${uid}/detail`),
-        api.get<{ transactions: BalanceTransaction[] }>(
-          `/api/billing/admin/users/${uid}/transactions?limit=20`,
-        ),
-      ]);
-      setDetail(d);
-      setTransactions(tx.transactions);
-      const hist = await getUserSubscriptionHistory(uid);
-      setSubHistory(hist);
-    } catch {
-      setDetail(null);
-      setTransactions([]);
-      setSubHistory([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [getUserSubscriptionHistory]);
+  const loadDetail = useCallback(
+    async (uid: string) => {
+      setLoading(true);
+      try {
+        const [d, tx] = await Promise.all([
+          api.get<UserDetail>(`/api/billing/admin/users/${uid}/detail`),
+          api.get<{ transactions: BalanceTransaction[] }>(
+            `/api/billing/admin/users/${uid}/transactions?limit=20`,
+          ),
+        ]);
+        setDetail(d);
+        setTransactions(tx.transactions);
+        const hist = await getUserSubscriptionHistory(uid);
+        setSubHistory(hist);
+      } catch {
+        setDetail(null);
+        setTransactions([]);
+        setSubHistory([]);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [getUserSubscriptionHistory],
+  );
 
   useEffect(() => {
     if (userId) {
@@ -159,7 +162,7 @@ export default function UserBillingDrawer({
             <Loader2 className="w-6 h-6 animate-spin text-primary" />
           </div>
         ) : !detail ? (
-          <p className="text-sm text-zinc-500 p-4">无法加载用户信息</p>
+          <p className="text-sm text-muted-foreground p-4">无法加载用户信息</p>
         ) : (
           <div className="space-y-6 p-4">
             {/* Current plan */}
@@ -173,16 +176,17 @@ export default function UserBillingDrawer({
                   {detail.plan_name || '无套餐'}
                 </div>
                 {detail.is_fallback && (
-                  <span className="px-1.5 py-0.5 text-xs rounded bg-zinc-100 dark:bg-zinc-700 text-zinc-500">
+                  <span className="px-1.5 py-0.5 text-xs rounded bg-zinc-100 dark:bg-zinc-700 text-muted-foreground">
                     默认
                   </span>
                 )}
               </div>
-              {detail.subscription_status && detail.subscription_status !== 'default' && (
-                <span className="text-xs text-zinc-400">
-                  状态: {detail.subscription_status}
-                </span>
-              )}
+              {detail.subscription_status &&
+                detail.subscription_status !== 'default' && (
+                  <span className="text-xs text-muted-foreground">
+                    状态: {detail.subscription_status}
+                  </span>
+                )}
             </div>
 
             {/* Balance */}
@@ -207,7 +211,11 @@ export default function UserBillingDrawer({
                   ) : (
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                   )}
-                  <span>{detail.access_allowed ? '当前可用' : detail.access_reason || '当前被计费阻断'}</span>
+                  <span>
+                    {detail.access_allowed
+                      ? '当前可用'
+                      : detail.access_reason || '当前被计费阻断'}
+                  </span>
                 </div>
                 <p className="mt-1 opacity-80">
                   最低起用余额 {fmt(detail.min_balance_usd ?? 0)}
@@ -221,7 +229,7 @@ export default function UserBillingDrawer({
               <div className="space-y-3">
                 {detail.daily_cost_quota != null && (
                   <div>
-                    <div className="flex justify-between text-xs text-zinc-500 mb-1">
+                    <div className="flex justify-between text-xs text-muted-foreground mb-1">
                       <span>日度费用</span>
                       <span>
                         {fmt(detail.daily_cost_used ?? 0)} /{' '}
@@ -236,7 +244,7 @@ export default function UserBillingDrawer({
                 )}
                 {detail.weekly_cost_quota != null && (
                   <div>
-                    <div className="flex justify-between text-xs text-zinc-500 mb-1">
+                    <div className="flex justify-between text-xs text-muted-foreground mb-1">
                       <span>周度费用</span>
                       <span>
                         {fmt(detail.weekly_cost_used ?? 0)} /{' '}
@@ -251,7 +259,7 @@ export default function UserBillingDrawer({
                 )}
                 {detail.monthly_cost_quota != null && (
                   <div>
-                    <div className="flex justify-between text-xs text-zinc-500 mb-1">
+                    <div className="flex justify-between text-xs text-muted-foreground mb-1">
                       <span>月度费用</span>
                       <span>
                         {fmt(detail.current_month_cost)} /{' '}
@@ -268,10 +276,12 @@ export default function UserBillingDrawer({
             </div>
 
             {/* Actions */}
-            <div className="space-y-4 pt-2 border-t border-zinc-200 dark:border-zinc-700">
+            <div className="space-y-4 pt-2 border-t border-border">
               {/* Assign plan */}
               <div>
-                <label className="text-xs text-zinc-500">分配套餐</label>
+                <label className="text-xs text-muted-foreground">
+                  分配套餐
+                </label>
                 <div className="flex gap-2 mt-1">
                   <select
                     value={assignPlanId}
@@ -297,7 +307,9 @@ export default function UserBillingDrawer({
 
               {/* Adjust balance */}
               <div>
-                <label className="text-xs text-zinc-500">充值 / 扣减额度</label>
+                <label className="text-xs text-muted-foreground">
+                  充值 / 扣减额度
+                </label>
                 <div className="flex gap-2 mt-1">
                   <Input
                     type="number"
@@ -338,7 +350,7 @@ export default function UserBillingDrawer({
 
             {/* Subscription history */}
             {subHistory.length > 0 && (
-              <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
+              <div className="pt-2 border-t border-border">
                 <div className="text-sm font-medium mb-2">订阅历史</div>
                 <div className="space-y-1 max-h-32 overflow-y-auto">
                   {subHistory.map((h) => (
@@ -347,7 +359,7 @@ export default function UserBillingDrawer({
                       className="flex justify-between text-xs py-1"
                     >
                       <span>{h.plan_name}</span>
-                      <span className="text-zinc-400">
+                      <span className="text-muted-foreground">
                         {h.status} /{' '}
                         {new Date(h.started_at).toLocaleDateString()}
                       </span>
@@ -358,13 +370,13 @@ export default function UserBillingDrawer({
             )}
 
             {/* Recent transactions */}
-            <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
+            <div className="pt-2 border-t border-border">
               <div className="flex items-center gap-2 text-sm font-medium mb-2">
                 <History className="w-4 h-4 text-primary" />
                 交易记录
               </div>
               {transactions.length === 0 ? (
-                <p className="text-xs text-zinc-500">暂无记录</p>
+                <p className="text-xs text-muted-foreground">暂无记录</p>
               ) : (
                 <div className="space-y-1 max-h-48 overflow-y-auto">
                   {transactions.map((tx) => (
@@ -373,11 +385,13 @@ export default function UserBillingDrawer({
                       className="flex justify-between items-center py-1.5 border-b border-zinc-100 dark:border-zinc-700 last:border-0"
                     >
                       <div>
-                        <div className="text-xs">{tx.description || tx.type}</div>
-                        <div className="flex items-center gap-1.5 text-[10px] text-zinc-400">
+                        <div className="text-xs">
+                          {tx.description || tx.type}
+                        </div>
+                        <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                           {new Date(tx.created_at).toLocaleString()}
                           {(tx.source || tx.type) && (
-                            <span className="rounded bg-zinc-100 px-1 py-0.5 text-zinc-500 dark:bg-zinc-700 dark:text-zinc-400">
+                            <span className="rounded bg-zinc-100 px-1 py-0.5 text-muted-foreground dark:bg-zinc-700 dark:text-muted-foreground">
                               {TX_SOURCE_LABELS[tx.source || ''] || tx.type}
                             </span>
                           )}
@@ -385,9 +399,7 @@ export default function UserBillingDrawer({
                       </div>
                       <span
                         className={`text-xs font-medium ${
-                          tx.amount_usd > 0
-                            ? 'text-green-600'
-                            : 'text-red-500'
+                          tx.amount_usd > 0 ? 'text-green-600' : 'text-red-500'
                         }`}
                       >
                         {tx.amount_usd > 0 ? '+' : ''}

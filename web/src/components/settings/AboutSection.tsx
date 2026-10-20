@@ -1,3 +1,5 @@
+import { PRODUCT_BRAND } from '../../config/brand';
+import { BrandMark } from '../brand/BrandMark';
 import { useState } from 'react';
 import { Github, ExternalLink, Heart, Code2, Bug } from 'lucide-react';
 import { BugReportDialog } from '@/components/common/BugReportDialog';
@@ -7,12 +9,13 @@ export function AboutSection() {
   const [showBugReport, setShowBugReport] = useState(false);
 
   return (
-    <div className="space-y-6">
+    <div className="archive-about space-y-6">
       {/* 项目信息 */}
       <div>
-        <h2 className="text-lg font-semibold text-foreground mb-1">Miniclaw</h2>
+        <BrandMark illustrated size={52} />
+        <h2 className="sr-only">{PRODUCT_BRAND.name}</h2>
         <p className="text-sm text-muted-foreground">
-          基于 Claude Agent SDK 的自托管多智能体工作平台
+          自托管的多智能体工作台，连接工作区、对话、能力与记忆。
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
           版本 1.0.0 · MIT License
@@ -64,8 +67,7 @@ export function AboutSection() {
           <h3 className="text-sm font-medium text-foreground">设计哲学</h3>
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          复用成熟的 Claude Agent
-          SDK，把产品重心放在工作区、渠道连接、能力治理和多用户协作体验上。
+          让每次思考有迹可循，让工具成为行动的延伸。以工作区组织任务，以对话推进执行，以记忆积累长期经验。
         </p>
       </div>
     </div>

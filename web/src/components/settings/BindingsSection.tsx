@@ -373,7 +373,7 @@ export function BindingsSection() {
                   onClick={() => setChannelFilter(ch.key)}
                   className={`px-3 py-1 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                     channelFilter === ch.key
-                      ? 'bg-primary text-white'
+                      ? 'bg-action text-action-foreground'
                       : 'bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground'
                   }`}
                 >

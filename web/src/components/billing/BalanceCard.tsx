@@ -13,7 +13,10 @@ export default function BalanceCard() {
   } = useBillingStore();
   const fmt = useCurrency();
   const [redeemInput, setRedeemInput] = useState('');
-  const [redeemMsg, setRedeemMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [redeemMsg, setRedeemMsg] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const redeemCode = useBillingStore((s) => s.redeemCode);
 
@@ -46,7 +49,7 @@ export default function BalanceCard() {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 p-5">
+    <div className="bg-card rounded-lg border border-border p-5">
       <div className="flex items-center gap-2 mb-4">
         <Wallet className="w-5 h-5 text-primary" />
         <h3 className="font-semibold">余额</h3>
@@ -57,7 +60,7 @@ export default function BalanceCard() {
         {balance ? fmt(balance.balance_usd) : '--'}
       </div>
       {balance && (
-        <div className="flex gap-4 text-xs text-zinc-400 mb-4">
+        <div className="flex gap-4 text-xs text-muted-foreground mb-4">
           <span>累计充值 {fmt(balance.total_deposited_usd)}</span>
           <span>累计消耗 {fmt(balance.total_consumed_usd)}</span>
         </div>
@@ -73,10 +76,16 @@ export default function BalanceCard() {
         >
           <div className="flex items-center gap-2 font-medium">
             {!access.allowed && <AlertTriangle className="h-4 w-4 shrink-0" />}
-            <span>{access.allowed ? '当前可正常使用' : access.reason || '当前余额不足'}</span>
+            <span>
+              {access.allowed
+                ? '当前可正常使用'
+                : access.reason || '当前余额不足'}
+            </span>
           </div>
           <p className="mt-1 text-xs opacity-80">
-            钱包优先模式下，普通用户余额需至少达到 {fmt(access.minBalanceUsd || billingMinStartBalanceUsd)} 才能继续使用。
+            钱包优先模式下，普通用户余额需至少达到{' '}
+            {fmt(access.minBalanceUsd || billingMinStartBalanceUsd)}{' '}
+            才能继续使用。
           </p>
         </div>
       )}
@@ -95,7 +104,7 @@ export default function BalanceCard() {
         <button
           onClick={handleRedeem}
           disabled={submitting || !redeemInput.trim()}
-          className="px-3 py-1.5 text-sm bg-primary text-white rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-3 py-1.5 text-sm bg-action text-action-foreground rounded-md hover:bg-action-hover disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {submitting ? '...' : '兑换'}
         </button>
@@ -105,7 +114,9 @@ export default function BalanceCard() {
       {redeemMsg && (
         <div
           className={`flex items-center gap-1.5 text-xs mt-2 ${
-            redeemMsg.ok ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400'
+            redeemMsg.ok
+              ? 'text-green-600 dark:text-green-400'
+              : 'text-red-500 dark:text-red-400'
           }`}
         >
           {redeemMsg.ok && <CheckCircle2 className="w-3.5 h-3.5" />}

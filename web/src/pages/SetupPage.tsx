@@ -6,8 +6,8 @@ import { LogoLoading } from '../components/common/LogoLoading';
 import { useAuthStore } from '../stores/auth';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
+import { AuthShell } from '../components/auth/AuthShell';
 
 // --- Helpers ---
 
@@ -24,7 +24,8 @@ function getErrorMessage(err: unknown, fallback: string): string {
 
 export function SetupPage() {
   const navigate = useNavigate();
-  const { initialized, authenticated, setupAdmin, checkStatus } = useAuthStore();
+  const { initialized, authenticated, setupAdmin, checkStatus } =
+    useAuthStore();
 
   // Check initialization status on mount (this is a public page, no AuthGuard)
   useEffect(() => {
@@ -50,30 +51,17 @@ export function SetupPage() {
   }
 
   return (
-    <div className="h-screen bg-background overflow-y-auto p-4 flex flex-col items-center justify-center">
-      <div className="w-full max-w-lg">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-2xl overflow-hidden">
-              <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="Miniclaw" className="w-full h-full object-cover" />
-            </div>
-          </div>
-          <h1 className="text-2xl font-bold text-foreground mb-1">Miniclaw 初始设置</h1>
-          <p className="text-sm text-muted-foreground">先创建管理员账号，完成后进入后台继续配置飞书 Token 与 Claude Key</p>
-        </div>
-
-        {/* Step card */}
-        <Card className="shadow-sm">
-          <CardContent>
-            <CreateAdminStep
-              onDone={() => navigate('/setup/providers', { replace: true })}
-              setupAdmin={setupAdmin}
-            />
-          </CardContent>
-        </Card>
+    <AuthShell step="INITIALIZATION / 01">
+      <div className="auth-title-block">
+        <span className="archive-eyebrow">BEGIN YOUR ARCHIVE</span>
+        <h1>建立你的序列</h1>
+        <p>先创建管理员账号，再配置模型与消息渠道。</p>
       </div>
-    </div>
+      <CreateAdminStep
+        onDone={() => navigate('/setup/providers', { replace: true })}
+        setupAdmin={setupAdmin}
+      />
+    </AuthShell>
   );
 }
 
@@ -128,7 +116,9 @@ function CreateAdminStep({
           : NaN;
       if (status === 403) {
         setError('系统已被其他管理员初始化，即将跳转到登录页...');
-        setTimeout(() => { navigate('/login', { replace: true }); }, 2000);
+        setTimeout(() => {
+          navigate('/login', { replace: true });
+        }, 2000);
         return;
       }
       setError(getErrorMessage(err, '创建管理员失败'));
@@ -139,17 +129,30 @@ function CreateAdminStep({
 
   return (
     <div>
-      <h2 className="text-lg font-semibold text-foreground mb-1">创建管理员账号</h2>
-      <p className="text-sm text-muted-foreground mb-4">首次使用请先创建管理员，提交后进入系统接入配置向导。</p>
+      <h2 className="text-lg font-semibold text-foreground mb-1">
+        创建管理员账号
+      </h2>
+      <p className="text-sm text-muted-foreground mb-4">
+        首次使用请先创建管理员，提交后进入系统接入配置向导。
+      </p>
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-error-bg border border-error/30 text-error text-sm">{error}</div>
+        <div
+          className="mb-4 p-3 rounded-lg bg-error-bg border border-error/30 text-error text-sm"
+          role="alert"
+        >
+          {error}
+        </div>
       )}
 
       <div className="space-y-3">
         <div>
-          <Label className="mb-1">用户名</Label>
+          <Label htmlFor="setup-username" className="mb-1">
+            用户名
+          </Label>
           <Input
+            id="setup-username"
+            autoComplete="username"
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -158,9 +161,13 @@ function CreateAdminStep({
           />
         </div>
         <div>
-          <Label className="mb-1">密码</Label>
+          <Label htmlFor="setup-password" className="mb-1">
+            密码
+          </Label>
           <div className="relative">
             <Input
+              id="setup-password"
+              autoComplete="new-password"
               type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -169,17 +176,26 @@ function CreateAdminStep({
             />
             <button
               type="button"
+              aria-label={showPassword ? '隐藏密码' : '显示密码'}
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
-              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
         <div>
-          <Label className="mb-1">确认密码</Label>
+          <Label htmlFor="setup-confirm" className="mb-1">
+            确认密码
+          </Label>
           <div className="relative">
             <Input
+              id="setup-confirm"
+              autoComplete="new-password"
               type={showConfirm ? 'text' : 'password'}
               value={confirmPwd}
               onChange={(e) => setConfirmPwd(e.target.value)}
@@ -188,14 +204,23 @@ function CreateAdminStep({
             />
             <button
               type="button"
+              aria-label={showConfirm ? '隐藏确认密码' : '显示确认密码'}
               onClick={() => setShowConfirm(!showConfirm)}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
-              {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showConfirm ? (
+                <EyeOff className="w-4 h-4" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>
-        <Button onClick={handleSubmit} disabled={saving} className="w-full mt-2">
+        <Button
+          onClick={handleSubmit}
+          disabled={saving}
+          className="w-full mt-2"
+        >
           {saving && <Loader2 className="size-4 animate-spin" />}
           创建账号并下一步
           <ChevronRight className="w-4 h-4" />

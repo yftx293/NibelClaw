@@ -140,7 +140,7 @@ export function TaskCard({
   };
 
   return (
-    <article className="rounded-lg border border-border bg-card transition-colors duration-200 hover:border-primary/60">
+    <article className="archive-task-card rounded-lg border border-border bg-card transition-colors duration-200 hover:border-primary/60">
       <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between">
         <button
           type="button"

@@ -121,7 +121,7 @@ export function PluginsPage() {
   };
 
   return (
-    <div className="min-h-full bg-background">
+    <div className="archive-page archive-plugins min-h-full bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="bg-background border-b border-border px-6 py-4">
           <PageHeader

@@ -129,6 +129,7 @@ beforeAll(() => {
 });
 
 afterAll(() => {
+  db.closeDatabase();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 

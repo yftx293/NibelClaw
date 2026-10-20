@@ -1,3 +1,4 @@
+import { AuthShell } from '../components/auth/AuthShell';
 import { useEffect } from 'react';
 import { ArrowRight, MessageSquare, SkipForward } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -20,7 +21,7 @@ export function SetupChannelsPage() {
   }, [initialized, navigate, user]);
 
   return (
-    <main className="min-h-screen overflow-y-auto bg-background px-4 py-8">
+    <AuthShell wide step="CHANNELS / 03">
       <div className="mx-auto w-full max-w-4xl space-y-6">
         <header className="flex items-start gap-4">
           <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
@@ -52,11 +53,11 @@ export function SetupChannelsPage() {
             type="button"
             onClick={() => navigate('/chat', { replace: true })}
           >
-            完成并进入 Miniclaw
+            完成并进入工作台
             <ArrowRight className="size-4" />
           </Button>
         </footer>
       </div>
-    </main>
+    </AuthShell>
   );
 }

@@ -59,7 +59,7 @@ export function SkillsPage() {
   };
 
   return (
-    <div className="min-h-full bg-background">
+    <div className="archive-page archive-skills min-h-full bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="bg-background border-b border-border px-6 py-4">

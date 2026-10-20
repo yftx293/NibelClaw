@@ -90,7 +90,7 @@ const managementItems: NavItem[] = [
 
 const aboutItem: NavItem = {
   key: 'about',
-  label: '关于 Miniclaw',
+  label: '关于言灵序列',
   icon: <Info className="size-4" />,
 };
 
@@ -198,7 +198,17 @@ export function SettingsNav({
 
   return (
     <>
-      <nav aria-label="设置导航" className="hidden w-[17.5rem] shrink-0 border-r border-border bg-sidebar px-4 py-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start lg:overflow-y-auto">
+      <nav
+        aria-label="设置导航"
+        className="archive-settings-nav hidden w-[248px] shrink-0 border-r border-border bg-sidebar px-4 py-6 lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start lg:overflow-y-auto"
+      >
+        <div className="archive-settings-nav-heading" aria-hidden="true">
+          <span>言</span>
+          <div>
+            <strong>系统档案</strong>
+            <small>SYSTEM ARCHIVE</small>
+          </div>
+        </div>
         {navigation}
       </nav>
       <Sheet open={open} onOpenChange={onOpenChange}>

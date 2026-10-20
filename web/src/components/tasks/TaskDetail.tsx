@@ -402,7 +402,7 @@ export function TaskDetail({ task }: TaskDetailProps) {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-action-foreground bg-action hover:bg-action-hover rounded-lg transition-colors cursor-pointer disabled:opacity-50"
             >
               <Check className="w-3.5 h-3.5" /> {saving ? '保存中...' : '保存'}
             </button>

@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Users, Search, Package, CheckSquare, Square, AlertTriangle } from 'lucide-react';
+import {
+  Users,
+  Search,
+  Package,
+  CheckSquare,
+  Square,
+  AlertTriangle,
+} from 'lucide-react';
 import { useBillingStore } from '../../stores/billing';
 import { useCurrency } from './utils';
 import { Input } from '@/components/ui/input';
@@ -17,7 +24,10 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [batchPlanId, setBatchPlanId] = useState('');
   const [batching, setBatching] = useState(false);
-  const [batchResult, setBatchResult] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
+  const [batchResult, setBatchResult] = useState<{
+    type: 'success' | 'error';
+    msg: string;
+  } | null>(null);
 
   useEffect(() => {
     loadAllUsers();
@@ -58,13 +68,20 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
     try {
       const count = selected.size;
       await batchAssignPlan(Array.from(selected), batchPlanId);
-      const planName = plans.find((p) => p.id === batchPlanId)?.name ?? batchPlanId;
-      setBatchResult({ type: 'success', msg: `已为 ${count} 位用户分配「${planName}」` });
+      const planName =
+        plans.find((p) => p.id === batchPlanId)?.name ?? batchPlanId;
+      setBatchResult({
+        type: 'success',
+        msg: `已为 ${count} 位用户分配「${planName}」`,
+      });
       setSelected(new Set());
       setBatchPlanId('');
       setTimeout(() => setBatchResult(null), 4000);
     } catch (err) {
-      setBatchResult({ type: 'error', msg: `批量分配失败: ${err instanceof Error ? err.message : String(err)}` });
+      setBatchResult({
+        type: 'error',
+        msg: `批量分配失败: ${err instanceof Error ? err.message : String(err)}`,
+      });
     } finally {
       setBatching(false);
     }
@@ -80,7 +97,7 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
           <Users className="w-5 h-5 text-primary" />
           用户计费管理
         </h3>
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
           共 {allUsers.length} 人
           {selected.size > 0 && ` / 已选 ${selected.size}`}
         </div>
@@ -89,7 +106,7 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
       {/* Search + Batch */}
       <div className="flex flex-col sm:flex-row gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -124,7 +141,7 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
       </div>
 
       {/* Table header */}
-      <div className="hidden sm:grid sm:grid-cols-[auto_1fr_120px_100px_100px_80px] gap-2 px-3 py-2 text-xs text-zinc-500 font-medium border-b border-zinc-200 dark:border-zinc-700">
+      <div className="hidden sm:grid sm:grid-cols-[auto_1fr_120px_100px_100px_80px] gap-2 px-3 py-2 text-xs text-muted-foreground font-medium border-b border-border">
         <button onClick={toggleAll} className="p-0.5">
           {allSelected ? (
             <CheckSquare className="w-4 h-4 text-primary" />
@@ -144,10 +161,10 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
         {filtered.map((u) => (
           <div
             key={u.user_id}
-            className={`grid grid-cols-1 sm:grid-cols-[auto_1fr_120px_100px_100px_80px] gap-2 items-center px-3 py-2.5 bg-white dark:bg-zinc-800 rounded-lg border ${
+            className={`grid grid-cols-1 sm:grid-cols-[auto_1fr_120px_100px_100px_80px] gap-2 items-center px-3 py-2.5 bg-card rounded-lg border ${
               u.access_allowed === false
                 ? 'border-red-200 dark:border-red-900/60'
-                : 'border-zinc-200 dark:border-zinc-700'
+                : 'border-border'
             }`}
           >
             {/* Checkbox */}
@@ -158,7 +175,7 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
               {selected.has(u.user_id) ? (
                 <CheckSquare className="w-4 h-4 text-primary" />
               ) : (
-                <Square className="w-4 h-4 text-zinc-400" />
+                <Square className="w-4 h-4 text-muted-foreground" />
               )}
             </button>
 
@@ -168,7 +185,9 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
                 {u.display_name || u.username}
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-zinc-400">@{u.username}</span>
+                <span className="text-xs text-muted-foreground">
+                  @{u.username}
+                </span>
                 {u.access_allowed === false && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-medium text-red-700 dark:bg-red-950/30 dark:text-red-300">
                     <AlertTriangle className="h-3 w-3" />
@@ -184,16 +203,18 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
             </div>
 
             {/* Plan */}
-            <span className="text-sm text-zinc-600 dark:text-zinc-400 truncate">
+            <span className="text-sm text-muted-foreground truncate">
               {u.plan_name ? (
                 <>
                   {u.plan_name}
                   {u.is_fallback && (
-                    <span className="ml-1 text-[10px] text-zinc-400">(默认)</span>
+                    <span className="ml-1 text-[10px] text-muted-foreground">
+                      (默认)
+                    </span>
                   )}
                 </>
               ) : (
-                <span className="text-zinc-400 italic">无套餐</span>
+                <span className="text-muted-foreground italic">无套餐</span>
               )}
             </span>
 
@@ -203,7 +224,7 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
             </span>
 
             {/* Month cost */}
-            <span className="text-sm text-right font-mono text-zinc-500">
+            <span className="text-sm text-right font-mono text-muted-foreground">
               {fmt(u.current_month_cost)}
             </span>
 
@@ -222,7 +243,7 @@ export default function AdminUsersList({ onSelectUser }: AdminUsersListProps) {
       </div>
 
       {filtered.length === 0 && (
-        <p className="text-sm text-zinc-500 text-center py-8">
+        <p className="text-sm text-muted-foreground text-center py-8">
           {search ? '未找到匹配的用户' : '暂无用户'}
         </p>
       )}

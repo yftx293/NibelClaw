@@ -134,7 +134,7 @@ export function MonitorPage() {
   };
 
   return (
-    <div className="min-h-full bg-background p-4 lg:p-8">
+    <div className="archive-page archive-monitor min-h-full bg-background p-4 lg:p-8">
       <div className="max-w-7xl mx-auto">
         <PageHeader
           title="系统监控"

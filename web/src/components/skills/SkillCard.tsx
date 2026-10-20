@@ -22,7 +22,7 @@ export function SkillCard({ skill, selected, onSelect }: SkillCardProps) {
 
   return (
     <div
-      className={`w-full text-left rounded-lg border p-4 transition-all ${
+      className={`archive-resource-card w-full text-left rounded-lg border p-4 transition-all ${
         selected
           ? 'ring-2 ring-ring bg-brand-50 border-primary'
           : 'border-border hover:bg-muted'
@@ -31,6 +31,8 @@ export function SkillCard({ skill, selected, onSelect }: SkillCardProps) {
       <div className="flex items-start justify-between gap-3">
         <button
           type="button"
+          aria-pressed={selected}
+          aria-label={`查看 Skill ${skill.name}`}
           onClick={onSelect}
           className="min-w-0 flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
         >
