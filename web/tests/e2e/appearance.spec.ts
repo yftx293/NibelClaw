@@ -1,8 +1,9 @@
+import { testOrigin } from './test-origin';
 import { expect, test, type Page } from '@playwright/test';
 
 async function mockApp(page: Page) {
   await page.routeWebSocket('**/ws', () => {});
-  await page.route('http://127.0.0.1:5173/api/**', (route) => {
+  await page.route(`${testOrigin}/api/**`, (route) => {
     const pathname = new URL(route.request().url()).pathname;
     const body =
       pathname === '/api/auth/me'

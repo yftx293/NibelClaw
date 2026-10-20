@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { testOrigin, testPort } from './tests/e2e/test-origin';
 
 const systemChromium = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 
@@ -9,7 +10,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: 'line',
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: testOrigin,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -30,8 +31,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1',
-    url: 'http://127.0.0.1:5173/tests/e2e/mobile-chat-harness.html',
+    command: `npm run dev -- --host 127.0.0.1 --port ${testPort} --strictPort`,
+    url: `${testOrigin}/tests/e2e/mobile-chat-harness.html`,
+    env: { VITE_HMR_CLIENT_PORT: String(testPort) },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

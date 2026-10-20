@@ -1,8 +1,9 @@
+import { testOrigin } from './test-origin';
 import { expect, test } from '@playwright/test';
 
 async function mockWorkstation(page: import('@playwright/test').Page) {
   await page.routeWebSocket('**/ws', () => {});
-  await page.route('http://127.0.0.1:5173/api/**', (route) => {
+  await page.route(`${testOrigin}/api/**`, (route) => {
     const pathname = new URL(route.request().url()).pathname;
     return route.fulfill({
       json:
@@ -40,7 +41,7 @@ for (const route of ['/login', '/register', '/setup/channels']) {
     if (route.startsWith('/setup')) {
       await mockWorkstation(page);
     } else {
-      await page.route('http://127.0.0.1:5173/api/**', (request) =>
+      await page.route(`${testOrigin}/api/**`, (request) =>
         request.fulfill({
           json: request.request().url().includes('/register/status')
             ? { allowRegistration: true, requireInviteCode: true }
@@ -131,7 +132,7 @@ test('iOS 独立模式的 Hash 入口保留兼容跳转', async ({ page }) => {
 
 test('关闭注册时直接链接也不显示注册表单或提交请求', async ({ page }) => {
   let writes = 0;
-  await page.route('http://127.0.0.1:5173/api/**', (route) => {
+  await page.route(`${testOrigin}/api/**`, (route) => {
     const path = new URL(route.request().url()).pathname;
     if (route.request().method() !== 'GET') writes++;
     return route.fulfill({
@@ -152,10 +153,10 @@ test('关闭注册时直接链接也不显示注册表单或提交请求', async
 });
 
 test('认证错误可读，提交期间阻止重复请求并保留输入', async ({ page }) => {
-  await page.route('http://127.0.0.1:5173/api/auth/status', (route) =>
+  await page.route(`${testOrigin}/api/auth/status`, (route) =>
     route.fulfill({ json: { initialized: true } }),
   );
-  await page.route('http://127.0.0.1:5173/api/auth/register/status', (route) =>
+  await page.route(`${testOrigin}/api/auth/register/status`, (route) =>
     route.fulfill({
       json: { allowRegistration: true, requireInviteCode: true },
     }),
@@ -165,7 +166,7 @@ test('认证错误可读，提交期间阻止重复请求并保留输入', async
     release = resolve;
   });
   let writes = 0;
-  await page.route('http://127.0.0.1:5173/api/auth/login', async (route) => {
+  await page.route(`${testOrigin}/api/auth/login`, async (route) => {
     writes++;
     await gate;
     await route.fulfill({ status: 401, json: { error: '用户名或密码错误' } });

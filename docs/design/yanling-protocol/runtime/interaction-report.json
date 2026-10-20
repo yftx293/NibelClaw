@@ -1,0 +1,48 @@
+{
+  "measuredAt": "2026-10-20T13:59:34.345Z",
+  "checks": [
+    {
+      "check": "first input independent of decorative image loading",
+      "source": "Real production full app, actual requests held then continued",
+      "heldImageRequests": 3,
+      "decodedBeforeRelease": 0,
+      "inputReadyMs": 509,
+      "draftPreserved": true,
+      "sent": false,
+      "benchmark": false
+    },
+    {
+      "check": "production warm offline, online and reload",
+      "draftPreservedAcrossDisconnect": true,
+      "routeRestored": "/chat/main",
+      "draftPersistenceAcrossReloadClaimed": false
+    },
+    {
+      "check": "scene stable while controlled stream events update",
+      "source": "Existing production ChatView + isolated store events, not model output",
+      "events": 40,
+      "durationMs": 250,
+      "sceneDomMutations": 0,
+      "nodeRetained": true,
+      "phase": "tools",
+      "scriptDurationSeconds": 0.0864,
+      "interpretation": "DOM stability and measured scripting only; not a React render count or fixed FPS claim"
+    },
+    {
+      "check": "background pause visibility handler",
+      "source": "Explicit simulated visibilitychange in headless fixture",
+      "dataPaused": "true",
+      "animationState": "paused",
+      "actualOsBackgroundSchedulingClaimed": false
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "node": "v24.14.0",
+    "browser": "155.0.8059.82",
+    "platform": "win32",
+    "production": "http://127.0.0.1:3107",
+    "fixture": "http://127.0.0.1:5180"
+  },
+  "ok": true
+}

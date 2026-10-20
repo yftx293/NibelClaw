@@ -35,10 +35,10 @@ Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元�
 
 工作台围绕 `Agent → Workspace → Runtime Session` 组织信息。左侧导航提供工作台、智能体、能力库、任务、用量、账单和设置入口；进入工作台后，可以在同一个界面中切换 Agent、Workspace 和对话上下文。
 
-下面是当前桌面端工作台的实际界面：
+下面是言灵序列主题的真实 Web 运行界面，使用隔离测试账号连接实际后端：
 
 <p align="center">
-  <img src="docs/screenshots/workbench.png" alt="Miniclaw 智能体工作台" width="900" />
+  <img src="docs/design/yanling-protocol/runtime/screenshots/workbench-dark.png" alt="言灵序列智能体工作台实际运行" width="900" />
 </p>
 
 <p align="center">
@@ -46,15 +46,17 @@ Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元�
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/capabilities.png" alt="Miniclaw 能力库" width="49%" />
-  <img src="docs/screenshots/settings-models.png" alt="Miniclaw 模型配置" width="49%" />
+  <img src="docs/design/yanling-protocol/runtime/screenshots/skills-dark.png" alt="言灵序列能力库实际运行" width="49%" />
+  <img src="docs/design/yanling-protocol/runtime/screenshots/settings-claude.png" alt="言灵序列模型配置实际运行" width="49%" />
 </p>
 
 <p align="center">
   <em>能力库与模型配置：把 Skills、MCP、Plugins 和 Provider 配置放在清晰的管理边界内。</em>
 </p>
 
-新的 Miniclaw 图标同时用于 Web/PWA、Electron 窗口和安装包资源：
+[运行图册](docs/design/yanling-protocol/runtime/index.html)分别标记真实运行、隔离状态示例、生成概念和先前版本；[验收记录](docs/design/yanling-protocol/runtime/verification.md)说明检查结果与未验证范围。截图不代表模型、外部渠道或 Docker 已联调成功。
+
+言灵序列图标已接入 Web/PWA 与 Electron 资源配置：
 
 <p align="center">
   <img src="web/public/icons/logo-1024.png" alt="Miniclaw application icon" width="160" />

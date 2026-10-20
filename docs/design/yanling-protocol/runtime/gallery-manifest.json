@@ -1,0 +1,334 @@
+{
+  "items": [
+    {
+      "name": "login-dark",
+      "src": "screenshots/login-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /login"
+    },
+    {
+      "name": "register-dark",
+      "src": "screenshots/register-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /login?tab=register"
+    },
+    {
+      "name": "workbench-dark",
+      "src": "screenshots/workbench-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /chat/main"
+    },
+    {
+      "name": "agents-dark",
+      "src": "screenshots/agents-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /agent-profiles"
+    },
+    {
+      "name": "skills-dark",
+      "src": "screenshots/skills-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /capabilities/skills"
+    },
+    {
+      "name": "mcp-dark",
+      "src": "screenshots/mcp-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /capabilities/mcp"
+    },
+    {
+      "name": "plugins-dark",
+      "src": "screenshots/plugins-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /capabilities/plugins"
+    },
+    {
+      "name": "memory-dark",
+      "src": "screenshots/memory-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /memory?workspace=web%3Amain"
+    },
+    {
+      "name": "tasks-dark",
+      "src": "screenshots/tasks-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /tasks"
+    },
+    {
+      "name": "usage-dark",
+      "src": "screenshots/usage-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /usage"
+    },
+    {
+      "name": "monitor-dark",
+      "src": "screenshots/monitor-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /monitor"
+    },
+    {
+      "name": "users-dark",
+      "src": "screenshots/users-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /users"
+    },
+    {
+      "name": "channels-dark",
+      "src": "screenshots/channels-dark.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /setup/channels"
+    },
+    {
+      "name": "settings-claude",
+      "src": "screenshots/settings-claude.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=claude"
+    },
+    {
+      "name": "settings-registration",
+      "src": "screenshots/settings-registration.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=registration"
+    },
+    {
+      "name": "settings-appearance",
+      "src": "screenshots/settings-appearance.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=appearance"
+    },
+    {
+      "name": "settings-system",
+      "src": "screenshots/settings-system.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=system"
+    },
+    {
+      "name": "settings-main-agent",
+      "src": "screenshots/settings-main-agent.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=main-agent"
+    },
+    {
+      "name": "settings-host-integration",
+      "src": "screenshots/settings-host-integration.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=host-integration"
+    },
+    {
+      "name": "settings-billing",
+      "src": "screenshots/settings-billing.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=billing"
+    },
+    {
+      "name": "settings-profile",
+      "src": "screenshots/settings-profile.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=profile"
+    },
+    {
+      "name": "settings-preferences",
+      "src": "screenshots/settings-preferences.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=preferences"
+    },
+    {
+      "name": "settings-my-channels",
+      "src": "screenshots/settings-my-channels.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=my-channels"
+    },
+    {
+      "name": "settings-security",
+      "src": "screenshots/settings-security.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=security"
+    },
+    {
+      "name": "settings-about",
+      "src": "screenshots/settings-about.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings?tab=about"
+    },
+    {
+      "name": "login-light",
+      "src": "screenshots/login-light.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · light · /login"
+    },
+    {
+      "name": "workbench-light",
+      "src": "screenshots/workbench-light.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · light · /chat/main"
+    },
+    {
+      "name": "settings-light",
+      "src": "screenshots/settings-light.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · light · /settings?tab=preferences"
+    },
+    {
+      "name": "login-390",
+      "src": "screenshots/login-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /login"
+    },
+    {
+      "name": "workbench-390",
+      "src": "screenshots/workbench-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /chat/main"
+    },
+    {
+      "name": "agents-390",
+      "src": "screenshots/agents-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /agent-profiles"
+    },
+    {
+      "name": "skills-390",
+      "src": "screenshots/skills-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /capabilities/skills"
+    },
+    {
+      "name": "memory-390",
+      "src": "screenshots/memory-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /memory?workspace=web%3Amain"
+    },
+    {
+      "name": "tasks-390",
+      "src": "screenshots/tasks-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /tasks"
+    },
+    {
+      "name": "settings-390",
+      "src": "screenshots/settings-390.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 390×844 · dark · /settings?tab=preferences"
+    },
+    {
+      "name": "users-invites",
+      "src": "screenshots/users-invites.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /users"
+    },
+    {
+      "name": "users-audit",
+      "src": "screenshots/users-audit.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /users"
+    },
+    {
+      "name": "billing-enabled",
+      "src": "screenshots/billing-enabled.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /billing"
+    },
+    {
+      "name": "fixture-conversation",
+      "src": "screenshots/fixture-conversation.png",
+      "kind": "fixture",
+      "caption": "Production full app + isolated GET message/file fixture; no model output · 1440×960 · dark · /chat/main"
+    },
+    {
+      "name": "fixture-conversation-light",
+      "src": "screenshots/fixture-conversation-light.png",
+      "kind": "fixture",
+      "caption": "Production full app + isolated GET message/file fixture; no model output · 1440×960 · light · /chat/main"
+    },
+    {
+      "name": "fixture-conversation-390",
+      "src": "screenshots/fixture-conversation-390.png",
+      "kind": "fixture",
+      "caption": "Production full app + isolated GET message/file fixture; no model output · 390×844 · dark · /chat/main"
+    },
+    {
+      "name": "fixture-files",
+      "src": "screenshots/fixture-files.png",
+      "kind": "fixture",
+      "caption": "Production full app + isolated GET message/file fixture; no model output · 1024×768 · dark · /chat/main"
+    },
+    {
+      "name": "fixture-file-preview",
+      "src": "screenshots/fixture-file-preview.png",
+      "kind": "fixture",
+      "caption": "Production full app + isolated GET message/file fixture; no model output · 1024×768 · dark · /chat/main"
+    },
+    {
+      "name": "member-restricted-users",
+      "src": "screenshots/member-restricted-users.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /chat"
+    },
+    {
+      "name": "password-restricted-users",
+      "src": "screenshots/password-restricted-users.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /settings"
+    },
+    {
+      "name": "fixture-initialization",
+      "src": "screenshots/fixture-initialization.png",
+      "kind": "fixture",
+      "caption": "Production full app + isolated GET initialization status fixture; no model output · 1440×960 · dark · /setup"
+    },
+    {
+      "name": "providers-missing-model",
+      "src": "screenshots/providers-missing-model.png",
+      "kind": "runtime",
+      "caption": "Production full app + real isolated backend; no response mocks · 1440×960 · dark · /setup/providers"
+    },
+    {
+      "name": "production-images-pending",
+      "src": "screenshots/production-images-pending.png",
+      "kind": "runtime",
+      "caption": "真实生产页面，装饰图请求暂缓时已能填写草稿；不是图片加载成功截图。"
+    },
+    {
+      "name": "production-offline",
+      "src": "screenshots/production-offline.png",
+      "kind": "runtime",
+      "caption": "真实生产页面断网状态；草稿未发送，未调用模型。"
+    },
+    {
+      "name": "概念：B 工作台",
+      "src": "../concepts/workbench-b.png",
+      "kind": "concept",
+      "caption": "AI 生成概念，仅证明视觉方向，不能证明功能运行。"
+    },
+    {
+      "name": "概念：登录近景",
+      "src": "../concepts/login.png",
+      "kind": "concept",
+      "caption": "AI 生成概念；最终表单由真实 DOM 实现。"
+    },
+    {
+      "name": "概念：长对话",
+      "src": "../concepts/conversation.png",
+      "kind": "concept",
+      "caption": "AI 生成概念，不是模型联调或真实消息证据。"
+    },
+    {
+      "name": "先前版本：工作台",
+      "src": "../workbench/screenshots/runtime-empty-dark.png",
+      "kind": "before",
+      "caption": "前一工作台阶段，1440×960；与 workbench-dark 比较构图，运行时间和资源不同。"
+    },
+    {
+      "name": "先前版本：登录",
+      "src": "../pages/screenshots/login-dark.png",
+      "kind": "before",
+      "caption": "前一全站页面阶段，1440×960；与 login-dark 比较正式标志接入。"
+    },
+    {
+      "name": "先前版本：模型设置",
+      "src": "../pages/screenshots/settings-claude.png",
+      "kind": "before",
+      "caption": "前一全站页面阶段，1440×960；与 settings-claude 比较正式场景接入。"
+    }
+  ]
+}

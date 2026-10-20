@@ -1,0 +1,291 @@
+{
+  "pageErrors": [],
+  "checks": [
+    {
+      "check": "all gallery images decode",
+      "count": 55
+    },
+    {
+      "check": "filter, zoom, Escape and focus return",
+      "passed": true
+    }
+  ],
+  "images": [
+    {
+      "src": "screenshots/login-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/register-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/workbench-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/agents-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/skills-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/mcp-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/plugins-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/memory-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/tasks-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/usage-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/monitor-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/users-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/channels-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-claude.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-registration.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-appearance.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-system.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-main-agent.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-host-integration.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-billing.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-profile.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-preferences.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-my-channels.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-security.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-about.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/login-light.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/workbench-light.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/settings-light.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/login-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/workbench-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/agents-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/skills-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/memory-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/tasks-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/settings-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/users-invites.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/users-audit.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/billing-enabled.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/fixture-conversation.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/fixture-conversation-light.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/fixture-conversation-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "src": "screenshots/fixture-files.png",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "src": "screenshots/fixture-file-preview.png",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "src": "screenshots/member-restricted-users.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/password-restricted-users.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/fixture-initialization.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/providers-missing-model.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/production-images-pending.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/production-offline.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "../concepts/workbench-b.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "src": "../concepts/login.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "src": "../concepts/conversation.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "src": "../workbench/screenshots/runtime-empty-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "../pages/screenshots/login-dark.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "../pages/screenshots/settings-claude.png",
+      "width": 1440,
+      "height": 960
+    }
+  ],
+  "ok": true
+}

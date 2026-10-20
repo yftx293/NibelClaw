@@ -39,7 +39,7 @@ export default defineConfig({
     allowedHosts: true,
     hmr: {
       // VS Code Remote port forwarding requires explicit HMR client config
-      clientPort: 5173,
+      clientPort: Number(process.env.VITE_HMR_CLIENT_PORT || '5173'),
     },
     proxy: {
       '/api': API_PROXY_TARGET,

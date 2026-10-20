@@ -1,0 +1,25 @@
+{
+  "classification": "Isolated GET state fixture; not model output",
+  "messages": [
+    {
+      "id": "acceptance-answer",
+      "chat_jid": "web:main",
+      "sender": "assistant",
+      "sender_name": "隔离示例智能体",
+      "is_from_me": true,
+      "timestamp": "2026-10-20T10:01:00Z",
+      "finalization_reason": "completed",
+      "content": "## 隔离布局示例 · 非模型输出\n\n以下文本只用于核对真实页面中的阅读、代码、表格和文件布局。\n\n### 1. 输入与执行边界\n\n用户输入通过既有 API 进入当前工作区；身份、权限和执行环境仍由业务层决定。视觉演出不产生模型执行结果。\n\n```typescript\nconst archive = {\n  workspace: 'isolated-acceptance',\n  permission: 'read-only-example',\n  source: 'GET fixture, not an actual model reply',\n};\n```\n\n### 2. 长内容阅读\n\n| 检查项 | 预期 |\n| --- | --- |\n| 阅读 | 消息在稳定平面内滚动 |\n| 文件 | 窄阅读区使用抽屉 |\n| 键盘 | Escape 关闭后返回原入口 |\n\n### 3. 权限与恢复\n\n普通成员仍受 API 权限约束。断线状态不得显示为执行完成；未发送草稿在短视口切换后保留。\n\n### 4. 素材\n\n雨夜环境和人物与正文分层。有内容后降低场景干扰，减少动态偏好继续生效。\n\n### 5. 验收范围\n\n这不是调用真实模型得到的回答，也不能证明外部消息渠道和 Docker Runner 已经可用。\n\n长链接示例：https://example.test/archive/workspace/session/readonly-evidence/very-long-path-without-private-data\n\n### 6. 后续动作\n\n回看同视口截图、核对文件预览和关闭焦点，再以实际测试结果确认回归。"
+    },
+    {
+      "id": "acceptance-question",
+      "chat_jid": "web:main",
+      "sender": "user",
+      "sender_name": "隔离验收用户",
+      "is_from_me": false,
+      "timestamp": "2026-10-20T10:00:00Z",
+      "content": "请用隔离布局示例核对代码、表格、长内容和文件面板。"
+    }
+  ],
+  "hasMore": false
+}

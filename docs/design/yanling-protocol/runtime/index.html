@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>言灵序列 · 第七阶段运行图册</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #101418;
+        color: #e4e8e9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px;
+      }
+      header {
+        max-width: 1100px;
+        margin: 0 auto 28px;
+        border-bottom: 1px solid #697b87;
+        padding-bottom: 24px;
+      }
+      small {
+        color: #c4a46a;
+        letter-spacing: 0.2em;
+      }
+      h1 {
+        font: normal 36px/1.4 serif;
+        margin: 14px 0;
+      }
+      p {
+        color: #b7c0c7;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+        border: 1px solid #697b87;
+        background: #1b232a;
+        padding: 10px 16px;
+        min-height: 44px;
+        border-radius: 3px;
+      }
+      button[aria-pressed='true'] {
+        background: #c4a46a;
+        color: #101418;
+        border-color: #c4a46a;
+      }
+      button:focus-visible {
+        outline: 2px solid #c4a46a;
+        outline-offset: 4px;
+      }
+      main {
+        max-width: 1400px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      article {
+        min-width: 0;
+        background: #151c21;
+        padding: 8px;
+      }
+      article[hidden] {
+        display: none;
+      }
+      .preview {
+        padding: 0;
+        width: 100%;
+        border: 0;
+        text-align: left;
+        background: transparent;
+      }
+      .preview img {
+        width: 100%;
+        height: 240px;
+        object-fit: contain;
+        object-position: top;
+        background: #0a0d10;
+      }
+      .preview span {
+        display: block;
+        padding: 12px 4px;
+        color: #c4a46a;
+      }
+      article p {
+        margin: 0 4px 8px;
+      }
+      dialog {
+        padding: 12px;
+        width: min(96vw, 1600px);
+        max-height: 96dvh;
+        border: 1px solid #c4a46a;
+        background: #101418;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #000c;
+      }
+      dialog header {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+        padding: 4px 4px 12px;
+        max-width: none;
+      }
+      dialog h2 {
+        font-size: 16px;
+      }
+      dialog img {
+        display: block;
+        max-width: 100%;
+        max-height: 80dvh;
+        margin: auto;
+        object-fit: contain;
+      }
+      @media (max-width: 1000px) {
+        main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        body {
+          padding: 20px;
+        }
+        main {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <small>YANLING PROTOCOL / RUNTIME ACCEPTANCE</small>
+      <h1>运行档案 · 第七阶段</h1>
+      <p>
+        真实生产页面、只读隔离示例、生成概念与先前版本分别标注。这是本地只读图册；模型、渠道和
+        Docker 联调不由截图证明。点图放大，Escape 关闭。
+      </p>
+      <nav aria-label="证据分类">
+        <button data-filter="all" aria-pressed="true">全部</button
+        ><button data-filter="runtime" aria-pressed="false">真实运行</button
+        ><button data-filter="fixture" aria-pressed="false">隔离示例</button
+        ><button data-filter="concept" aria-pressed="false">生成概念</button
+        ><button data-filter="before" aria-pressed="false">先前版本</button>
+      </nav>
+    </header>
+    <main>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="login-dark"
+          data-src="screenshots/login-dark.png"
+          data-label="login-dark"
+        >
+          <img
+            src="screenshots/login-dark.png"
+            alt="login-dark"
+            decoding="async"
+          /><span>login-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /login
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="register-dark"
+          data-src="screenshots/register-dark.png"
+          data-label="register-dark"
+        >
+          <img
+            src="screenshots/register-dark.png"
+            alt="register-dark"
+            decoding="async"
+          /><span>register-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /login?tab=register
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="workbench-dark"
+          data-src="screenshots/workbench-dark.png"
+          data-label="workbench-dark"
+        >
+          <img
+            src="screenshots/workbench-dark.png"
+            alt="workbench-dark"
+            decoding="async"
+          /><span>workbench-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /chat/main
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="agents-dark"
+          data-src="screenshots/agents-dark.png"
+          data-label="agents-dark"
+        >
+          <img
+            src="screenshots/agents-dark.png"
+            alt="agents-dark"
+            decoding="async"
+          /><span>agents-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /agent-profiles
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="skills-dark"
+          data-src="screenshots/skills-dark.png"
+          data-label="skills-dark"
+        >
+          <img
+            src="screenshots/skills-dark.png"
+            alt="skills-dark"
+            decoding="async"
+          /><span>skills-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /capabilities/skills
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="mcp-dark"
+          data-src="screenshots/mcp-dark.png"
+          data-label="mcp-dark"
+        >
+          <img
+            src="screenshots/mcp-dark.png"
+            alt="mcp-dark"
+            decoding="async"
+          /><span>mcp-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /capabilities/mcp
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="plugins-dark"
+          data-src="screenshots/plugins-dark.png"
+          data-label="plugins-dark"
+        >
+          <img
+            src="screenshots/plugins-dark.png"
+            alt="plugins-dark"
+            decoding="async"
+          /><span>plugins-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /capabilities/plugins
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="memory-dark"
+          data-src="screenshots/memory-dark.png"
+          data-label="memory-dark"
+        >
+          <img
+            src="screenshots/memory-dark.png"
+            alt="memory-dark"
+            decoding="async"
+          /><span>memory-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /memory?workspace=web%3Amain
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="tasks-dark"
+          data-src="screenshots/tasks-dark.png"
+          data-label="tasks-dark"
+        >
+          <img
+            src="screenshots/tasks-dark.png"
+            alt="tasks-dark"
+            decoding="async"
+          /><span>tasks-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /tasks
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="usage-dark"
+          data-src="screenshots/usage-dark.png"
+          data-label="usage-dark"
+        >
+          <img
+            src="screenshots/usage-dark.png"
+            alt="usage-dark"
+            decoding="async"
+          /><span>usage-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /usage
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="monitor-dark"
+          data-src="screenshots/monitor-dark.png"
+          data-label="monitor-dark"
+        >
+          <img
+            src="screenshots/monitor-dark.png"
+            alt="monitor-dark"
+            decoding="async"
+          /><span>monitor-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /monitor
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="users-dark"
+          data-src="screenshots/users-dark.png"
+          data-label="users-dark"
+        >
+          <img
+            src="screenshots/users-dark.png"
+            alt="users-dark"
+            decoding="async"
+          /><span>users-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /users
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="channels-dark"
+          data-src="screenshots/channels-dark.png"
+          data-label="channels-dark"
+        >
+          <img
+            src="screenshots/channels-dark.png"
+            alt="channels-dark"
+            decoding="async"
+          /><span>channels-dark</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /setup/channels
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-claude"
+          data-src="screenshots/settings-claude.png"
+          data-label="settings-claude"
+        >
+          <img
+            src="screenshots/settings-claude.png"
+            alt="settings-claude"
+            decoding="async"
+          /><span>settings-claude</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=claude
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-registration"
+          data-src="screenshots/settings-registration.png"
+          data-label="settings-registration"
+        >
+          <img
+            src="screenshots/settings-registration.png"
+            alt="settings-registration"
+            decoding="async"
+          /><span>settings-registration</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=registration
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-appearance"
+          data-src="screenshots/settings-appearance.png"
+          data-label="settings-appearance"
+        >
+          <img
+            src="screenshots/settings-appearance.png"
+            alt="settings-appearance"
+            decoding="async"
+          /><span>settings-appearance</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=appearance
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-system"
+          data-src="screenshots/settings-system.png"
+          data-label="settings-system"
+        >
+          <img
+            src="screenshots/settings-system.png"
+            alt="settings-system"
+            decoding="async"
+          /><span>settings-system</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=system
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-main-agent"
+          data-src="screenshots/settings-main-agent.png"
+          data-label="settings-main-agent"
+        >
+          <img
+            src="screenshots/settings-main-agent.png"
+            alt="settings-main-agent"
+            decoding="async"
+          /><span>settings-main-agent</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=main-agent
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-host-integration"
+          data-src="screenshots/settings-host-integration.png"
+          data-label="settings-host-integration"
+        >
+          <img
+            src="screenshots/settings-host-integration.png"
+            alt="settings-host-integration"
+            decoding="async"
+          /><span>settings-host-integration</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=host-integration
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-billing"
+          data-src="screenshots/settings-billing.png"
+          data-label="settings-billing"
+        >
+          <img
+            src="screenshots/settings-billing.png"
+            alt="settings-billing"
+            decoding="async"
+          /><span>settings-billing</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=billing
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-profile"
+          data-src="screenshots/settings-profile.png"
+          data-label="settings-profile"
+        >
+          <img
+            src="screenshots/settings-profile.png"
+            alt="settings-profile"
+            decoding="async"
+          /><span>settings-profile</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=profile
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-preferences"
+          data-src="screenshots/settings-preferences.png"
+          data-label="settings-preferences"
+        >
+          <img
+            src="screenshots/settings-preferences.png"
+            alt="settings-preferences"
+            decoding="async"
+          /><span>settings-preferences</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=preferences
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-my-channels"
+          data-src="screenshots/settings-my-channels.png"
+          data-label="settings-my-channels"
+        >
+          <img
+            src="screenshots/settings-my-channels.png"
+            alt="settings-my-channels"
+            decoding="async"
+          /><span>settings-my-channels</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=my-channels
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-security"
+          data-src="screenshots/settings-security.png"
+          data-label="settings-security"
+        >
+          <img
+            src="screenshots/settings-security.png"
+            alt="settings-security"
+            decoding="async"
+          /><span>settings-security</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=security
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-about"
+          data-src="screenshots/settings-about.png"
+          data-label="settings-about"
+        >
+          <img
+            src="screenshots/settings-about.png"
+            alt="settings-about"
+            decoding="async"
+          /><span>settings-about</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings?tab=about
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="login-light"
+          data-src="screenshots/login-light.png"
+          data-label="login-light"
+        >
+          <img
+            src="screenshots/login-light.png"
+            alt="login-light"
+            decoding="async"
+          /><span>login-light</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · light · /login
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="workbench-light"
+          data-src="screenshots/workbench-light.png"
+          data-label="workbench-light"
+        >
+          <img
+            src="screenshots/workbench-light.png"
+            alt="workbench-light"
+            decoding="async"
+          /><span>workbench-light</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · light · /chat/main
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-light"
+          data-src="screenshots/settings-light.png"
+          data-label="settings-light"
+        >
+          <img
+            src="screenshots/settings-light.png"
+            alt="settings-light"
+            decoding="async"
+          /><span>settings-light</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · light · /settings?tab=preferences
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="login-390"
+          data-src="screenshots/login-390.png"
+          data-label="login-390"
+        >
+          <img
+            src="screenshots/login-390.png"
+            alt="login-390"
+            decoding="async"
+          /><span>login-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /login
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="workbench-390"
+          data-src="screenshots/workbench-390.png"
+          data-label="workbench-390"
+        >
+          <img
+            src="screenshots/workbench-390.png"
+            alt="workbench-390"
+            decoding="async"
+          /><span>workbench-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /chat/main
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="agents-390"
+          data-src="screenshots/agents-390.png"
+          data-label="agents-390"
+        >
+          <img
+            src="screenshots/agents-390.png"
+            alt="agents-390"
+            decoding="async"
+          /><span>agents-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /agent-profiles
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="skills-390"
+          data-src="screenshots/skills-390.png"
+          data-label="skills-390"
+        >
+          <img
+            src="screenshots/skills-390.png"
+            alt="skills-390"
+            decoding="async"
+          /><span>skills-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /capabilities/skills
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="memory-390"
+          data-src="screenshots/memory-390.png"
+          data-label="memory-390"
+        >
+          <img
+            src="screenshots/memory-390.png"
+            alt="memory-390"
+            decoding="async"
+          /><span>memory-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /memory?workspace=web%3Amain
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="tasks-390"
+          data-src="screenshots/tasks-390.png"
+          data-label="tasks-390"
+        >
+          <img
+            src="screenshots/tasks-390.png"
+            alt="tasks-390"
+            decoding="async"
+          /><span>tasks-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /tasks
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="settings-390"
+          data-src="screenshots/settings-390.png"
+          data-label="settings-390"
+        >
+          <img
+            src="screenshots/settings-390.png"
+            alt="settings-390"
+            decoding="async"
+          /><span>settings-390</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          390×844 · dark · /settings?tab=preferences
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="users-invites"
+          data-src="screenshots/users-invites.png"
+          data-label="users-invites"
+        >
+          <img
+            src="screenshots/users-invites.png"
+            alt="users-invites"
+            decoding="async"
+          /><span>users-invites</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /users
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="users-audit"
+          data-src="screenshots/users-audit.png"
+          data-label="users-audit"
+        >
+          <img
+            src="screenshots/users-audit.png"
+            alt="users-audit"
+            decoding="async"
+          /><span>users-audit</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /users
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="billing-enabled"
+          data-src="screenshots/billing-enabled.png"
+          data-label="billing-enabled"
+        >
+          <img
+            src="screenshots/billing-enabled.png"
+            alt="billing-enabled"
+            decoding="async"
+          /><span>billing-enabled</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /billing
+        </p>
+      </article>
+      <article data-kind="fixture">
+        <button
+          class="preview"
+          aria-label="fixture-conversation"
+          data-src="screenshots/fixture-conversation.png"
+          data-label="fixture-conversation"
+        >
+          <img
+            src="screenshots/fixture-conversation.png"
+            alt="fixture-conversation"
+            decoding="async"
+          /><span>fixture-conversation</span>
+        </button>
+        <p>
+          Production full app + isolated GET message/file fixture; no model
+          output · 1440×960 · dark · /chat/main
+        </p>
+      </article>
+      <article data-kind="fixture">
+        <button
+          class="preview"
+          aria-label="fixture-conversation-light"
+          data-src="screenshots/fixture-conversation-light.png"
+          data-label="fixture-conversation-light"
+        >
+          <img
+            src="screenshots/fixture-conversation-light.png"
+            alt="fixture-conversation-light"
+            decoding="async"
+          /><span>fixture-conversation-light</span>
+        </button>
+        <p>
+          Production full app + isolated GET message/file fixture; no model
+          output · 1440×960 · light · /chat/main
+        </p>
+      </article>
+      <article data-kind="fixture">
+        <button
+          class="preview"
+          aria-label="fixture-conversation-390"
+          data-src="screenshots/fixture-conversation-390.png"
+          data-label="fixture-conversation-390"
+        >
+          <img
+            src="screenshots/fixture-conversation-390.png"
+            alt="fixture-conversation-390"
+            decoding="async"
+          /><span>fixture-conversation-390</span>
+        </button>
+        <p>
+          Production full app + isolated GET message/file fixture; no model
+          output · 390×844 · dark · /chat/main
+        </p>
+      </article>
+      <article data-kind="fixture">
+        <button
+          class="preview"
+          aria-label="fixture-files"
+          data-src="screenshots/fixture-files.png"
+          data-label="fixture-files"
+        >
+          <img
+            src="screenshots/fixture-files.png"
+            alt="fixture-files"
+            decoding="async"
+          /><span>fixture-files</span>
+        </button>
+        <p>
+          Production full app + isolated GET message/file fixture; no model
+          output · 1024×768 · dark · /chat/main
+        </p>
+      </article>
+      <article data-kind="fixture">
+        <button
+          class="preview"
+          aria-label="fixture-file-preview"
+          data-src="screenshots/fixture-file-preview.png"
+          data-label="fixture-file-preview"
+        >
+          <img
+            src="screenshots/fixture-file-preview.png"
+            alt="fixture-file-preview"
+            decoding="async"
+          /><span>fixture-file-preview</span>
+        </button>
+        <p>
+          Production full app + isolated GET message/file fixture; no model
+          output · 1024×768 · dark · /chat/main
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="member-restricted-users"
+          data-src="screenshots/member-restricted-users.png"
+          data-label="member-restricted-users"
+        >
+          <img
+            src="screenshots/member-restricted-users.png"
+            alt="member-restricted-users"
+            decoding="async"
+          /><span>member-restricted-users</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /chat
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="password-restricted-users"
+          data-src="screenshots/password-restricted-users.png"
+          data-label="password-restricted-users"
+        >
+          <img
+            src="screenshots/password-restricted-users.png"
+            alt="password-restricted-users"
+            decoding="async"
+          /><span>password-restricted-users</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /settings
+        </p>
+      </article>
+      <article data-kind="fixture">
+        <button
+          class="preview"
+          aria-label="fixture-initialization"
+          data-src="screenshots/fixture-initialization.png"
+          data-label="fixture-initialization"
+        >
+          <img
+            src="screenshots/fixture-initialization.png"
+            alt="fixture-initialization"
+            decoding="async"
+          /><span>fixture-initialization</span>
+        </button>
+        <p>
+          Production full app + isolated GET initialization status fixture; no
+          model output · 1440×960 · dark · /setup
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="providers-missing-model"
+          data-src="screenshots/providers-missing-model.png"
+          data-label="providers-missing-model"
+        >
+          <img
+            src="screenshots/providers-missing-model.png"
+            alt="providers-missing-model"
+            decoding="async"
+          /><span>providers-missing-model</span>
+        </button>
+        <p>
+          Production full app + real isolated backend; no response mocks ·
+          1440×960 · dark · /setup/providers
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="production-images-pending"
+          data-src="screenshots/production-images-pending.png"
+          data-label="production-images-pending"
+        >
+          <img
+            src="screenshots/production-images-pending.png"
+            alt="production-images-pending"
+            decoding="async"
+          /><span>production-images-pending</span>
+        </button>
+        <p>
+          真实生产页面，装饰图请求暂缓时已能填写草稿；不是图片加载成功截图。
+        </p>
+      </article>
+      <article data-kind="runtime">
+        <button
+          class="preview"
+          aria-label="production-offline"
+          data-src="screenshots/production-offline.png"
+          data-label="production-offline"
+        >
+          <img
+            src="screenshots/production-offline.png"
+            alt="production-offline"
+            decoding="async"
+          /><span>production-offline</span>
+        </button>
+        <p>真实生产页面断网状态；草稿未发送，未调用模型。</p>
+      </article>
+      <article data-kind="concept">
+        <button
+          class="preview"
+          aria-label="概念：B 工作台"
+          data-src="../concepts/workbench-b.png"
+          data-label="概念：B 工作台"
+        >
+          <img
+            src="../concepts/workbench-b.png"
+            alt="概念：B 工作台"
+            decoding="async"
+          /><span>概念：B 工作台</span>
+        </button>
+        <p>AI 生成概念，仅证明视觉方向，不能证明功能运行。</p>
+      </article>
+      <article data-kind="concept">
+        <button
+          class="preview"
+          aria-label="概念：登录近景"
+          data-src="../concepts/login.png"
+          data-label="概念：登录近景"
+        >
+          <img
+            src="../concepts/login.png"
+            alt="概念：登录近景"
+            decoding="async"
+          /><span>概念：登录近景</span>
+        </button>
+        <p>AI 生成概念；最终表单由真实 DOM 实现。</p>
+      </article>
+      <article data-kind="concept">
+        <button
+          class="preview"
+          aria-label="概念：长对话"
+          data-src="../concepts/conversation.png"
+          data-label="概念：长对话"
+        >
+          <img
+            src="../concepts/conversation.png"
+            alt="概念：长对话"
+            decoding="async"
+          /><span>概念：长对话</span>
+        </button>
+        <p>AI 生成概念，不是模型联调或真实消息证据。</p>
+      </article>
+      <article data-kind="before">
+        <button
+          class="preview"
+          aria-label="先前版本：工作台"
+          data-src="../workbench/screenshots/runtime-empty-dark.png"
+          data-label="先前版本：工作台"
+        >
+          <img
+            src="../workbench/screenshots/runtime-empty-dark.png"
+            alt="先前版本：工作台"
+            decoding="async"
+          /><span>先前版本：工作台</span>
+        </button>
+        <p>
+          前一工作台阶段，1440×960；与 workbench-dark
+          比较构图，运行时间和资源不同。
+        </p>
+      </article>
+      <article data-kind="before">
+        <button
+          class="preview"
+          aria-label="先前版本：登录"
+          data-src="../pages/screenshots/login-dark.png"
+          data-label="先前版本：登录"
+        >
+          <img
+            src="../pages/screenshots/login-dark.png"
+            alt="先前版本：登录"
+            decoding="async"
+          /><span>先前版本：登录</span>
+        </button>
+        <p>前一全站页面阶段，1440×960；与 login-dark 比较正式标志接入。</p>
+      </article>
+      <article data-kind="before">
+        <button
+          class="preview"
+          aria-label="先前版本：模型设置"
+          data-src="../pages/screenshots/settings-claude.png"
+          data-label="先前版本：模型设置"
+        >
+          <img
+            src="../pages/screenshots/settings-claude.png"
+            alt="先前版本：模型设置"
+            decoding="async"
+          /><span>先前版本：模型设置</span>
+        </button>
+        <p>前一全站页面阶段，1440×960；与 settings-claude 比较正式场景接入。</p>
+      </article>
+    </main>
+    <dialog aria-labelledby="detail-title">
+      <header>
+        <h2 id="detail-title"></h2>
+        <button id="close">关闭</button>
+      </header>
+      <img id="detail" alt="" />
+    </dialog>
+    <script>
+      const dialog = document.querySelector('dialog'),
+        detail = document.querySelector('#detail');
+      document.querySelectorAll('[data-filter]').forEach((button) =>
+        button.addEventListener('click', () => {
+          document
+            .querySelectorAll('[data-filter]')
+            .forEach((node) =>
+              node.setAttribute('aria-pressed', String(node === button)),
+            );
+          document
+            .querySelectorAll('article')
+            .forEach(
+              (node) =>
+                (node.hidden =
+                  button.dataset.filter !== 'all' &&
+                  node.dataset.kind !== button.dataset.filter),
+            );
+        }),
+      );
+      document.querySelectorAll('.preview').forEach((button) =>
+        button.addEventListener('click', () => {
+          detail.src = button.dataset.src;
+          detail.alt = button.dataset.label;
+          document.querySelector('#detail-title').textContent =
+            button.dataset.label;
+          dialog.showModal();
+        }),
+      );
+      document
+        .querySelector('#close')
+        .addEventListener('click', () => dialog.close());
+    </script>
+  </body>
+</html>

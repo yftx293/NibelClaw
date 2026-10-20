@@ -1,0 +1,1139 @@
+{
+  "capturedAt": "2026-10-20T13:58:10.514Z",
+  "origin": "http://127.0.0.1:3107",
+  "renderer": "Production web/dist",
+  "modelInvoked": false,
+  "screenshots": [
+    {
+      "name": "login-dark",
+      "route": "/login",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/login",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["欢迎回来"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 872,
+          "scrollHeight": 872
+        }
+      ]
+    },
+    {
+      "name": "register-dark",
+      "route": "/register",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/login?tab=register",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["注册新账户"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 872,
+          "scrollHeight": 872
+        }
+      ]
+    },
+    {
+      "name": "workbench-dark",
+      "route": "/chat/main",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "以言为契，开启下一次执行。",
+        "开始主会话"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 691,
+          "scrollHeight": 691
+        }
+      ]
+    },
+    {
+      "name": "agents-dark",
+      "route": "/agent-profiles",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/agent-profiles",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "自定义智能体",
+        "隔离验收：档案助理 mvg1v6cr",
+        "身份",
+        "提示词",
+        "与 AI 调整提示词",
+        "提示词版本",
+        "能力配置",
+        "最终生效能力",
+        "运行归属"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 4200
+        },
+        {
+          "height": 3962,
+          "scrollHeight": 3962
+        }
+      ]
+    },
+    {
+      "name": "skills-dark",
+      "route": "/capabilities/skills",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/capabilities/skills",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Skills"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "mcp-dark",
+      "route": "/capabilities/mcp",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/capabilities/mcp",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["MCP 服务器"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "plugins-dark",
+      "route": "/capabilities/plugins",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/capabilities/plugins",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Claude Code 插件"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "memory-dark",
+      "route": "/memory",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Workspace Memory", "全部工作区记忆", "选择一条工作区记忆"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1119
+        }
+      ]
+    },
+    {
+      "name": "tasks-dark",
+      "route": "/tasks",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/tasks",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["定时任务管理"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "usage-dark",
+      "route": "/usage",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/usage",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["用量分析", "还没有智能体用量数据"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "monitor-dark",
+      "route": "/monitor",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/monitor",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["系统监控", "Anthropic 服务状态", "Docker 镜像"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "users-dark",
+      "route": "/users",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/users",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["用户管理"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1173
+        }
+      ]
+    },
+    {
+      "name": "channels-dark",
+      "route": "/setup/channels",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/setup/channels",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["接入消息渠道（可选）", "渠道账号"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 872,
+          "scrollHeight": 872
+        }
+      ]
+    },
+    {
+      "name": "settings-claude",
+      "route": "/settings?tab=claude",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=claude",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["模型配置"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-registration",
+      "route": "/settings?tab=registration",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=registration",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["注册策略", "登录与注册限流"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-appearance",
+      "route": "/settings?tab=appearance",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=appearance",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["常规与品牌"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-system",
+      "route": "/settings?tab=system",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=system",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["运行与容量", "运行资源", "额度墙回退模型"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-main-agent",
+      "route": "/settings?tab=main-agent",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=main-agent",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["主 Miniclaw", "最终生效能力"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 2385
+        }
+      ]
+    },
+    {
+      "name": "settings-host-integration",
+      "route": "/settings?tab=host-integration",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=host-integration",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["宿主机集成"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-billing",
+      "route": "/settings?tab=billing",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=billing",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["计费管理", "计费设置"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-profile",
+      "route": "/settings?tab=profile",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=profile",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["个人资料"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-preferences",
+      "route": "/settings?tab=preferences",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=preferences",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["常规"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1494
+        }
+      ]
+    },
+    {
+      "name": "settings-my-channels",
+      "route": "/settings?tab=my-channels",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=my-channels",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["主智能体 · Miniclaw", "消息渠道", "渠道账号"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-security",
+      "route": "/settings?tab=security",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=security",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["安全与设备"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "settings-about",
+      "route": "/settings?tab=about",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=about",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["关于", "言灵序列"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "login-light",
+      "route": "/login",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "title": "言灵序列",
+      "actualRoute": "/login",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["欢迎回来"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 872,
+          "scrollHeight": 872
+        }
+      ]
+    },
+    {
+      "name": "workbench-light",
+      "route": "/chat/main",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "以言为契，开启下一次执行。",
+        "开始主会话"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 691,
+          "scrollHeight": 691
+        }
+      ]
+    },
+    {
+      "name": "settings-light",
+      "route": "/settings?tab=preferences",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=preferences",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["常规"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1494
+        }
+      ]
+    },
+    {
+      "name": "login-390",
+      "route": "/login",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/login",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["欢迎回来"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 875
+        },
+        {
+          "height": 599,
+          "scrollHeight": 599
+        }
+      ]
+    },
+    {
+      "name": "workbench-390",
+      "route": "/chat/main",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Miniclaw", "以言为契，开启下一次执行。", "开始主会话"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 844
+        },
+        {
+          "height": 560,
+          "scrollHeight": 560
+        }
+      ]
+    },
+    {
+      "name": "agents-390",
+      "route": "/agent-profiles",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/agent-profiles",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "自定义智能体",
+        "隔离验收：档案助理 mvg1v6cr",
+        "身份",
+        "提示词",
+        "与 AI 调整提示词",
+        "提示词版本",
+        "能力配置",
+        "最终生效能力",
+        "运行归属"
+      ],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 6494
+        },
+        {
+          "height": 6117,
+          "scrollHeight": 6117
+        }
+      ]
+    },
+    {
+      "name": "skills-390",
+      "route": "/capabilities/skills",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/capabilities/skills",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Skills"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 982
+        }
+      ]
+    },
+    {
+      "name": "memory-390",
+      "route": "/memory",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Workspace Memory", "全部工作区记忆"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 1542
+        }
+      ]
+    },
+    {
+      "name": "tasks-390",
+      "route": "/tasks",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/tasks",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["定时任务管理"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 938
+        }
+      ]
+    },
+    {
+      "name": "settings-390",
+      "route": "/settings?tab=preferences",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings?tab=preferences",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["常规"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 1636
+        }
+      ]
+    },
+    {
+      "name": "users-invites",
+      "route": "/users",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/users",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["用户管理"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "users-audit",
+      "route": "/users",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/users",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["用户管理"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 3419
+        }
+      ]
+    },
+    {
+      "name": "billing-enabled",
+      "route": "/billing",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/billing",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["账单"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1086
+        }
+      ]
+    },
+    {
+      "name": "fixture-conversation",
+      "route": "/chat/main",
+      "source": "Production full app + isolated GET message/file fixture; no model output",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "隔离布局示例 · 非模型输出"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 691,
+          "scrollHeight": 1186
+        }
+      ]
+    },
+    {
+      "name": "fixture-conversation-light",
+      "route": "/chat/main",
+      "source": "Production full app + isolated GET message/file fixture; no model output",
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "隔离布局示例 · 非模型输出"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 691,
+          "scrollHeight": 1186
+        }
+      ]
+    },
+    {
+      "name": "fixture-conversation-390",
+      "route": "/chat/main",
+      "source": "Production full app + isolated GET message/file fixture; no model output",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["Miniclaw", "隔离布局示例 · 非模型输出"],
+      "scrollRoots": [
+        {
+          "height": 844,
+          "scrollHeight": 844
+        },
+        {
+          "height": 560,
+          "scrollHeight": 1432
+        }
+      ]
+    },
+    {
+      "name": "fixture-files",
+      "route": "/chat/main",
+      "source": "Production full app + isolated GET message/file fixture; no model output",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "隔离布局示例 · 非模型输出",
+        "上下文面板"
+      ],
+      "scrollRoots": [
+        {
+          "height": 768,
+          "scrollHeight": 768
+        },
+        {
+          "height": 491,
+          "scrollHeight": 1265
+        }
+      ]
+    },
+    {
+      "name": "fixture-file-preview",
+      "route": "/chat/main",
+      "source": "Production full app + isolated GET message/file fixture; no model output",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat/main",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "隔离布局示例 · 非模型输出",
+        "上下文面板",
+        "预览 验收示例.md",
+        "隔离文件预览"
+      ],
+      "scrollRoots": [
+        {
+          "height": 768,
+          "scrollHeight": 768
+        },
+        {
+          "height": 491,
+          "scrollHeight": 1265
+        }
+      ]
+    },
+    {
+      "name": "member-restricted-users",
+      "route": "/users",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/chat",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "主智能体 · Miniclaw",
+        "你的执行档案。",
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "以言为契，开启下一次执行。",
+        "开始主会话"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 734,
+          "scrollHeight": 734
+        }
+      ]
+    },
+    {
+      "name": "password-restricted-users",
+      "route": "/users",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/settings",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["安全与设备"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1198
+        }
+      ]
+    },
+    {
+      "name": "fixture-initialization",
+      "route": "/setup",
+      "source": "Production full app + isolated GET initialization status fixture; no model output",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/setup",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": ["建立你的序列", "创建管理员账号"],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 960
+        },
+        {
+          "height": 872,
+          "scrollHeight": 872
+        }
+      ]
+    },
+    {
+      "name": "providers-missing-model",
+      "route": "/setup/providers",
+      "source": "Production full app + real isolated backend; no response mocks",
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "title": "言灵序列",
+      "actualRoute": "/setup/providers",
+      "overflow": false,
+      "brokenImages": [],
+      "headings": [
+        "系统接入初始化",
+        "飞书配置（可选）",
+        "Claude Code 配置（二选一）"
+      ],
+      "scrollRoots": [
+        {
+          "height": 960,
+          "scrollHeight": 1045
+        },
+        {
+          "height": 957,
+          "scrollHeight": 957
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "responses": [
+    {
+      "name": "login-dark",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "register-dark",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-light",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-390",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "password-restricted-users",
+      "path": "/api/billing/status",
+      "status": 403
+    },
+    {
+      "name": "fixture-initialization",
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ],
+  "writes": [
+    {
+      "source": "page",
+      "name": "agents-dark",
+      "method": "POST",
+      "path": "/api/agent-profiles/35ff6afc-f4a0-44d2-ba77-457cd47cfcbb/effective-capabilities"
+    },
+    {
+      "source": "page",
+      "name": "settings-main-agent",
+      "method": "POST",
+      "path": "/api/agent-profiles/2bcedc7f-277d-4aeb-bc21-8c920e7bcaa9/effective-capabilities"
+    },
+    {
+      "source": "page",
+      "name": "agents-390",
+      "method": "POST",
+      "path": "/api/agent-profiles/35ff6afc-f4a0-44d2-ba77-457cd47cfcbb/effective-capabilities"
+    },
+    {
+      "source": "real isolated API",
+      "method": "put",
+      "path": "/api/billing/admin/config",
+      "status": 200
+    },
+    {
+      "source": "real isolated API",
+      "method": "put",
+      "path": "/api/billing/admin/config",
+      "status": 200
+    },
+    {
+      "source": "real isolated API",
+      "method": "put",
+      "path": "/api/config/system",
+      "status": 200
+    },
+    {
+      "source": "real isolated API",
+      "method": "put",
+      "path": "/api/config/system",
+      "status": 200
+    }
+  ],
+  "checks": [
+    {
+      "check": "actual permission rejection",
+      "kind": "member",
+      "path": "/api/admin/users",
+      "status": 403
+    },
+    {
+      "check": "actual permission rejection",
+      "kind": "member",
+      "path": "/api/config/system",
+      "status": 403
+    },
+    {
+      "check": "actual permission rejection",
+      "kind": "password",
+      "path": "/api/admin/users",
+      "status": 403
+    },
+    {
+      "check": "actual permission rejection",
+      "kind": "password",
+      "path": "/api/config/system",
+      "status": 403
+    }
+  ],
+  "supplementedAt": "2026-10-20T14:08:23.251Z",
+  "ok": true
+}

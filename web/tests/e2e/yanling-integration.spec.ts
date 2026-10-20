@@ -1,7 +1,8 @@
+import { testOrigin } from './test-origin';
 import { expect, test, type Page } from '@playwright/test';
 
 async function publicAuth(page: Page) {
-  await page.route('http://127.0.0.1:5173/api/**', (route) =>
+  await page.route(`${testOrigin}/api/**`, (route) =>
     route.fulfill({
       json: new URL(route.request().url()).pathname.endsWith('/register/status')
         ? { allowRegistration: true, requireInviteCode: true }
@@ -14,7 +15,7 @@ test('场景图片被阻断时仍能填写和提交真实表单', async ({ page 
   await publicAuth(page);
   await page.route('**/assets/yanling/**', (route) => route.abort());
   let writes = 0;
-  await page.route('http://127.0.0.1:5173/api/auth/login', (route) => {
+  await page.route(`${testOrigin}/api/auth/login`, (route) => {
     writes++;
     return route.fulfill({
       status: 400,

@@ -1,3 +1,4 @@
+import { testOrigin } from './test-origin';
 import { expect, test } from '@playwright/test';
 const fixture = '/tests/e2e/yanling-workbench-harness.html';
 
@@ -273,7 +274,7 @@ for (const width of [1440, 390]) {
   test(`无工作区时 ${width}px 具有可操作的新建入口`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.routeWebSocket('**/ws', () => {});
-    await page.route('http://127.0.0.1:5173/api/**', (route) => {
+    await page.route(`${testOrigin}/api/**`, (route) => {
       if (route.request().method() !== 'GET')
         return route.fulfill({ status: 405, body: 'Read-only fixture' });
       const pathname = new URL(route.request().url()).pathname;
