@@ -1,0 +1,236 @@
+{
+  "ok": true,
+  "assets": [
+    {
+      "id": "brand-mark",
+      "ok": true,
+      "size": [256, 256],
+      "frames": 1,
+      "alpha_range_first_frame": [0, 255],
+      "format": "WEBP",
+      "runtime": "web/public/assets/yanling/dragon-mark-v1.webp",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "rain-environment",
+      "ok": true,
+      "size": [1536, 1024],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "WEBP",
+      "runtime": "web/public/assets/yanling/rain-environment-v1.webp",
+      "source_sha256": "e10741ae088b7a02ec007f6b0a86c49dda009b95249bcd6add9ab626ead779c8"
+    },
+    {
+      "id": "rain-environment-mobile",
+      "ok": true,
+      "size": [640, 960],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "WEBP",
+      "runtime": "web/public/assets/yanling/rain-environment-mobile-v1.webp",
+      "source_sha256": "e10741ae088b7a02ec007f6b0a86c49dda009b95249bcd6add9ab626ead779c8"
+    },
+    {
+      "id": "chu-figure",
+      "ok": true,
+      "size": [768, 1152],
+      "frames": 1,
+      "alpha_range_first_frame": [0, 255],
+      "format": "WEBP",
+      "runtime": "web/public/assets/yanling/chu-figure-v1.webp",
+      "source_sha256": "65a0d5ca1bf91ce71336a6b4330440690c15445351c0acc192fb88e86249481f"
+    },
+    {
+      "id": "chu-figure-mobile",
+      "ok": true,
+      "size": [384, 576],
+      "frames": 1,
+      "alpha_range_first_frame": [0, 255],
+      "format": "WEBP",
+      "runtime": "web/public/assets/yanling/chu-figure-mobile-v1.webp",
+      "source_sha256": "65a0d5ca1bf91ce71336a6b4330440690c15445351c0acc192fb88e86249481f"
+    },
+    {
+      "id": "auth-mobile",
+      "ok": true,
+      "size": [480, 720],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "WEBP",
+      "runtime": "web/public/assets/yanling/auth-portrait-mobile-v1.webp",
+      "source_sha256": "066ba5fa5c95b23660edbc3fe20ff36e1e36687c20bacbc427eb0c9fb1878ef2"
+    },
+    {
+      "id": "app-icon-16",
+      "ok": true,
+      "size": [16, 16],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-16.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-24",
+      "ok": true,
+      "size": [24, 24],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-24.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-32",
+      "ok": true,
+      "size": [32, 32],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-32.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-48",
+      "ok": true,
+      "size": [48, 48],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-48.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-64",
+      "ok": true,
+      "size": [64, 64],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-64.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-72",
+      "ok": true,
+      "size": [72, 72],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-72.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-96",
+      "ok": true,
+      "size": [96, 96],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-96.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-128",
+      "ok": true,
+      "size": [128, 128],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-128.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-144",
+      "ok": true,
+      "size": [144, 144],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-144.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-152",
+      "ok": true,
+      "size": [152, 152],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-152.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-192",
+      "ok": true,
+      "size": [192, 192],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-192.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-256",
+      "ok": true,
+      "size": [256, 256],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-256.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-384",
+      "ok": true,
+      "size": [384, 384],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-384.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-512",
+      "ok": true,
+      "size": [512, 512],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-512.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "app-icon-1024",
+      "ok": true,
+      "size": [1024, 1024],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/logo-1024.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "maskable-icon",
+      "ok": true,
+      "size": [512, 512],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/icon-512-maskable.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    },
+    {
+      "id": "apple-touch",
+      "ok": true,
+      "size": [180, 180],
+      "frames": 1,
+      "alpha_range_first_frame": [255, 255],
+      "format": "PNG",
+      "runtime": "web/public/icons/apple-touch-icon-180.png",
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31"
+    }
+  ],
+  "errors": []
+}

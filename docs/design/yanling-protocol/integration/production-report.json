@@ -1,0 +1,33 @@
+{
+  "source": "Production web/dist served by real isolated backend, no response mocks",
+  "capturedAt": "2026-10-20T02:50:31.147Z",
+  "checks": [
+    {
+      "check": "warm offline and recovery",
+      "draftPreserved": true,
+      "noModelInvoked": true
+    },
+    {
+      "check": "manifest refresh identity",
+      "id": "./",
+      "scope": "./",
+      "start_url": "./chat",
+      "iconCount": 3,
+      "registrationCount": 0
+    },
+    {
+      "check": "cold offline boundary",
+      "supported": false,
+      "actual": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:3107/login",
+      "reason": "Service Worker intentionally retired; no cached authenticated application or API data"
+    },
+    {
+      "check": "online recovery",
+      "route": "/settings",
+      "siteBrand": "言灵序列"
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": ["production-offline.png", "production-reloaded.png"],
+  "ok": true
+}

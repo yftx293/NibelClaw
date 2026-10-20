@@ -1,0 +1,258 @@
+{
+  "source": "Real frontend + isolated backend; no successful response mocks",
+  "capturedAt": "2026-10-20T02:37:13.164Z",
+  "screenshots": [
+    {
+      "name": "workbench-1440",
+      "viewport": [1440, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": true,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-1440",
+      "viewport": [1440, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 768,
+        "scrollHeight": 770
+      }
+    },
+    {
+      "name": "workbench-1280",
+      "viewport": [1280, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": true,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-1280",
+      "viewport": [1280, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 768,
+        "scrollHeight": 770
+      }
+    },
+    {
+      "name": "workbench-1024",
+      "viewport": [1024, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-1024",
+      "viewport": [1024, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 768,
+        "scrollHeight": 770
+      }
+    },
+    {
+      "name": "workbench-768",
+      "viewport": [768, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-768",
+      "viewport": [768, 768],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 768,
+        "scrollHeight": 981
+      }
+    },
+    {
+      "name": "workbench-390",
+      "viewport": [390, 844],
+      "theme": "dark",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-390",
+      "viewport": [390, 740],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 740,
+        "scrollHeight": 875
+      }
+    },
+    {
+      "name": "workbench-320",
+      "viewport": [320, 844],
+      "theme": "dark",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-320",
+      "viewport": [320, 740],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 740,
+        "scrollHeight": 875
+      }
+    },
+    {
+      "name": "workbench-light",
+      "viewport": [1440, 960],
+      "theme": "light",
+      "font": 16,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": true,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "settings-768-large",
+      "viewport": [768, 768],
+      "theme": "dark",
+      "font": 32,
+      "route": "/settings?tab=preferences",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": null
+    },
+    {
+      "name": "workbench-1024-large",
+      "viewport": [1024, 768],
+      "theme": "dark",
+      "font": 32,
+      "route": "/chat/main",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": true,
+      "scrollRoot": null
+    },
+    {
+      "name": "login-390-keyboard",
+      "viewport": [390, 420],
+      "theme": "dark",
+      "font": 16,
+      "route": "/login",
+      "overflow": false,
+      "brokenVisibleImages": [],
+      "faceLayerVisible": false,
+      "sendVisible": false,
+      "scrollRoot": {
+        "height": 420,
+        "scrollHeight": 875
+      }
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [
+    {
+      "name": "login-1440",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-1280",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-1024",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-768",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-390",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-320",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-390-keyboard",
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ],
+  "ok": true
+}

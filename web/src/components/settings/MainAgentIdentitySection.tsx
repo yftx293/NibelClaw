@@ -127,7 +127,7 @@ export function MainAgentIdentitySection() {
           imageUrl={
             avatarUrl ||
             (mode === 'brand'
-              ? `${import.meta.env.BASE_URL}icons/icon-192.png`
+              ? `${import.meta.env.BASE_URL}icons/icon-192.png?v=yanling-20261020`
               : undefined)
           }
           emoji={mode === 'emoji' ? emoji : undefined}

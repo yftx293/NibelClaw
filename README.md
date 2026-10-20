@@ -311,3 +311,5 @@ npm run desktop:build
 ## License
 
 Miniclaw 使用 MIT License，详见 [`LICENSE`](LICENSE)。
+
+言灵序列前端主题的图标、场景与人物素材来源及运行验收见[集成记录](docs/design/yanling-protocol/integration/README.md)。角色主题美术的公开分发权利尚未核验，软件 MIT License 不替代第三方美术授权。

@@ -31,10 +31,24 @@ export const SceneLayer = memo(function SceneLayer({
           src={asset.src}
           alt=""
           decoding="async"
-          fetchPriority="high"
+          loading="lazy"
+          fetchPriority="low"
         />
       </picture>
       <div className="scene-shade" />
+      {mode === 'welcome' && (
+        <picture className="scene-figure-layer">
+          <source media="(max-width: 1023px)" srcSet={asset.mobileFigure} />
+          <img
+            className="scene-figure"
+            src={asset.figure}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+          />
+        </picture>
+      )}
       <div className="scene-rain" />
       <div className="scene-embers">
         <i />

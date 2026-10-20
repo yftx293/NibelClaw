@@ -2,7 +2,7 @@
   "name": "miniclaw-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Electron Desktop Shell for Miniclaw",
+  "description": "言灵序列 / Yanling Protocol desktop shell",
   "main": "dist/main.cjs",
   "author": "yftx293",
   "license": "MIT",

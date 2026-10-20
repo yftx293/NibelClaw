@@ -72,6 +72,34 @@
   object-position: right center;
   transition: opacity 280ms ease-out;
 }
+.scene-layer .scene-figure-layer {
+  inset: 0;
+  pointer-events: none;
+}
+.scene-figure {
+  position: absolute;
+  right: 1%;
+  bottom: -5%;
+  height: 94%;
+  max-width: 38%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+}
+/* Figure and reading column never compete on compact canvases. */
+@container workbench (max-width: 760px) {
+  .scene-figure-layer {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .scene-figure-layer {
+    display: none;
+  }
+}
+html:not(.dark) .scene-figure {
+  opacity: 0.75;
+}
 .scene-shade {
   background:
     linear-gradient(
@@ -163,6 +191,7 @@ html:not(.dark) .scene-layer[data-mode='welcome'] .scene-shade {
     linear-gradient(0deg, #eef1f2 0%, transparent 65%);
 }
 .workbench-canvas {
+  container: workbench / inline-size;
   position: relative;
   z-index: 1;
   min-height: 0;

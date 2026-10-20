@@ -208,7 +208,7 @@ export const ShareCardRenderer = forwardRef<
         }}
       >
         <img
-          src="/icons/icon-192.png"
+          src="/icons/icon-192.png?v=yanling-20261020"
           alt="Miniclaw"
           style={{ width: 16, height: 16, borderRadius: 3 }}
         />

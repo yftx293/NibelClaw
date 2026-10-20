@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { SCENE_ASSETS } from '../scene/assets';
 
 const archives: Record<string, [string, string, string]> = {
   'agent-profiles': ['01', 'AGENT DOSSIERS', '智能体档案'],
@@ -19,8 +20,11 @@ export function ArchiveMasthead() {
   return (
     <div className="archive-masthead" aria-hidden="true">
       <img
-        src={`${import.meta.env.BASE_URL}assets/yanling/rain-archive.webp`}
+        src={SCENE_ASSETS['rain-archive'].src}
         alt=""
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
       />
       <span className="archive-masthead-number">{number}</span>
       <div className="archive-masthead-type">

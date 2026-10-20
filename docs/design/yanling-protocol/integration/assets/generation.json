@@ -1,0 +1,37 @@
+{
+  "generatedOn": "2026-10-20",
+  "service": "built-in image_gen.imagegen",
+  "sourceSelection": "Existing explicit user selection; no new provider or API key",
+  "specs": [
+    {
+      "id": "rain-environment",
+      "args": {
+        "transparent_background": false,
+        "prompt": "Use case: stylized-concept. Production background ONLY for Yanling Protocol, a Dragon Raja / Cassell execution archive anime AI workbench. Wide landscape 1536x1024, view from a dark gothic archive chamber through a broad rain-soaked window across a nocturnal European gothic city, cathedral towers on the right, glistening canals and bridges, thin amber lights and distant wine-red banners. Cool charcoal/slate blue clouds, subtle warm brass desk lamp at far left. Environment-dominant composition: low-detail dark negative space on left half for DOM copy, detailed distant cathedral and skyline on right. Refined cinematic hand-painted anime background, atmospheric rain and fog, restrained gold light, rich depth. No people, no figure, no creature, no face, no UI, no text, no logos, no watermark. No baked panel or border. Environment must stand alone and crop gracefully to mobile. Keep horizon near middle and uncluttered upper left."
+      }
+    },
+    {
+      "id": "chu-figure",
+      "args": {
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/miniclaw/docs/design/yanling-protocol/pages/assets/auth-portrait-source.png"
+        ],
+        "prompt": "Use case: stylized-concept. Production transparent character layer, a newly drawn companion asset to the reference portrait. Reference image is style/identity reference ONLY; produce a separate full character, no city background. Chu Zihang (楚子航) from Dragon Raja, black-haired young adult man with amber golden eyes, same facial identity and beautiful mature anime proportions as reference, calm severe expression, wet black long coat with subtle gold piping. Three-quarter standing pose, body facing left, head turned softly toward viewer, arms relaxed; portrait full body from head to boots, complete silhouette with generous transparent padding around hair, boots, coat. Refined high-quality anime film illustration, cold blue rim light and restrained warm gold highlights. Character only on genuinely transparent background, no checkerboard, no floor, no shadow outside figure, no rectangular backdrop, no effects obscuring eyes, no text, no logo, no UI. Full body safely inside frame. Aim portrait 1024x1536."
+      }
+    },
+    {
+      "id": "dragon-mark",
+      "args": {
+        "transparent_background": true,
+        "prompt": "Use case: logo-brand. Production brand mark for Yanling Protocol, a cinematic dark fantasy anime AI workbench. A single distinctive molten-gold dragon head merging into an upward flame, facing right, within a compact balanced silhouette. Embossed antique brass / pale gold, nearly flat bold readable shape, broad solid strokes and only two or three negative cuts, no thin spikes, no fine filigree. Must be recognizable as dragon/flame at 24px, fitting square 1024x1024 with about 10% transparent padding on every edge. No lettering, no letters, no numerals, no name, no circle, no frame, no scene, no watermark, no glow halo, no black fill outside the symbol. Genuinely transparent background and holes. One emblem only, not a sheet of variants. Original arrangement; no existing trademark copied."
+      }
+    }
+  ],
+  "outputs": {
+    "rain-environment": "exec-1628ef4c-0cc9-4c04-be6c-27342f4bbd52.png",
+    "chu-figure": "exec-d51627cd-a6e5-4bd1-a810-ec4b4226f9ff.png",
+    "dragon-mark": "exec-39b65410-86b1-4413-a0bb-27aaa7f86e11.png"
+  },
+  "rights": "New AI-generated implementation assets; Dragon Raja / Chu Zihang theme remains unofficial fan art. Character/public redistribution rights not cleared by generation. Do not infer third-party rights from MIT code license."
+}

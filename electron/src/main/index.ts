@@ -9,8 +9,13 @@ import {
 } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  DESKTOP_BRAND,
+  resolveDesktopUserDataPath,
+  desktopErrorPageHtml,
+} from './brand.js';
 
-const APP_NAME = 'Miniclaw';
+const APP_NAME = DESKTOP_BRAND.name;
 const DEFAULT_SERVER_URL = 'http://127.0.0.1:3000';
 const WINDOW_DEFAULTS = {
   width: 1440,
@@ -179,21 +184,13 @@ async function openExternalUrl(rawUrl: string): Promise<void> {
 function showAbout(): Promise<Electron.MessageBoxReturnValue> {
   const options = {
     type: 'info',
-    title: 'About Miniclaw',
-    message: 'Miniclaw',
+    title: `关于 ${APP_NAME}`,
+    message: APP_NAME,
     detail: `Pi Agent Runtime workspace\nVersion ${app.getVersion()}`,
   } as const;
   return mainWindow && !mainWindow.isDestroyed()
     ? dialog.showMessageBox(mainWindow, options)
     : dialog.showMessageBox(options);
-}
-
-function errorPageHtml(failedUrl: string): string {
-  const safeUrl = JSON.stringify(failedUrl).replace(/</g, '\\u003c');
-  return `<!doctype html>
-<html><head><meta charset="utf-8"><title>Miniclaw is unavailable</title>
-<style>body{font:16px system-ui,sans-serif;background:#101114;color:#f4f4f5;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:620px;padding:32px;border:1px solid #34363d;border-radius:16px;background:#181a1f}h1{font-size:22px}p{color:#b7bbc5;line-height:1.5}code{word-break:break-all;color:#d8b4fe}button{border:0;border-radius:8px;background:#a78bfa;color:#17131f;padding:10px 16px;font-weight:600;cursor:pointer}</style>
-</head><body><main><h1>Miniclaw Backend 未连接</h1><p>请先启动 Miniclaw Backend，或检查桌面应用配置的服务地址：</p><p><code>${safeUrl}</code></p><button id="retry">重试连接</button><script>document.getElementById('retry').addEventListener('click',()=>window.miniclawDesktop?.retry())</script></main></body></html>`;
 }
 
 async function loadRenderer(): Promise<void> {
@@ -204,7 +201,7 @@ async function loadRenderer(): Promise<void> {
     console.warn('[desktop] renderer could not load', error);
     if (!mainWindow.isDestroyed()) {
       await mainWindow.loadURL(
-        `data:text/html;charset=utf-8,${encodeURIComponent(errorPageHtml(rendererUrl))}`,
+        `data:text/html;charset=utf-8,${encodeURIComponent(desktopErrorPageHtml(rendererUrl))}`,
       );
     }
   }
@@ -221,7 +218,7 @@ function createMainWindow(): BrowserWindow {
     minHeight: WINDOW_DEFAULTS.minHeight,
     show: false,
     title: APP_NAME,
-    backgroundColor: '#101114',
+    backgroundColor: '#101418',
     icon: path.join(__dirname, '..', 'assets', 'miniclaw-icon.png'),
     webPreferences: {
       preload: path.join(__dirname, '..', 'dist', 'preload.cjs'),
@@ -256,7 +253,7 @@ function createMainWindow(): BrowserWindow {
         `[desktop] renderer load failed (${errorCode}): ${errorDescription}`,
       );
       void window.loadURL(
-        `data:text/html;charset=utf-8,${encodeURIComponent(errorPageHtml(validatedURL || rendererUrl))}`,
+        `data:text/html;charset=utf-8,${encodeURIComponent(desktopErrorPageHtml(validatedURL || rendererUrl))}`,
       );
     },
   );
@@ -299,9 +296,9 @@ function createApplicationMenu(): void {
   const template: MenuItemConstructorOptions[] = [
     ...(process.platform === 'darwin' ? [{ role: 'appMenu' as const }] : []),
     {
-      label: 'Miniclaw',
+      label: APP_NAME,
       submenu: [
-        { label: 'About Miniclaw', click: () => void showAbout() },
+        { label: `关于 ${APP_NAME}`, click: () => void showAbout() },
         { type: 'separator' },
         { role: 'quit' },
       ],
@@ -311,7 +308,7 @@ function createApplicationMenu(): void {
       label: 'Help',
       submenu: [
         {
-          label: 'Miniclaw on GitHub',
+          label: `${APP_NAME} on GitHub`,
           click: () =>
             void openExternalUrl('https://github.com/yftx293/miniclaw'),
         },
@@ -321,6 +318,15 @@ function createApplicationMenu(): void {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 
+// Keep the pre-redesign directory and any explicit Chromium profile override.
+// Set this before the display name, single-instance lock, or BrowserWindow.
+app.setPath(
+  'userData',
+  resolveDesktopUserDataPath(
+    app.getPath('appData'),
+    getCliValue('--user-data-dir'),
+  ),
+);
 app.setName(APP_NAME);
 
 if (!app.requestSingleInstanceLock()) {

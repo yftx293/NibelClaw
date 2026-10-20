@@ -160,3 +160,6 @@ html.theme-yanling [data-slot][aria-invalid='true'] {
     opacity: 1;
   }
 }
+.brand-mark-glyph:has(img) {
+  background: #101418;
+}

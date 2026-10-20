@@ -48,11 +48,19 @@ export function AuthShell({
       </header>
       <div className="auth-layout">
         <aside className="auth-scene" aria-hidden="true">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/yanling/auth-portrait.webp`}
-            alt=""
-            fetchPriority="high"
-          />
+          <picture>
+            <source
+              media="(max-width: 639px)"
+              srcSet={`${import.meta.env.BASE_URL}assets/yanling/auth-portrait-mobile-v1.webp`}
+            />
+            <img
+              src={`${import.meta.env.BASE_URL}assets/yanling/auth-portrait.webp`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+            />
+          </picture>
           <div className="auth-scene-shade" />
           <div className="auth-rain" />
           <div className="auth-scene-caption">

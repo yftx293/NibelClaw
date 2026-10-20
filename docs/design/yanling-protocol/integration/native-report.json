@@ -1,0 +1,88 @@
+{
+  "source": "Native Electron with production compiled Main/Preload; hidden test-adapter window; isolated profile only",
+  "capturedAt": "2026-10-20T02:47:54.597Z",
+  "baselineRef": "001c5db",
+  "profileMode": "Only appData overridden; each real Main derives userData; guard before lock",
+  "checks": [
+    {
+      "check": "native image decoding",
+      "images": [
+        {
+          "path": "/assets/yanling/dragon-mark-v1.webp",
+          "width": 256
+        },
+        {
+          "path": "/assets/yanling/auth-portrait.webp",
+          "width": 1024
+        }
+      ]
+    },
+    {
+      "check": "upgrade compatibility",
+      "before": {
+        "name": "Miniclaw",
+        "userData": "D:\\miniclaw\\data\\yanling-phase0-runtime\\native\\appdata\\Miniclaw",
+        "bounds": {
+          "x": 40,
+          "y": 40,
+          "width": 1182,
+          "height": 800
+        },
+        "config": {
+          "appName": "Miniclaw",
+          "version": "1.0.0",
+          "serverUrl": "http://127.0.0.1:3107",
+          "rendererUrl": "http://127.0.0.1:5173",
+          "isPackaged": false
+        }
+      },
+      "after": {
+        "name": "言灵序列",
+        "userData": "D:\\miniclaw\\data\\yanling-phase0-runtime\\native\\appdata\\Miniclaw",
+        "bounds": {
+          "x": 40,
+          "y": 40,
+          "width": 1182,
+          "height": 800
+        },
+        "menu": ["言灵序列", "View", "Help"],
+        "config": {
+          "appName": "言灵序列",
+          "version": "1.0.0",
+          "serverUrl": "http://127.0.0.1:3107",
+          "rendererUrl": "http://127.0.0.1:5173",
+          "isPackaged": false
+        }
+      },
+      "windowStateRestored": true,
+      "preloadBridge": true,
+      "securityPreserved": true
+    },
+    {
+      "check": "native 200% page zoom",
+      "submitReachable": true,
+      "zoomRestored": 1
+    },
+    {
+      "check": "single instance",
+      "secondProcessExited": true,
+      "eventCount": 1
+    },
+    {
+      "check": "offline fallback and retry",
+      "restoredRoute": "/login",
+      "retryBridge": true
+    },
+    {
+      "check": "window state persists",
+      "width": 1182,
+      "height": 800
+    }
+  ],
+  "screenshots": [
+    "native-login.png",
+    "native-zoom-200.png",
+    "native-offline.png"
+  ],
+  "ok": true
+}

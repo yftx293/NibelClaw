@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "revision": "yanling-20261020",
+  "creation": "Built-in image_gen; receipts in assets/generation.json; login source reused with original receipt",
+  "assets": [
+    {
+      "id": "brand-mark",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/assets/yanling/dragon-mark-v1.webp",
+      "size": [256, 256],
+      "require_transparency": true,
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "127488d1b3369f78a570d1b63c4a083b546b06acdf6124e57e2f750037cf1aba",
+      "bytes": 22780
+    },
+    {
+      "id": "rain-environment",
+      "source": "docs/design/yanling-protocol/integration/assets/rain-environment.png",
+      "runtime": "web/public/assets/yanling/rain-environment-v1.webp",
+      "size": [1536, 1024],
+      "require_transparency": false,
+      "source_sha256": "e10741ae088b7a02ec007f6b0a86c49dda009b95249bcd6add9ab626ead779c8",
+      "runtime_sha256": "e784cc2a8fe2b3d6ce443f8366d4badff067a5e690d88eb081af589c48468435",
+      "bytes": 242196
+    },
+    {
+      "id": "rain-environment-mobile",
+      "source": "docs/design/yanling-protocol/integration/assets/rain-environment.png",
+      "runtime": "web/public/assets/yanling/rain-environment-mobile-v1.webp",
+      "size": [640, 960],
+      "require_transparency": false,
+      "source_sha256": "e10741ae088b7a02ec007f6b0a86c49dda009b95249bcd6add9ab626ead779c8",
+      "runtime_sha256": "cb0140120fc240504141f560490a89b936505a373b964310481adea387812061",
+      "bytes": 101854
+    },
+    {
+      "id": "chu-figure",
+      "source": "docs/design/yanling-protocol/integration/assets/chu-figure.png",
+      "runtime": "web/public/assets/yanling/chu-figure-v1.webp",
+      "size": [768, 1152],
+      "require_transparency": true,
+      "source_sha256": "65a0d5ca1bf91ce71336a6b4330440690c15445351c0acc192fb88e86249481f",
+      "runtime_sha256": "a324f3f7474a5a1de4df0f82b665482e621a122e9dce5efc78b312f7ebc49847",
+      "bytes": 212306
+    },
+    {
+      "id": "chu-figure-mobile",
+      "source": "docs/design/yanling-protocol/integration/assets/chu-figure.png",
+      "runtime": "web/public/assets/yanling/chu-figure-mobile-v1.webp",
+      "size": [384, 576],
+      "require_transparency": true,
+      "source_sha256": "65a0d5ca1bf91ce71336a6b4330440690c15445351c0acc192fb88e86249481f",
+      "runtime_sha256": "fa99c4f755344d654eff4045dd5f5b3c2d46accfda30b1957d14628aee570a1e",
+      "bytes": 58990
+    },
+    {
+      "id": "auth-mobile",
+      "source": "docs/design/yanling-protocol/pages/assets/auth-portrait-source.png",
+      "runtime": "web/public/assets/yanling/auth-portrait-mobile-v1.webp",
+      "size": [480, 720],
+      "require_transparency": false,
+      "source_sha256": "066ba5fa5c95b23660edbc3fe20ff36e1e36687c20bacbc427eb0c9fb1878ef2",
+      "runtime_sha256": "ccd74975fe28e074d94b8051bc896727fc42679c3d5c7dc675e5f1348fc43059",
+      "bytes": 62888
+    },
+    {
+      "id": "app-icon-16",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-16.png",
+      "size": [16, 16],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "45609a192d4a9ac44a81d891812c97adf8c194ed5ebd16b1d20bcfb8e4406e78",
+      "bytes": 476
+    },
+    {
+      "id": "app-icon-24",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-24.png",
+      "size": [24, 24],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "e991ddc7b885ccd97972e14cefe6dd2c8e346f4c0c1d36f8df834b20c92aa355",
+      "bytes": 738
+    },
+    {
+      "id": "app-icon-32",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-32.png",
+      "size": [32, 32],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "f8bb5b3a39734f88f3a168b478b2bea8db4465f385489b34ecce72d9110ed59e",
+      "bytes": 1163
+    },
+    {
+      "id": "app-icon-48",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-48.png",
+      "size": [48, 48],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "02c8262bdb79eb56adf53e050aa83a45a420874b08f0e84918268cbb82305fba",
+      "bytes": 2228
+    },
+    {
+      "id": "app-icon-64",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-64.png",
+      "size": [64, 64],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "981276d2a124a353b54b2964a394b58ae9d16f6964bc39a63a5195c70d629e34",
+      "bytes": 3557
+    },
+    {
+      "id": "app-icon-72",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-72.png",
+      "size": [72, 72],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "8e3ee3939a7ec354cd0e731d3d223b7e409d27901fe37bc6f17b6b5d33c3396a",
+      "bytes": 4308
+    },
+    {
+      "id": "app-icon-96",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-96.png",
+      "size": [96, 96],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "d5b096f90798c587d471c6d4f3f628fd1e737b4f9c469b23772326a5f9c862af",
+      "bytes": 7040
+    },
+    {
+      "id": "app-icon-128",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-128.png",
+      "size": [128, 128],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "96e9f67abacac54f758ebe62248a00b9ee889e677732372e70fd8d2c3d1e9588",
+      "bytes": 11717
+    },
+    {
+      "id": "app-icon-144",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-144.png",
+      "size": [144, 144],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "b2c129afc9f9f19122a95ee2a0bf1628d325f0e4a58144add5faf8460b9842a0",
+      "bytes": 14650
+    },
+    {
+      "id": "app-icon-152",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-152.png",
+      "size": [152, 152],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "3b22bf16584af94e1eb72d6617c38f55680885bc6e3b785b65e25bc8eb6bb52d",
+      "bytes": 15860
+    },
+    {
+      "id": "app-icon-192",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-192.png",
+      "size": [192, 192],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "42d5cbf172b30308c68510eb76cd3d3f76d64178bb9fece2868fe004fd681fd9",
+      "bytes": 24352
+    },
+    {
+      "id": "app-icon-256",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-256.png",
+      "size": [256, 256],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "7c9a69623f1e77a42af89fbd6b59c0ee3411f20cac3a0e344051ee72df173a0b",
+      "bytes": 41195
+    },
+    {
+      "id": "app-icon-384",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-384.png",
+      "size": [384, 384],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "1436970d3a8404a5943323838d2d6fe4209d28f99f6c0e7a7962df902b25bb48",
+      "bytes": 87931
+    },
+    {
+      "id": "app-icon-512",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-512.png",
+      "size": [512, 512],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "d650ab1c4d218e464daa58e68acc9a271465881118774716f88e5dc3a8fc3a59",
+      "bytes": 152016
+    },
+    {
+      "id": "app-icon-1024",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/logo-1024.png",
+      "size": [1024, 1024],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "b3b22d20a58962c096e83c3d66b0c569d5c3a6e090cd9a37e2e5c393962b09e3",
+      "bytes": 586624
+    },
+    {
+      "id": "maskable-icon",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/icon-512-maskable.png",
+      "size": [512, 512],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "5cb3abf96e626734abc31d8a640cec925772103cbeb8f2b890de566ce756160a",
+      "bytes": 110610
+    },
+    {
+      "id": "apple-touch",
+      "source": "docs/design/yanling-protocol/integration/assets/dragon-mark.png",
+      "runtime": "web/public/icons/apple-touch-icon-180.png",
+      "size": [180, 180],
+      "source_sha256": "39910a956db13b8c7a7d2ce3fe683a1de15a18f1b435b22c61fd506b57b24e31",
+      "runtime_sha256": "60a95abd2622e978b8bf9753ccf1c90d16168bc07711cc229833216761399c4a",
+      "bytes": 21841
+    }
+  ]
+}
