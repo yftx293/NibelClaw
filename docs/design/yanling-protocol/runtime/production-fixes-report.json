@@ -1,0 +1,15 @@
+{
+  "source": "Fixed production full app + real isolated backend; no response mocks",
+  "errors": [],
+  "blockedWrites": [],
+  "checks": [
+    {
+      "check": "storage denied full production workbench",
+      "inputEditable": true,
+      "densitySessionFallback": true,
+      "bannerDismissed": true,
+      "modelInvoked": false
+    }
+  ],
+  "ok": true
+}

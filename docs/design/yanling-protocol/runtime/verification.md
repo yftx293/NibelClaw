@@ -8,15 +8,15 @@ Windows x64，Node `24.14.0`、Chrome `155.0.8059.82`。隔离 backend cwd 为 `
 
 生产页面从隔离 cwd 的 `web/dist` 提供；测试专用 Vite 使用 5180。启动前发现 5173 属于 `D:/Projects/wangxunshixun/day2/frontend`，没有停止它。Playwright base URL、精确源 API mocks 和 HMR clientPort 现在能一起选择测试端口，默认 5173 保持；显式测试源只接受无凭据的本地 HTTP 根 origin。
 
-| 分类         | 当前证据                               | 证明范围                                                                         |
-| ------------ | -------------------------------------- | -------------------------------------------------------------------------------- |
-| 真实运行     | 43 张，含实际断网与装饰图尚未返回      | 构建后 React、真实隔离 API、当时的路由和界面状态                                 |
-| 只读隔离示例 | 6 张，名称以 fixture- 开头，页面有标记 | 完整生产页面中的受控长对话、文件和初始化布局；不证明真实模型输出或新建管理员成功 |
-| 生成概念     | 图册单独列出 3 张既有概念              | 用户认可的目标构图，不是产品执行证据                                             |
-| 先前版本     | 图册单独列出 3 张既有 1440×960 截图    | 同视口构图对照；运行时间和素材不同，不作像素一致承诺                             |
-| 既有原生验收 | 上一阶段 native-report.json            | 实际 Windows Electron Main/Preload 的隐藏窗口验证；不是本次安装包验收            |
+| 分类         | 当前证据                                    | 证明范围                                                                         |
+| ------------ | ------------------------------------------- | -------------------------------------------------------------------------------- |
+| 真实运行     | 44 张，含实际断网、装饰图尚未返回及存储拒绝 | 构建后 React、真实隔离 API、当时的路由和界面状态                                 |
+| 只读隔离示例 | 6 张，名称以 fixture- 开头，页面有标记      | 完整生产页面中的受控长对话、文件和初始化布局；不证明真实模型输出或新建管理员成功 |
+| 生成概念     | 图册单独列出 3 张既有概念                   | 用户认可的目标构图，不是产品执行证据                                             |
+| 先前版本     | 图册单独列出 3 张既有 1440×960 截图         | 同视口构图对照；运行时间和素材不同，不作像素一致承诺                             |
+| 既有原生验收 | 上一阶段 native-report.json                 | 实际 Windows Electron Main/Preload 的隐藏窗口验证；不是本次安装包验收            |
 
-[页面报告](capture-report.json)有 47 张采集记录，另 2 张行为截图见[交互报告](interaction-report.json)。[图册清单](gallery-manifest.json)共 55 项，[图册验证](gallery-report.json)确认全部解码、分类过滤、放大、Escape 与焦点返回。
+[页面报告](capture-report.json)有 47 张采集记录，另 2 张行为截图见[交互报告](interaction-report.json)，1 张存储拒绝截图见[生产修复报告](production-fixes-report.json)。[图册清单](gallery-manifest.json)共 56 项，[图册验证](gallery-report.json)确认全部解码、分类过滤、放大、Escape 与焦点返回。
 
 ## 页面与状态矩阵
 
@@ -38,7 +38,7 @@ Windows x64，Node `24.14.0`、Chrome `155.0.8059.82`。隔离 backend cwd 为 `
 | 设置                 | settings-{claude,registration,appearance,system,main-agent,host-integration,billing,profile,preferences,my-channels,security,about} | 12 个现有标签逐一采集；preferences 另有 light/390。没有另造配置业务                              |
 | 兼容入口             | 全套 E2E                                                                                                                            | 旧能力/设置入口及 iOS 独立模式 Hash 路由继续受原断言保护                                         |
 
-本次 5 条非 2xx 记录全部分类保留：匿名认证 `/api/auth/me` 四次 401，以及强制改密用户 `/api/billing/status` 一次 403。它们符合实际权限分支，不是隐去的图片错误。页面触发的 3 次 effective-capabilities POST 是原能力计算接口；另有真实隔离账单/skip 开关的更改与恢复，报告记录成功状态。没有消息发送、模型执行、支付或伪造保存成功。
+本次 6 条非 2xx 记录全部分类保留：匿名认证 `/api/auth/me` 五次 401（含补采初始化），以及强制改密用户 `/api/billing/status` 一次 403。它们符合实际权限分支，不是隐去的图片错误。页面触发的 3 次 effective-capabilities POST 是原能力计算接口；另有真实隔离账单/skip 开关的更改与恢复，报告记录成功状态。没有消息发送、模型执行、支付或伪造保存成功。
 
 ## 视觉对照与操作
 
@@ -55,9 +55,9 @@ Windows x64，Node `24.14.0`、Chrome `155.0.8059.82`。隔离 backend cwd 为 `
 
 | 检查             | 实测                                                                        | 限制                                                                                      |
 | ---------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| 大图未返回时输入 | 3 个装饰请求挂起，场景 naturalWidth=0，草稿可填写；509ms                    | 本机单次冷上下文的自动化墙钟时间，不是固定性能承诺                                        |
-| 流式事件与场景   | 40 次受控增量，250ms，场景 DOM 变更 0，节点保持，工具状态 tools             | 既有生产 ChatView + store 事件；不是实际模型 token 速率、React render 次数或 GPU 绘制次数 |
-| 脚本执行         | 上述窗口 CDP ScriptDuration 差值 0.0864s                                    | 单次样本，仅供定位回归，不据此承诺 FPS                                                    |
+| 大图未返回时输入 | 3 个装饰请求挂起，场景 naturalWidth=0，草稿可填写；513ms                    | 本机单次冷上下文的自动化墙钟时间，不是固定性能承诺                                        |
+| 流式事件与场景   | 40 次受控增量，249ms，场景 DOM 变更 0，节点保持，工具状态 tools             | 既有生产 ChatView + store 事件；不是实际模型 token 速率、React render 次数或 GPU 绘制次数 |
+| 脚本执行         | 上述窗口 CDP ScriptDuration 差值 0.088s                                     | 单次样本，仅供定位回归，不据此承诺 FPS                                                    |
 | 后台处理         | 模拟 visibilitychange 后 data-paused=true，雨线 animation-play-state=paused | 显式模拟，不冒称验证操作系统实际后台调度                                                  |
 | 断网恢复         | 实际生产页面保留未发送草稿，在线后仍在；刷新恢复 `/chat/main`               | 只承诺断网前后保留，未承诺刷新持久化草稿                                                  |
 
@@ -67,13 +67,22 @@ Windows x64，Node `24.14.0`、Chrome `155.0.8059.82`。隔离 backend cwd 为 `
 
 - `npm run build:all`：Backend/Web/Agent Runner 通过。Web 仍有既有大于 500kB chunk 警告，没有通过提高警告阈值掩盖。
 - `npm run desktop:typecheck` 与 `npm run desktop:build`：通过；没有重新声称打包、签名、安装或 macOS/Linux 验收。
-- 16 个相关 Vitest 文件，115/115；含新增测试 origin/HMR 4 项 RED→GREEN。
-- 全套浏览器回归最终 60/60（3 workers）。第一轮为 59/60，1 项导航时 Chrome Page crashed；该项单跑通过，最终全套通过。原始失败不能改写为首次全绿。
+- 17 个相关 Vitest 文件，127/127；含 origin/HMR 4 项 RED→GREEN 及已有 route-restore 行为回归。
+- 最终全套浏览器回归 67/67（3 workers），包含终审修复的 7 项新回归。第一轮为 59/60，1 项导航时 Chrome Page crashed；该项单跑通过，中间一轮 60/60，终审后补边界用例并再次全套通过。原始失败不能改写为首次全绿。
 - 运行交互 4 项、图册解码/分类/放大/键盘检查通过；构建、文档和格式/diff 检查作为独立证据，不等同于用户审美认可。
 
 采集初次把 `/register` 当独立路径导致断言失败，已按源码保留跳转；强制改密 403 和能力预览 POST 也按实际接口分类。一次文件预览定位器误指向 dialog title，改为文件按钮；图册名称因图片 alt/标题重复而用稳定 data-label 定位。这些均是验证脚本问题，没有据此改动产品权限、保存或预览逻辑。
 
 测试切到 5180 时，Vite HMR 原先硬编码 5173，实际错误栈指向 `@vite/client`。新增环境变量和测试服务器传递，观察失败后通过；没有忽略 pageerror。当前交互报告 errors=[]。
+
+## 独立终审与修复
+
+一次全量分支终审覆盖 `8e06060..80dd572`，当前阶段范围为 `3fa10da..80dd572`。无 Critical；两项 Important/P2 均为原有边界问题，通过单次修复完成，不再安排第二次审查。
+
+1. **异步发送清空新草稿。** 回归实际观察到 A 发出后切 B，A 成功回调将 B 值改为空；同会话等待期间编辑也被清空，迟到的失败提示还会显示在 B。现按提交上下文、编辑版本及已保存快照归属清理；仅移除已发送附件，保留后来添加的图片、草稿和其他会话保存计时器。新增隔离组件回调用例覆盖成功、失败、离开/返回编辑和旧缓存替换，不模拟网络写成功。
+2. **存储拒绝导致工作台不可用。** 完整工作台在 getItem/setItem 抛 SecurityError 时没有输入框，先复现失败。密度按用户使用会话内后备值，渠道横幅读写失败仍能关闭，路由恢复方法级读写异常安全返回。桌面 1440px 与手机 390px 的完整 App 回归通过；真实生产 3107 使用原隔离登录态、不 mock 响应也通过输入、切密度和关横幅检查。
+
+独立审查的非 2xx 次数说明已同步补采初始化后的一次 401。没有剩余未处理的 Critical/Important 或 Deferred minor。审查不评价真实模型/渠道/Docker 成功、实体手机/安装兼容、用户最终审美和下一阶段远端操作；这些限制继续明确保留，不能推导为验收成功。
 
 ## 复现
 
@@ -93,11 +102,13 @@ npm --prefix web run dev -- --host 127.0.0.1 --port 5180 --strictPort
 node docs/design/yanling-protocol/runtime/capture.mjs
 node docs/design/yanling-protocol/runtime/capture.mjs --supplement
 node docs/design/yanling-protocol/runtime/verify-runtime.mjs
+node docs/design/yanling-protocol/runtime/verify-production-fixes.mjs
 node docs/design/yanling-protocol/runtime/build-gallery.mjs
 node docs/design/yanling-protocol/runtime/verify-gallery.mjs
 $env:PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH='C:/Program Files/Google/Chrome/Application/chrome.exe'
 $env:PLAYWRIGHT_BASE_URL='http://127.0.0.1:5180'
 npm --prefix web run test:e2e -- --workers=3
+npx vitest run tests/frontend-e2e-config.test.ts tests/desktop-branding.test.ts tests/electron-shell-contract.test.ts tests/frontend-pwa-retirement.test.ts tests/route-restore.test.ts web/src/features/workspace-memory/model.test.ts web/src/pages/MemoryPage.test.tsx tests/routes-agent-profiles.test.ts tests/frontend-settings-information-architecture.test.ts tests/provider-model-settings.test.ts tests/frontend-usage-experience.test.ts tests/agent-profiles-page-dom.test.tsx tests/frontend-task-run-status.test.ts tests/appearance-preferences.test.ts tests/runtime-appearance-config.test.ts tests/follow-up-web-product-contract.test.ts web/src/stores/chat-source.test.ts
 npm run docs:check
 ```
 

@@ -135,6 +135,22 @@ export function MessageInput({
     undefined,
   );
   const prevDraftKeyRef = useRef<string | undefined>(draftKey);
+  const activeDraftKeyRef = useRef(draftKey);
+  activeDraftKeyRef.current = draftKey;
+  const draftRevisionsRef = useRef(new Map<string | undefined, number>());
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  const editDraft = useCallback(
+    (text: string) => {
+      draftRevisionsRef.current.set(
+        draftKey,
+        (draftRevisionsRef.current.get(draftKey) ?? 0) + 1,
+      );
+      setContent(text);
+    },
+    [draftKey],
+  );
   const groupJidRef = useRef(groupJid);
   groupJidRef.current = groupJid;
 
@@ -193,6 +209,8 @@ export function MessageInput({
     // Load draft for new group
     const draft = draftKey ? drafts[draftKey] || '' : '';
     setContent(draft);
+    setSendError(null);
+    if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
     // Drop pending attachments staged for the previous group — they must not
     // leak into the newly-selected conversation (会话隔离). Release image
     // preview object URLs to avoid a memory leak.
@@ -215,6 +233,7 @@ export function MessageInput({
       if (draftTimerRef.current) {
         clearTimeout(draftTimerRef.current);
       }
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
     };
   }, []);
 
@@ -236,10 +255,10 @@ export function MessageInput({
   // Auto-resize textarea (1-6 lines)
   useEffect(() => {
     if (!draftSuggestion || draftSuggestion.context !== draftKey) return;
-    setContent(draftSuggestion.text);
+    editDraft(draftSuggestion.text);
     debouncedSaveDraft(draftSuggestion.text);
     textareaRef.current?.focus();
-  }, [draftSuggestion, draftKey, debouncedSaveDraft]);
+  }, [draftSuggestion, draftKey, debouncedSaveDraft, editDraft]);
 
   // useLayoutEffect runs BEFORE paint → height update is invisible to the user (no jitter)
   useLayoutEffect(() => {
@@ -294,6 +313,9 @@ export function MessageInput({
 
     if (!trimmed && !hasPending && !hasImages) return;
     if (disabled || sending) return;
+    const sentRevision = draftRevisionsRef.current.get(draftKey) ?? 0;
+    // Establish the sent snapshot even if its debounce has not fired yet.
+    if (draftKey) saveDraft(draftKey, trimmed);
 
     setSending(true);
     setSendError(null);
@@ -321,24 +343,49 @@ export function MessageInput({
       ok = false;
     }
 
+    const active = activeDraftKeyRef.current === draftKey;
+    const unchanged =
+      (draftRevisionsRef.current.get(draftKey) ?? 0) === sentRevision;
+    const storedDraft = draftKey
+      ? useChatStore.getState().drafts[draftKey]
+      : undefined;
+    const storedUnchanged =
+      storedDraft === undefined || storedDraft === trimmed;
     if (ok) {
-      successTap();
-      setContent('');
-      if (draftKey) clearDraft(draftKey);
-      if (draftTimerRef.current) {
-        clearTimeout(draftTimerRef.current);
-        draftTimerRef.current = undefined;
-      }
-      if (hasPending) setPendingFiles([]);
-      if (hasImages) {
-        pendingImages.forEach((img) => URL.revokeObjectURL(img.preview));
-        setPendingImages([]);
+      // The callback belongs to the submitted context/version, not whichever
+      // draft the user is now editing. Other contexts keep their debounce too.
+      if (unchanged && storedUnchanged && draftKey) clearDraft(draftKey);
+      if (active) {
+        successTap();
+        if (unchanged) {
+          setContent('');
+          if (draftTimerRef.current) {
+            clearTimeout(draftTimerRef.current);
+            draftTimerRef.current = undefined;
+          }
+        }
+        if (hasPending)
+          setPendingFiles((current) =>
+            current.filter((file) => !pendingFiles.includes(file)),
+          );
+        if (hasImages)
+          setPendingImages((current) => {
+            const sent = current.filter((image) =>
+              pendingImages.includes(image),
+            );
+            sent.forEach((image) => URL.revokeObjectURL(image.preview));
+            return current.filter((image) => !pendingImages.includes(image));
+          });
       }
     } else {
       // 失败：保留输入、保留附件；同步保存草稿，刷新/崩溃也能恢复。
-      if (draftKey && trimmed) saveDraft(draftKey, trimmed);
-      setSendError('发送失败，输入已保留，请重试');
-      setTimeout(() => setSendError(null), 4000);
+      if (unchanged && storedUnchanged && draftKey && trimmed)
+        saveDraft(draftKey, trimmed);
+      if (active) {
+        setSendError('发送失败，输入已保留，请重试');
+        if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+        errorTimerRef.current = setTimeout(() => setSendError(null), 4000);
+      }
     }
     setSending(false);
   };
@@ -401,7 +448,7 @@ export function MessageInput({
     const nextContent = content.trim()
       ? `${content.trimEnd()}\n\n${recovered}`
       : recovered;
-    setContent(nextContent);
+    editDraft(nextContent);
     debouncedSaveDraft(nextContent);
     setSendError('这条消息已开始处理，未保存的修改已移到输入框');
     const timer = window.setTimeout(() => setSendError(null), 5000);
@@ -410,6 +457,7 @@ export function MessageInput({
     content,
     debouncedSaveDraft,
     editingFollowUpId,
+    editDraft,
     queuedFollowUps,
     savingFollowUpId,
   ]);
@@ -1131,7 +1179,7 @@ export function MessageInput({
               ref={textareaRef}
               value={content}
               onChange={(e) => {
-                setContent(e.target.value);
+                editDraft(e.target.value);
                 debouncedSaveDraft(e.target.value);
               }}
               onKeyDown={handleKeyDown}

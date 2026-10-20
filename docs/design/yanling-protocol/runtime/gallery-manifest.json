@@ -295,6 +295,12 @@
       "caption": "真实生产页面断网状态；草稿未发送，未调用模型。"
     },
     {
+      "name": "production-storage-denied",
+      "src": "screenshots/production-storage-denied.png",
+      "kind": "runtime",
+      "caption": "修复后真实生产工作台，存储策略拒绝所有读写；仍可输入、切换密度和关闭横幅。"
+    },
+    {
       "name": "概念：B 工作台",
       "src": "../concepts/workbench-b.png",
       "kind": "concept",

@@ -24,17 +24,25 @@ function safeStorage(): Storage | null {
 }
 
 export function isRouteRestoreEnabled(): boolean {
-  return safeStorage()?.getItem(STORAGE_KEY_ENABLED) === '1';
+  try {
+    return safeStorage()?.getItem(STORAGE_KEY_ENABLED) === '1';
+  } catch {
+    return false;
+  }
 }
 
 export function setRouteRestoreEnabled(enabled: boolean): void {
   const ls = safeStorage();
   if (!ls) return;
-  if (enabled) {
-    ls.setItem(STORAGE_KEY_ENABLED, '1');
-  } else {
-    ls.removeItem(STORAGE_KEY_ENABLED);
-    ls.removeItem(STORAGE_KEY_ROUTE);
+  try {
+    if (enabled) {
+      ls.setItem(STORAGE_KEY_ENABLED, '1');
+    } else {
+      ls.removeItem(STORAGE_KEY_ENABLED);
+      ls.removeItem(STORAGE_KEY_ROUTE);
+    }
+  } catch {
+    /* Persistent route restore remains unavailable. */
   }
 }
 
@@ -52,8 +60,12 @@ export function saveLastRoute(path: string): void {
 export function getLastRoute(): string | null {
   const ls = safeStorage();
   if (!ls) return null;
-  const route = ls.getItem(STORAGE_KEY_ROUTE);
-  if (!route) return null;
-  if (isBlacklisted(route)) return null;
-  return route;
+  try {
+    const route = ls.getItem(STORAGE_KEY_ROUTE);
+    if (!route) return null;
+    if (isBlacklisted(route)) return null;
+    return route;
+  } catch {
+    return null;
+  }
 }

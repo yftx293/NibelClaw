@@ -5,6 +5,7 @@ export type DisplayMode = 'chat' | 'compact';
 
 const DEFAULT_MODE: DisplayMode = 'chat';
 const listeners = new Set<() => void>();
+const sessionModes = new Map<string, DisplayMode>();
 
 function getStorageKey(userId: string | null | undefined): string {
   return `miniclaw-display-mode:${userId || 'guest'}`;
@@ -12,8 +13,13 @@ function getStorageKey(userId: string | null | undefined): string {
 
 function readMode(storageKey: string): DisplayMode {
   if (typeof window === 'undefined') return DEFAULT_MODE;
-  const stored = window.localStorage.getItem(storageKey);
-  return stored === 'compact' ? 'compact' : DEFAULT_MODE;
+  if (sessionModes.has(storageKey)) return sessionModes.get(storageKey)!;
+  try {
+    const stored = window.localStorage.getItem(storageKey);
+    return stored === 'compact' ? 'compact' : DEFAULT_MODE;
+  } catch {
+    return DEFAULT_MODE;
+  }
 }
 
 function subscribe(cb: () => void) {
@@ -28,7 +34,12 @@ export function useDisplayMode() {
   const setMode = useCallback(
     (mode: DisplayMode) => {
       if (typeof window !== 'undefined') {
-        window.localStorage.setItem(storageKey, mode);
+        try {
+          window.localStorage.setItem(storageKey, mode);
+          sessionModes.delete(storageKey);
+        } catch {
+          sessionModes.set(storageKey, mode);
+        }
       }
       listeners.forEach((cb) => cb());
     },

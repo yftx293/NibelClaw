@@ -159,9 +159,13 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
   const [imStatus, setImStatus] = useState<Record<string, boolean> | null>(
     null,
   );
-  const [imBannerDismissed, setImBannerDismissed] = useState(
-    () => localStorage.getItem('im-banner-dismissed') === '1',
-  );
+  const [imBannerDismissed, setImBannerDismissed] = useState(() => {
+    try {
+      return localStorage.getItem('im-banner-dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
   const navigate = useNavigate();
 
   // Drag state refs (not reactive — only used in event handlers)
@@ -1211,7 +1215,11 @@ export function ChatView({ groupJid, onBack, headerLeft }: ChatViewProps) {
                 <button
                   onClick={() => {
                     setImBannerDismissed(true);
-                    localStorage.setItem('im-banner-dismissed', '1');
+                    try {
+                      localStorage.setItem('im-banner-dismissed', '1');
+                    } catch {
+                      /* The current view still dismisses the banner. */
+                    }
                   }}
                   className="flex-shrink-0 p-0.5 rounded hover:bg-amber-200/60 transition-colors cursor-pointer"
                   aria-label="关闭"

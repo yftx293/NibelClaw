@@ -123,6 +123,7 @@ try {
         'password-restricted-users',
         'production-images-pending',
         'production-offline',
+        'production-storage-denied',
         'channels-dark',
         'fixture-initialization',
         'providers-missing-model',

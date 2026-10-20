@@ -3,7 +3,7 @@
   "checks": [
     {
       "check": "all gallery images decode",
-      "count": 55
+      "count": 56
     },
     {
       "check": "filter, zoom, Escape and focus return",
@@ -253,6 +253,11 @@
     },
     {
       "src": "screenshots/production-offline.png",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "src": "screenshots/production-storage-denied.png",
       "width": 1440,
       "height": 960
     },

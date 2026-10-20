@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-10-20T13:58:10.514Z",
+  "capturedAt": "2026-10-20T14:37:58.360Z",
   "origin": "http://127.0.0.1:3107",
   "renderer": "Production web/dist",
   "modelInvoked": false,
@@ -773,7 +773,7 @@
       "scrollRoots": [
         {
           "height": 960,
-          "scrollHeight": 3419
+          "scrollHeight": 3786
         }
       ]
     },
@@ -1134,6 +1134,6 @@
       "status": 403
     }
   ],
-  "supplementedAt": "2026-10-20T14:08:23.251Z",
+  "supplementedAt": "2026-10-20T14:38:57.143Z",
   "ok": true
 }

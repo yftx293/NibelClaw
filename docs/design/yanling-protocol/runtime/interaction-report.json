@@ -1,12 +1,12 @@
 {
-  "measuredAt": "2026-10-20T13:59:34.345Z",
+  "measuredAt": "2026-10-20T14:38:59.921Z",
   "checks": [
     {
       "check": "first input independent of decorative image loading",
       "source": "Real production full app, actual requests held then continued",
       "heldImageRequests": 3,
       "decodedBeforeRelease": 0,
-      "inputReadyMs": 509,
+      "inputReadyMs": 513,
       "draftPreserved": true,
       "sent": false,
       "benchmark": false
@@ -21,11 +21,11 @@
       "check": "scene stable while controlled stream events update",
       "source": "Existing production ChatView + isolated store events, not model output",
       "events": 40,
-      "durationMs": 250,
+      "durationMs": 249,
       "sceneDomMutations": 0,
       "nodeRetained": true,
       "phase": "tools",
-      "scriptDurationSeconds": 0.0864,
+      "scriptDurationSeconds": 0.088,
       "interpretation": "DOM stability and measured scripting only; not a React render count or fixed FPS claim"
     },
     {
