@@ -1,0 +1,568 @@
+{
+  "capturedAt": "2026-10-20T02:12:38.132Z",
+  "modelInvoked": false,
+  "screenshots": [
+    {
+      "name": "fixture-registration-closed",
+      "route": "/register",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": {
+        "height": 960,
+        "scrollHeight": 960,
+        "scrolled": 0,
+        "footerReachable": true
+      },
+      "actualRoute": "/login?tab=register",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["注册新账户", "当前暂未开放注册"]
+    },
+    {
+      "name": "fixture-initialization",
+      "route": "/setup",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": {
+        "height": 960,
+        "scrollHeight": 960,
+        "scrolled": 0,
+        "footerReachable": true
+      },
+      "actualRoute": "/setup",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["建立你的序列", "创建管理员账号"]
+    },
+    {
+      "name": "login-error",
+      "route": "/login",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": {
+        "height": 960,
+        "scrollHeight": 960,
+        "scrolled": 0,
+        "footerReachable": true
+      },
+      "actualRoute": "/login",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["欢迎回来"]
+    },
+    {
+      "name": "providers-missing-model",
+      "route": "/chat",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": {
+        "height": 960,
+        "scrollHeight": 1045,
+        "scrolled": 85,
+        "footerReachable": true
+      },
+      "actualRoute": "/setup/providers",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "系统接入初始化",
+        "飞书配置（可选）",
+        "Claude Code 配置（二选一）"
+      ]
+    },
+    {
+      "name": "task-create-manual",
+      "route": "/tasks",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/tasks",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["定时任务管理", "创建定时任务"]
+    },
+    {
+      "name": "agents-create",
+      "route": "/agent-profiles",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/agent-profiles",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["自定义智能体", "先说说它要帮你做什么"]
+    },
+    {
+      "name": "agents-blank-draft",
+      "route": "/agent-profiles",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/agent-profiles",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["自定义智能体", "新智能体", "身份", "提示词", "能力配置"]
+    },
+    {
+      "name": "skills-install",
+      "route": "/capabilities/skills",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/capabilities/skills",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Skills", "安装技能"]
+    },
+    {
+      "name": "mcp-configure",
+      "route": "/capabilities/mcp",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/capabilities/mcp",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["MCP 服务器", "添加 MCP 服务器"]
+    },
+    {
+      "name": "fixture-usage-error",
+      "route": "/usage",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/usage",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["用量分析", "用量数据加载失败"]
+    },
+    {
+      "name": "users-invites",
+      "route": "/users",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/users",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["用户管理"]
+    },
+    {
+      "name": "users-audit",
+      "route": "/users",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/users",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["用户管理"]
+    },
+    {
+      "name": "billing-dashboard",
+      "route": "/settings?tab=billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["计费管理"]
+    },
+    {
+      "name": "billing-plans",
+      "route": "/settings?tab=billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["计费管理"]
+    },
+    {
+      "name": "billing-users",
+      "route": "/settings?tab=billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["计费管理"]
+    },
+    {
+      "name": "billing-redeem",
+      "route": "/settings?tab=billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["计费管理"]
+    },
+    {
+      "name": "billing-audit",
+      "route": "/settings?tab=billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["计费管理"]
+    },
+    {
+      "name": "member-settings",
+      "route": "/settings?tab=system",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=system",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["个人资料"]
+    },
+    {
+      "name": "member-restricted-users",
+      "route": "/users",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/chat",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "主智能体 · Miniclaw",
+        "你的执行档案。",
+        "主智能体 · Miniclaw",
+        "Miniclaw",
+        "以言为契，开启下一次执行。",
+        "开始主会话"
+      ]
+    },
+    {
+      "name": "password-required",
+      "route": "/settings?tab=system",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings?tab=system",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["安全与设备"]
+    },
+    {
+      "name": "password-restricted-users",
+      "route": "/users",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/settings",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["安全与设备"]
+    },
+    {
+      "name": "task-paused-detail",
+      "route": "/tasks",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/tasks",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["定时任务管理", "已暂停1"]
+    },
+    {
+      "name": "task-trash",
+      "route": "/tasks",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/tasks",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["定时任务管理", "回收站任务"]
+    },
+    {
+      "name": "memory-edit-history",
+      "route": "/memory",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "Workspace Memory",
+        "全部工作区记忆",
+        "隔离验收：界面设计约定 mvg1typi"
+      ]
+    },
+    {
+      "name": "memory-conflict",
+      "route": "/memory",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "Workspace Memory",
+        "全部工作区记忆",
+        "隔离验收：界面设计约定 mvg1typi"
+      ]
+    },
+    {
+      "name": "memory-forget-confirm",
+      "route": "/memory",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "Workspace Memory",
+        "全部工作区记忆",
+        "隔离验收：界面设计约定 mvg1typi",
+        "忘记这条工作区记忆？"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "method": "get",
+      "path": "/api/auth/me",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "put",
+      "path": "/api/config/system",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "put",
+      "path": "/api/config/system",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "post",
+      "path": "/api/admin/users",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "get",
+      "path": "/api/admin/users",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "get",
+      "path": "/api/config/system",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "branch": "member",
+      "actualFormLogin": 200,
+      "mustChange": false,
+      "permissions": []
+    },
+    {
+      "method": "post",
+      "path": "/api/admin/users",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "get",
+      "path": "/api/admin/users",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "get",
+      "path": "/api/config/system",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "branch": "password",
+      "actualFormLogin": 200,
+      "mustChange": true,
+      "permissions": []
+    },
+    {
+      "method": "post",
+      "path": "/api/tasks",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "get",
+      "path": "/api/tasks?include_deleted=1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "patch",
+      "path": "/api/tasks/48be21b0-5467-4c19-a7ea-f6edc759ac25",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "get",
+      "path": "/api/tasks?include_deleted=1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "delete",
+      "path": "/api/tasks/48be21b0-5467-4c19-a7ea-f6edc759ac25?expected_revision=2",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "post",
+      "path": "/api/memory/workspaces/web%3Amain/items",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "patch",
+      "path": "/api/memory/workspaces/web%3Amain/items/wmi_ac57f41b-12e3-495c-9367-4a049d5bd87c",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [
+    {
+      "name": "fixture-registration-closed",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "fixture-initialization",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-error",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-error",
+      "path": "/api/auth/login",
+      "status": 401
+    },
+    {
+      "name": "fixture-usage-error",
+      "path": "/api/usage/stats",
+      "status": 503
+    },
+    {
+      "name": "fixture-usage-error",
+      "path": "/api/usage/stats",
+      "status": 503
+    },
+    {
+      "name": "password-required",
+      "path": "/api/billing/status",
+      "status": 403
+    },
+    {
+      "name": "password-required",
+      "path": "/api/billing/status",
+      "status": 403
+    },
+    {
+      "name": "password-restricted-users",
+      "path": "/api/billing/status",
+      "status": 403
+    },
+    {
+      "name": "password-restricted-users",
+      "path": "/api/billing/status",
+      "status": 403
+    },
+    {
+      "name": "memory-conflict",
+      "path": "/api/memory/workspaces/web%3Amain/items/wmi_ac57f41b-12e3-495c-9367-4a049d5bd87c",
+      "status": 409
+    }
+  ],
+  "writes": [
+    {
+      "name": "login-error",
+      "path": "/api/auth/login",
+      "method": "POST"
+    },
+    {
+      "name": "memory-conflict",
+      "path": "/api/memory/workspaces/web%3Amain/items/wmi_ac57f41b-12e3-495c-9367-4a049d5bd87c",
+      "method": "PATCH"
+    }
+  ]
+}

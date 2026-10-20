@@ -1,0 +1,264 @@
+{
+  "capturedAt": "2026-10-20T02:11:30.782Z",
+  "modelInvoked": false,
+  "screenshots": [
+    {
+      "name": "agents-320",
+      "route": "/agent-profiles",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/agent-profiles",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["自定义智能体"]
+    },
+    {
+      "name": "memory-320",
+      "route": "/memory",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Workspace Memory", "全部工作区记忆"]
+    },
+    {
+      "name": "skills-320",
+      "route": "/capabilities/skills",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/capabilities/skills",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Skills"]
+    },
+    {
+      "name": "mcp-320",
+      "route": "/capabilities/mcp",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/capabilities/mcp",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["MCP 服务器"]
+    },
+    {
+      "name": "plugins-320",
+      "route": "/capabilities/plugins",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/capabilities/plugins",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Claude Code 插件"]
+    },
+    {
+      "name": "usage-320",
+      "route": "/usage",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/usage",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["用量分析", "还没有智能体用量数据"]
+    },
+    {
+      "name": "users-320",
+      "route": "/users",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/users",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["用户管理"]
+    },
+    {
+      "name": "channels-320",
+      "route": "/setup/channels",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/setup/channels",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["接入消息渠道（可选）", "渠道账号"]
+    },
+    {
+      "name": "login-320",
+      "route": "/login",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/login",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["欢迎回来"]
+    },
+    {
+      "name": "register-320",
+      "route": "/register",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/login?tab=register",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["注册新账户"]
+    },
+    {
+      "name": "task-form-320",
+      "route": "/tasks",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/tasks",
+      "viewport": [320, 740],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["定时任务管理", "创建定时任务"]
+    },
+    {
+      "name": "fixture-skill-detail-disabled",
+      "route": "/capabilities/skills",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/capabilities/skills",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "Skills",
+        "我的 Skills (1)",
+        "档案审阅（隔离示例）",
+        "档案审阅"
+      ]
+    },
+    {
+      "name": "fixture-mcp-authorization",
+      "route": "/capabilities/mcp",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/capabilities/mcp",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "MCP 服务器",
+        "系统 MCP (1)",
+        "archive-vault",
+        "archive-vault"
+      ]
+    },
+    {
+      "name": "fixture-plugin-warning",
+      "route": "/capabilities/plugins",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/capabilities/plugins",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Claude Code 插件"]
+    },
+    {
+      "name": "fixture-memory-readonly",
+      "route": "/memory",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Workspace Memory", "全部工作区记忆", "选择一条工作区记忆"]
+    },
+    {
+      "name": "fixture-usage-chart",
+      "route": "/usage",
+      "source": "isolated GET state fixture; no successful writes mocked",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/usage",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["用量分析", "核心指标", "Token 构成", "每日趋势", "用量归因"]
+    },
+    {
+      "name": "billing-overview-enabled",
+      "route": "/billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["账单"]
+    },
+    {
+      "name": "billing-pricing-empty",
+      "route": "/billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["账单"]
+    },
+    {
+      "name": "billing-plan-form",
+      "route": "/settings?tab=billing",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "actualRoute": "/settings?tab=billing",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["计费管理", "创建套餐"]
+    }
+  ],
+  "checks": [
+    {
+      "check": "isolated billing flag restored",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [
+    {
+      "name": "login-320",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "register-320",
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ],
+  "writes": []
+}

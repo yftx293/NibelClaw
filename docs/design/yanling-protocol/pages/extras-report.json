@@ -1,0 +1,139 @@
+{
+  "capturedAt": "2026-10-20T02:14:15.498Z",
+  "modelInvoked": false,
+  "screenshots": [
+    {
+      "name": "agent-configured-identity",
+      "route": "/agent-profiles",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/agent-profiles",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "自定义智能体",
+        "隔离验收：档案助理 mvg1v6cr",
+        "身份",
+        "提示词",
+        "与 AI 调整提示词",
+        "提示词版本",
+        "能力配置",
+        "最终生效能力",
+        "运行归属"
+      ]
+    },
+    {
+      "name": "agent-configured-capabilities",
+      "route": "/agent-profiles",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/agent-profiles",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": [
+        "自定义智能体",
+        "隔离验收：档案助理 mvg1v6cr",
+        "身份",
+        "提示词",
+        "与 AI 调整提示词",
+        "提示词版本",
+        "能力配置",
+        "最终生效能力",
+        "运行归属"
+      ]
+    },
+    {
+      "name": "memory-forgotten",
+      "route": "/memory",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": null,
+      "actualRoute": "/memory?workspace=web%3Amain",
+      "viewport": [1440, 960],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["Workspace Memory", "全部工作区记忆", "选择一条工作区记忆"]
+    },
+    {
+      "name": "register-320-scrolled",
+      "route": "/register",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": {
+        "height": 640,
+        "scrollHeight": 1055,
+        "scrolled": 415,
+        "footerReachable": true
+      },
+      "actualRoute": "/login?tab=register",
+      "viewport": [320, 640],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["注册新账户"]
+    },
+    {
+      "name": "login-short-desktop",
+      "route": "/login",
+      "source": "real frontend + isolated backend; no response mocks",
+      "theme": "dark",
+      "font": 16,
+      "authScroll": {
+        "height": 600,
+        "scrollHeight": 770,
+        "scrolled": 170,
+        "footerReachable": true
+      },
+      "actualRoute": "/login",
+      "viewport": [1440, 600],
+      "overflow": false,
+      "brokenImages": 0,
+      "headings": ["欢迎回来"]
+    }
+  ],
+  "checks": [
+    {
+      "path": "/api/agent-profiles",
+      "method": "POST",
+      "status": 201,
+      "modelInvoked": false
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [
+    {
+      "name": "register-320-scrolled",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "name": "login-short-desktop",
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ],
+  "writes": [
+    {
+      "name": "agent-configured-identity",
+      "path": "/api/agent-profiles/35ff6afc-f4a0-44d2-ba77-457cd47cfcbb/effective-capabilities",
+      "method": "POST"
+    },
+    {
+      "name": "agent-configured-capabilities",
+      "path": "/api/agent-profiles/35ff6afc-f4a0-44d2-ba77-457cd47cfcbb/effective-capabilities",
+      "method": "POST"
+    },
+    {
+      "name": "memory-forgotten",
+      "path": "/api/memory/workspaces/web%3Amain/items/wmi_92c10223-bb77-49bc-be60-b6325194ac34",
+      "method": "DELETE"
+    }
+  ]
+}

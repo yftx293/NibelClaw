@@ -1,0 +1,14 @@
+{
+  "source": "assets/auth-portrait-source.png",
+  "runtime": "web/public/assets/yanling/auth-portrait.webp",
+  "sourceSha256": "066ba5fa5c95b23660edbc3fe20ff36e1e36687c20bacbc427eb0c9fb1878ef2",
+  "runtimeSha256": "5b6ac0b6aba4be33a06df3e738ebb594029f79f62cb905fa77624fc00f53d1df",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 231602,
+  "creation": "AI generated with built-in image_gen on 2026-10-19; text-only prompt; no reference image",
+  "serviceOutput": "exec-e14a759b-1a44-49e2-b3f1-52cfa1cc297c.png",
+  "character": "Chu Zihang / 楚子航, Dragon Raja / 龙族; unofficial fan-theme candidate",
+  "rights": "Character rights and public redistribution have not been verified. Local redesign only; publication belongs to later release review.",
+  "transformation": "Proportional resize and WebP encoding only; CSS crop at runtime; no UI or lettering baked in"
+}
