@@ -19,7 +19,7 @@ afterAll(() => {
 describe('system brand migration', () => {
   test('defaults the product brand without changing the assistant identity', () => {
     expect(runtime.getAppearanceConfig()).toMatchObject({
-      appName: '言灵序列',
+      appName: 'NibelClaw',
       aiName: 'Miniclaw',
     });
   });

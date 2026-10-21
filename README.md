@@ -1,7 +1,7 @@
-# Miniclaw
+# NibelClaw
 
 <p align="center">
-  <img src="web/public/icons/logo-1024.png" alt="Miniclaw logo" width="96" />
+  <img src="web/public/icons/logo-1024.png" alt="NibelClaw logo" width="96" />
 </p>
 
 <p align="center">
@@ -10,17 +10,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yftx293/miniclaw">GitHub</a> ·
+  <a href="https://github.com/yftx293/NibelClaw">GitHub</a> ·
   <a href="docs/API.md">API</a> ·
   <a href="docs/ACL-MATRIX.md">权限模型</a> ·
   <a href="SECURITY.md">安全策略</a>
 </p>
 
-> 一句话：聊天界面让你向 Agent 提问；Miniclaw 让 Agent 拥有长期运行的工作区、可审计的能力边界，以及能够被 Web、桌面端和消息渠道共同使用的运行时。
+> 一句话：聊天界面让你向 Agent 提问；NibelClaw 让 Agent 拥有长期运行的工作区、可审计的能力边界，以及能够被 Web、桌面端和消息渠道共同使用的运行时。
 
 ## 产品定位
 
-Miniclaw 采用智能体优先工作模型，是一个面向个人与团队的自托管 AI Agent 工作台，把以下对象放在同一个产品模型中：
+NibelClaw 采用智能体优先工作模型，是一个面向个人与团队的自托管 AI Agent 工作台，把以下对象放在同一个产品模型中：
 
 - Agent 身份、模型策略与能力配置。
 - Workspace 文件、执行环境、权限和渠道绑定。
@@ -29,16 +29,16 @@ Miniclaw 采用智能体优先工作模型，是一个面向个人与团队的�
 - Web、Electron Desktop、飞书、Telegram、QQ、钉钉、微信、Discord、WhatsApp 等入口。
 - Cron、间隔和一次性任务，以及任务运行历史、通知与恢复。
 
-Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元数据、会话状态和配置由自己的服务管理；模型、消息渠道、Docker 与外部工具都作为可配置边界接入。
+NibelClaw 采用本地优先和显式集成的思路：数据库、工作区元数据、会话状态和配置由自己的服务管理；模型、消息渠道、Docker 与外部工具都作为可配置边界接入。
 
 ## 界面与体验
 
 工作台围绕 `Agent → Workspace → Runtime Session` 组织信息。左侧导航提供工作台、智能体、能力库、任务、用量、账单和设置入口；进入工作台后，可以在同一个界面中切换 Agent、Workspace 和对话上下文。
 
-下面是言灵序列主题的真实 Web 运行界面，使用隔离测试账号连接实际后端：
+以下为 NibelClaw 在正式本地服务上的真实运行界面：
 
 <p align="center">
-  <img src="docs/design/yanling-protocol/runtime/screenshots/workbench-dark.png" alt="言灵序列智能体工作台实际运行" width="900" />
+  <img src="docs/design/yanling-protocol/delivery/screenshots/workbench-1440.png" alt="NibelClaw智能体工作台实际运行" width="900" />
 </p>
 
 <p align="center">
@@ -46,20 +46,20 @@ Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元�
 </p>
 
 <p align="center">
-  <img src="docs/design/yanling-protocol/runtime/screenshots/skills-dark.png" alt="言灵序列能力库实际运行" width="49%" />
-  <img src="docs/design/yanling-protocol/runtime/screenshots/settings-claude.png" alt="言灵序列模型配置实际运行" width="49%" />
+  <img src="docs/design/yanling-protocol/delivery/screenshots/skills-1440.png" alt="NibelClaw能力库实际运行" width="49%" />
+  <img src="docs/design/yanling-protocol/delivery/screenshots/appearance-1440.png" alt="NibelClaw 外观设置实际运行" width="49%" />
 </p>
 
 <p align="center">
   <em>能力库与模型配置：把 Skills、MCP、Plugins 和 Provider 配置放在清晰的管理边界内。</em>
 </p>
 
-[运行图册](docs/design/yanling-protocol/runtime/index.html)分别标记真实运行、隔离状态示例、生成概念和先前版本；[验收记录](docs/design/yanling-protocol/runtime/verification.md)说明检查结果与未验证范围。截图不代表模型、外部渠道或 Docker 已联调成功。
+[运行图册](docs/design/yanling-protocol/runtime/index.html)分别标记真实运行、隔离状态示例、生成概念和先前版本；[验收记录](docs/design/yanling-protocol/runtime/verification.md)说明检查结果与未验证范围。本地 Moonshot 真实对话已验证；外部渠道、Docker 和安装包升级保持各自的验证边界。最终更名和运行证据见[第八阶段交付](docs/design/yanling-protocol/delivery/README.md)。
 
-言灵序列图标已接入 Web/PWA 与 Electron 资源配置：
+NibelClaw图标已接入 Web/PWA 与 Electron 资源配置：
 
 <p align="center">
-  <img src="web/public/icons/logo-1024.png" alt="Miniclaw application icon" width="160" />
+  <img src="web/public/icons/logo-1024.png" alt="NibelClaw application icon" width="160" />
 </p>
 
 ## 核心功能
@@ -75,7 +75,7 @@ Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元�
 
 - 基于 Pi Agent Runtime 提供 prompt、流式输出、工具调用、Session 持久化与恢复。
 - 支持 abort、follow-up、原生 compaction 和持久化 JSONL Session。
-- 复用 Miniclaw 已有的 MCP capability handler，并映射为稳定的 `mcp__miniclaw__*` 工具。
+- 复用 NibelClaw 已有的 MCP capability handler，并映射为稳定的 `mcp__miniclaw__*` 工具。
 - Subagents 通过 Pi extension 与显式的 spawn/stop 生命周期桥接。
 - Runtime 不会静默假装拥有缺失能力；尚未接入 Pi 的 Web Search/Web Fetch 能力会保持明确不可用。
 
@@ -107,7 +107,7 @@ Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元�
 - Electron 只是 Desktop Shell，复用现有 Web Client，不在 Renderer 中承载数据库、文件系统、凭证、Docker 或 shell/process 权限。
 - Main Process 负责窗口生命周期、外部链接、菜单和受限 IPC；Preload 只暴露白名单 API。
 - 默认提供 macOS arm64 打包配置，并保留 Windows、Linux 目标配置。
-- 同一套 Renderer 可以连接本地 Backend，也可以通过 `MINICLAW_SERVER_URL` 连接远程 Miniclaw 服务。
+- 同一套 Renderer 可以连接本地 Backend，也可以通过 `MINICLAW_SERVER_URL` 连接远程 NibelClaw 服务。
 
 ## 工作原理
 
@@ -115,7 +115,7 @@ Miniclaw 采用本地优先和显式集成的思路：数据库、工作区元�
 Web Client / Electron Desktop / Message Channels
                          │ HTTP + WebSocket / Channel Adapters
                          ▼
-                Miniclaw Backend
+                NibelClaw Backend
         Auth · API · Queue · Scheduler · ACL
                          │
         ┌────────────────┼─────────────────┐
@@ -147,8 +147,8 @@ Web Client / Electron Desktop / Message Channels
 ### 启动 Backend 与 Web Client
 
 ```bash
-git clone https://github.com/yftx293/miniclaw.git
-cd miniclaw
+git clone https://github.com/yftx293/NibelClaw.git
+cd NibelClaw
 
 npm install
 npm --prefix web install
@@ -232,7 +232,7 @@ npm run desktop:package
 | `make backup`                 | 创建运行时数据备份                                   |
 | `make restore FILE=...`       | 恢复指定备份                                         |
 | `make status`                 | 查看 Backend、日志和 Docker 状态                     |
-| `make stop`                   | 停止当前端口上的 Miniclaw 服务                       |
+| `make stop`                   | 停止当前端口上的 NibelClaw 服务                      |
 
 ## 配置入口
 
@@ -260,7 +260,7 @@ npm run desktop:package
 
 ## 项目状态
 
-Miniclaw 当前处于持续开发阶段。仓库已经包含：
+NibelClaw 当前处于持续开发阶段。仓库已经包含：
 
 - Pi Agent Runtime 生产执行路径与 runtime-neutral contract。
 - Web Client 与 Electron Desktop Shell。
@@ -312,6 +312,6 @@ npm run desktop:build
 
 ## License
 
-Miniclaw 使用 MIT License，详见 [`LICENSE`](LICENSE)。
+NibelClaw 使用 MIT License，详见 [`LICENSE`](LICENSE)。
 
-言灵序列前端主题的图标、场景与人物素材来源及运行验收见[集成记录](docs/design/yanling-protocol/integration/README.md)。角色主题美术的公开分发权利尚未核验，软件 MIT License 不替代第三方美术授权。
+NibelClaw前端主题的图标、场景与人物素材来源及运行验收见[集成记录](docs/design/yanling-protocol/integration/README.md)。角色主题美术的公开分发权利尚未核验，软件 MIT License 不替代第三方美术授权。

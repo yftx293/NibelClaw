@@ -828,7 +828,7 @@ export function feedStreamEventToCard(
       }
       break;
     case 'context_audit':
-      // Context audits describe Miniclaw/Claude runtime wiring. Keep them in
+      // Context audits describe NibelClaw/Claude runtime wiring. Keep them in
       // service logs for operators, but never leak framework internals into a
       // user's conversation or streaming card.
       if (se.contextAudit?.warnings?.length) {
@@ -5381,7 +5381,7 @@ export function collectMessageImages(
   return images;
 }
 
-/** A paired/registered direct chat is already bound to one Miniclaw user.
+/** A paired/registered direct chat is already bound to one NibelClaw user.
  * Learn that chat's provider-native owner identity from its first durable human
  * message so natural-language owner workflows do not require a bootstrap slash
  * command. Group chats remain explicit-claim only. */
@@ -5815,7 +5815,7 @@ async function processGroupMessages(chatJid: string): Promise<boolean> {
         limit: 30,
         maxMessageLength: 700,
         intro:
-          '检测到当前 workspace 切换或更新了顶层 AgentProfile 身份提示词，底层模型 session 已重置。以下是 Miniclaw 保存的最近对话记录，供你在新身份下延续上下文。',
+          '检测到当前 workspace 切换或更新了顶层 AgentProfile 身份提示词，底层模型 session 已重置。以下是 NibelClaw 保存的最近对话记录，供你在新身份下延续上下文。',
       },
     );
     if (historyContext) {
@@ -5845,7 +5845,7 @@ async function processGroupMessages(chatJid: string): Promise<boolean> {
         limit: 30,
         maxMessageLength: 700,
         intro:
-          '检测到本次因切换 provider 需要使用新的底层模型 session。以下是 Miniclaw 保存的最近对话记录，供你延续上下文。',
+          '检测到本次因切换 provider 需要使用新的底层模型 session。以下是 NibelClaw 保存的最近对话记录，供你延续上下文。',
       },
     );
     if (historyContext) {
@@ -11621,11 +11621,11 @@ async function processTaskIpc(
     timestamp?: string;
     runnerInstanceId?: string;
     mutationSignature?: string;
-    // Dedicated built-in Miniclaw Owner Profile facade.
+    // Dedicated built-in NibelClaw Owner Profile facade.
     preferredAddress?: string;
     expectedOnboardingRevision?: number;
     leaseToken?: number;
-    // For the main Miniclaw's conversational Agent Builder
+    // For the main NibelClaw's conversational Agent Builder
     profileId?: string;
     draftId?: string;
     expectedDraftRevision?: number;
@@ -11953,7 +11953,7 @@ async function processTaskIpc(
             code,
             error: error instanceof Error ? error.message : String(error),
           },
-          'Miniclaw Owner Profile IPC request failed',
+          'NibelClaw Owner Profile IPC request failed',
         );
       }
       break;
@@ -14227,7 +14227,7 @@ async function processAgentConversation(
   );
 
   // Get or use agent-specific session before building the prompt. If the
-  // session was cleared by provider/model switching, inject persisted Miniclaw
+  // session was cleared by provider/model switching, inject persisted NibelClaw
   // chat history so the new model does not mistake the fresh SDK session for
   // an empty conversation.
   const sessionId = getSession(effectiveGroup.folder, agentId) || undefined;
@@ -14253,8 +14253,8 @@ async function processAgentConversation(
         limit: 30,
         maxMessageLength: 700,
         intro: resetForAgentProfile
-          ? '检测到当前 workspace 切换或更新了顶层 AgentProfile 身份提示词，当前 agent 的底层模型 session 已重置。以下是 Miniclaw 保存的最近对话记录，供你在新身份下延续上下文。'
-          : '检测到当前 agent 的底层模型 session 是新的（可能因为切换 provider/model 或恢复失败）。以下是 Miniclaw 保存的最近对话记录，供你延续上下文。',
+          ? '检测到当前 workspace 切换或更新了顶层 AgentProfile 身份提示词，当前 agent 的底层模型 session 已重置。以下是 NibelClaw 保存的最近对话记录，供你在新身份下延续上下文。'
+          : '检测到当前 agent 的底层模型 session 是新的（可能因为切换 provider/model 或恢复失败）。以下是 NibelClaw 保存的最近对话记录，供你延续上下文。',
       },
     );
     if (historyContext) {
@@ -17751,7 +17751,7 @@ async function ensureDockerRunning(): Promise<void> {
  * are re-routed to the new user's home folder on first message receipt.
  *
  * In multi-bot setups where the same human talks to multiple bots (each owned
- * by a different Miniclaw user), re-routing is skipped — the chat stays with
+ * by a different NibelClaw user), re-routing is skipped — the chat stays with
  * its original owner as long as that owner still has an active connection on
  * the **same channel type** (feishu/telegram/qq/wechat).
  */
@@ -17829,7 +17829,7 @@ function buildOnNewChat(
       //   1. Credential transfer: admin disables their Feishu channel, member
       //      enables the same appId → re-route chat to the new user.
       //   2. Multi-bot setup: same human talks to multiple bots, each owned by
-      //      a different Miniclaw user → do NOT re-route.
+      //      a different NibelClaw user → do NOT re-route.
       //
       // Distinguish by checking whether the previous owner still has an active
       // connection on the SAME channel type.  Checking all channel types would
@@ -17864,7 +17864,7 @@ function buildOnNewChat(
             folder: homeFolder,
             created_by: userId,
             executionMode: isAdminHostOnlyOwner(userId) ? 'host' : 'container',
-            // Trust belongs to the previous Miniclaw user's channel binding,
+            // Trust belongs to the previous NibelClaw user's channel binding,
             // not merely to the provider chat id. Never carry that trust into
             // the new user's Agent Builder authorization boundary.
             owner_claim_source: 'transfer_reset' as const,

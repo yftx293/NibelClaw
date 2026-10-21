@@ -1,8 +1,8 @@
 {
-  "name": "miniclaw-agent-runner",
+  "name": "nibelclaw-agent-runner",
   "version": "1.0.0",
   "type": "module",
-  "description": "Container-side Pi agent runner for Miniclaw",
+  "description": "Container-side Pi agent runner for NibelClaw",
   "main": "dist/pi-index.js",
   "scripts": {
     "build": "tsc",
@@ -26,12 +26,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yftx293/miniclaw.git",
+    "url": "git+https://github.com/yftx293/NibelClaw.git",
     "directory": "container/agent-runner"
   },
-  "homepage": "https://github.com/yftx293/miniclaw#readme",
+  "homepage": "https://github.com/yftx293/NibelClaw#readme",
   "bugs": {
-    "url": "https://github.com/yftx293/miniclaw/issues"
+    "url": "https://github.com/yftx293/NibelClaw/issues"
   },
   "author": "yftx293",
   "keywords": [

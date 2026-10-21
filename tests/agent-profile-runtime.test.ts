@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-profile-runtime-'));
 const tmpStoreDir = path.join(tmpDir, 'db');
@@ -30,6 +31,7 @@ beforeAll(() => {
 });
 
 afterAll(() => {
+  db.closeDatabase();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
@@ -67,6 +69,13 @@ describe('AgentProfile runtime invalidation', () => {
       ),
     );
     expect(effective?.identity_hash).not.toBe(profile.identity_hash);
+    const previousPlatformHash = createHash('sha256')
+      .update(
+        `miniclaw-platform-identity:v1\0${db.computeAgentProfileIdentityHash(profile, effective!.runtime_policy, profile.name)}`,
+        'utf8',
+      )
+      .digest('hex');
+    expect(effective?.identity_hash).not.toBe(previousPlatformHash);
   });
 
   test('custom Agents do not inherit the protected Miniclaw identity hash', () => {

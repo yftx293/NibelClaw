@@ -1,8 +1,10 @@
-# 言灵序列前端定制分阶段开发计划
+# NibelClaw 前端定制分阶段开发计划
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 将 Miniclaw 原生前端重构为「言灵序列 / Yanling Protocol」，落实龙族执行档案与雨夜电影场景，保持个人长期使用的效率，并以真实运行截图和操作验证交付完整界面。
+> 2026-10-21 最终命名更新：用户指定产品和仓库名为 **NibelClaw**，目标仓库 `yftx293/NibelClaw`。下文阶段 0–6 的旧名与证据保留历史语境；阶段 7（用户第八阶段）以新命名交付。
+
+**Goal:** 将 Miniclaw 原生前端重构为「NibelClaw」，落实龙族执行档案与雨夜电影场景，保持个人长期使用的效率，并以真实运行截图和操作验证交付完整界面。
 
 **Architecture:** 保留现有 React 页面、Radix 控件、Zustand、认证和 REST/WebSocket 业务链路。以共享品牌常量、外观偏好、场景层和公共组件建立新视觉，再依次接入聊天、配置及管理页面。生成设计稿和素材与生产 DOM 分开，所有数据、按钮、表单与执行状态继续由真实业务提供。
 
@@ -14,13 +16,13 @@
 
 - 用途已确认：个人长期使用的 AI 工作台，兼顾开源展示。
 - 方向已确认：卡塞尔执行档案结构 + 雨夜尼伯龙根场景；楚子航为推荐主视觉，群像扩展遵循已认可方案。
-- 名称：言灵序列 / Yanling Protocol；新分支 `codex/yanling-protocol-redesign`；目标仓库 `yftx293/yanling-protocol`。
+- 名称：NibelClaw；分支 `codex/yanling-protocol-redesign`；仓库 `yftx293/NibelClaw`。
 - 无用户上传参考图；此前指定的 midnight-contract 仓库继续作为艺术与交互参考，不能把其概念稿或受限制背景直接当成交付素材。
 - 用户明确要求生图来源由其选择。第一次生成前呈现实际可用来源；选择前不调用绘图服务，不能用 CSS、手画 SVG 或未执行提示词替代已要求的生图。
 - 新用户推荐深色，提供浅色与跟随系统；已有明确明暗选择继续生效。动效具有完整、轻量、关闭档位，尊重系统减少动态。
 - 既有 API、认证、权限、路由、快捷键、消息和工具行为保持；不迁移技术栈，不扩大到 Agent Runtime 重构。
 - 保留 `data/`、用户自定义品牌与智能体身份、环境变量、IPC、工具名和历史持久化键的兼容。
-- 执行进度：阶段 0 已完成（2026-10-18），[验收记录](../../design/yanling-protocol/baseline/environment.md)；阶段 1 已完成（2026-10-19），用户选择内置生图及 B 工作台/A 登录人物表现，见[概念记录](../../design/yanling-protocol/concept-review.md)。阶段 2 已完成，见[基础体系验收](../../design/yanling-protocol/foundation/README.md)。阶段 3 已完成（2026-10-19），依据用户对第三阶段的审美反馈落实场景、档案工作台、真实状态与动效，见[工作台验收](../../design/yanling-protocol/workbench/README.md)。阶段 4 已完成（2026-10-20），认证、设置与全部业务页面及状态证据见[全站页面验收](../../design/yanling-protocol/pages/README.md)。阶段 5 已完成（2026-10-20），正式素材、多端及 Electron/PWA 兼容见[集成验收](../../design/yanling-protocol/integration/README.md)。阶段 6 已完成（2026-10-20），全站运行、回归与终审修复见[运行验收](../../design/yanling-protocol/runtime/README.md)。阶段 7 待执行，远端未更名。
+- 执行进度：阶段 0 已完成（2026-10-18），[验收记录](../../design/yanling-protocol/baseline/environment.md)；阶段 1 已完成（2026-10-19），用户选择内置生图及 B 工作台/A 登录人物表现，见[概念记录](../../design/yanling-protocol/concept-review.md)。阶段 2 已完成，见[基础体系验收](../../design/yanling-protocol/foundation/README.md)。阶段 3 已完成（2026-10-19），依据用户对第三阶段的审美反馈落实场景、档案工作台、真实状态与动效，见[工作台验收](../../design/yanling-protocol/workbench/README.md)。阶段 4 已完成（2026-10-20），认证、设置与全部业务页面及状态证据见[全站页面验收](../../design/yanling-protocol/pages/README.md)。阶段 5 已完成（2026-10-20），正式素材、多端及 Electron/PWA 兼容见[集成验收](../../design/yanling-protocol/integration/README.md)。阶段 6 已完成（2026-10-20），全站运行、回归与终审修复见[运行验收](../../design/yanling-protocol/runtime/README.md)。阶段 7 已完成（2026-10-21，用户第八阶段），最终名称 NibelClaw，见[最终交付](../../design/yanling-protocol/delivery/README.md)。
 - 下一轮推荐在当前会话逐阶段原生执行；需要并行代理时再按适用技能与用户选择组织，不为写计划启动代理。
 
 ## 2. 源码理解与关键流程
@@ -188,12 +190,12 @@
 
 **文件：** 根/Web/Electron/Runner 的包元数据与对应 lockfile、README、CLAUDE、文档链接、实际存在的自引用、必要的工作流标签。历史设计记录保留其历史名字，不机械覆盖所有 miniclaw 字符串。
 
-- [ ] 读取现有 origin 与 GitHub 仓库身份、权限、目标名字可用性；`yftx293` 账号不改。原请求已授权仓库更名，无需再次索取同一授权。
-- [ ] 前端结果可审阅且阶段 6 完成后执行仓库 rename，再更新本地 origin 为 `https://github.com/yftx293/yanling-protocol.git`。仓库更名影响全部分支，不能用前端分支隔离。
-- [ ] 核对新地址的仓库 ID、历史、权限、默认分支、Git 读取及文档链接；失败则记录已经执行到哪一步，不宣称更名成功。
-- [ ] 分别检查自引用与兼容标识：旧 GHCR 镜像名、环境变量、工具前缀、备份文件名、App ID 和已有存储键不随仓库名盲改。镜像迁移如确有需要另列方案，不能让现有部署拉取失败。
-- [ ] 更新包名/仓库字段与对应 lockfile，保持版本和依赖不因更名漂移；重新执行有关构建及 `docs:check`。仓库介绍与可见素材声明一并核对。
-- [ ] 交付源图、运行素材、提示词/回执、视觉契约、组件映射、真实截图、启动说明与未验证范围；沿用软件许可证并分别声明美术素材来源。
+- [x] 读取现有 origin 与 GitHub 仓库身份、权限、目标名字可用性；`yftx293` 账号不改。原请求已授权仓库更名，无需再次索取同一授权。
+- [x] 前端结果可审阅且阶段 6 完成后执行仓库 rename，再更新本地 origin 为 `https://github.com/yftx293/NibelClaw.git`。仓库更名影响全部分支，不能用前端分支隔离。
+- [x] 核对新地址的仓库 ID、历史、权限、默认分支、Git 读取及文档链接；失败则记录已经执行到哪一步，不宣称更名成功。
+- [x] 分别检查自引用与兼容标识：旧 GHCR 镜像名、环境变量、工具前缀、备份文件名、App ID 和已有存储键不随仓库名盲改。镜像迁移如确有需要另列方案，不能让现有部署拉取失败。
+- [x] 更新包名/仓库字段与对应 lockfile，保持版本和依赖不因更名漂移；重新执行有关构建及 `docs:check`。仓库介绍与可见素材声明一并核对。
+- [x] 交付源图、运行素材、提示词/回执、视觉契约、组件映射、真实截图、启动说明与未验证范围；沿用软件许可证并分别声明美术素材来源。
 
 **完成边界：** 本地改造完成、远端更名、分支推送、CI、默认分支合并、桌面打包/安装、部署是不同状态，逐项据实说明。当前任务不默认发布安装包、部署或合并默认分支；需要推送时明确目标分支，不能强推。
 
@@ -220,4 +222,4 @@
 - [x] 阶段 4 已完成；认证、全设置标签与业务页接入统一体系，101 项相关单元/路由测试、51 项浏览器回归及 82 张分类截图已交付。
 - [x] 阶段 5 已完成（用户第六阶段），正式分层素材、六档响应式、PWA 资源与 Electron 显示品牌及兼容验证已交付。
 - [x] 阶段 6 已完成（用户第七阶段），正式版本全站运行、分类截图图册、回归与两项 P2 修复已交付。
-- [ ] 后续开始阶段 7 的 GitHub 更名与最终交付，沿用已认可的名称与范围。
+- [x] 阶段 7 已完成（用户第八阶段）：GitHub 仓库与本地产品更名为 NibelClaw，交付当前运行截图和兼容性记录。推送、合并与发布仍是独立动作。

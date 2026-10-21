@@ -1,0 +1,56 @@
+{
+  "baseline": "33b74f8",
+  "packages": [
+    {
+      "file": "package.json",
+      "name": "nibelclaw",
+      "version": "1.0.0",
+      "dependencyGraph": "unchanged"
+    },
+    {
+      "file": "web/package.json",
+      "name": "nibelclaw-web",
+      "version": "0.0.1",
+      "dependencyGraph": "unchanged"
+    },
+    {
+      "file": "container/agent-runner/package.json",
+      "name": "nibelclaw-agent-runner",
+      "version": "1.0.0",
+      "dependencyGraph": "unchanged"
+    },
+    {
+      "file": "electron/package.json",
+      "name": "nibelclaw-desktop",
+      "version": "1.0.0",
+      "dependencyGraph": "unchanged"
+    }
+  ],
+  "compatibility": [
+    {
+      "file": "src/product-brand.ts",
+      "preserved": "legacyName: 'Miniclaw'"
+    },
+    {
+      "file": "electron/electron-builder.yml",
+      "preserved": "appId: cc.miniclaw.desktop"
+    },
+    {
+      "file": ".github/workflows/docker-publish.yml",
+      "preserved": "ghcr.io/yftx293/miniclaw-agent"
+    },
+    {
+      "file": "electron/src/preload/index.ts",
+      "preserved": "'miniclawDesktop'"
+    },
+    {
+      "file": "web/src/features/appearance/preferences.ts",
+      "preserved": "miniclaw-color-scheme"
+    },
+    {
+      "file": "LICENSE",
+      "preserved": "2025-2026 Miniclaw contributors"
+    }
+  ],
+  "checkedAt": "2026-10-21T06:39:25.877Z"
+}

@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import Database from './sqlite-compat.js';
 import fs from 'fs';
 import path from 'path';
+import { PRODUCT_BRAND } from './product-brand.js';
 
 import { STORE_DIR, GROUPS_DIR } from './config.js';
 import { normalizeAgentEffort } from './agent-effort.js';
@@ -4098,7 +4099,7 @@ export function getUsageAnalytics(filters: UsageQueryFilters): {
         ? `COALESCE(
             (SELECT a.name FROM agents a WHERE a.id = r.agent_id LIMIT 1),
             (SELECT ap.name FROM agent_profiles ap WHERE ap.id = r.agent_id LIMIT 1),
-            CAST(r.agent_id AS TEXT), 'Miniclaw')`
+            CAST(r.agent_id AS TEXT), 'NibelClaw')`
         : column === 'group_folder'
           ? `COALESCE(
               (SELECT rg.name FROM registered_groups rg
@@ -8721,7 +8722,7 @@ export function commitAgentBuilderDraft(
   })();
 }
 
-const DEFAULT_AGENT_PROFILE_NAME = 'Miniclaw';
+const DEFAULT_AGENT_PROFILE_NAME = PRODUCT_BRAND.name;
 const LEGACY_DEFAULT_AGENT_PROFILE_NAMES = ['Default Agent'];
 
 export function getOrCreateDefaultAgentProfile(userId: string): AgentProfile {
@@ -8732,9 +8733,14 @@ export function getOrCreateDefaultAgentProfile(userId: string): AgentProfile {
     .get(userId) as Record<string, unknown> | undefined;
   if (existing) {
     const profile = mapAgentProfileRow(existing);
-    const migrateName = LEGACY_DEFAULT_AGENT_PROFILE_NAMES.includes(
-      profile.name,
-    );
+    const migrateName =
+      LEGACY_DEFAULT_AGENT_PROFILE_NAMES.includes(profile.name) ||
+      (profile.name === PRODUCT_BRAND.legacyName &&
+        profile.version === 1 &&
+        !profile.identity_prompt &&
+        !profile.soul_prompt &&
+        !profile.agents_prompt &&
+        !profile.tools_prompt);
     if (!migrateName) return profile;
 
     const now = new Date().toISOString();
@@ -9064,7 +9070,7 @@ export function assignWorkspaceAgentProfile(
       const defaultProfile = getOrCreateDefaultAgentProfile(home.created_by);
       if (profileId !== defaultProfile.id) {
         throw new Error(
-          'Home Workspace must remain bound to the built-in Miniclaw Agent',
+          'Home Workspace must remain bound to the built-in NibelClaw Agent',
         );
       }
     }

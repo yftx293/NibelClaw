@@ -76,12 +76,12 @@ function resolveDesktopUrls(): { serverUrl: string; rendererUrl: string } {
     getCliValue('--server-url') ||
     process.env.MINICLAW_SERVER_URL ||
     DEFAULT_SERVER_URL;
-  const serverUrl = normalizeHttpUrl(serverValue, 'Miniclaw server URL');
+  const serverUrl = normalizeHttpUrl(serverValue, 'NibelClaw server URL');
   const rendererValue =
     getCliValue('--renderer-url') ||
     process.env.MINICLAW_RENDERER_URL ||
     serverUrl;
-  const rendererUrl = normalizeHttpUrl(rendererValue, 'Miniclaw renderer URL');
+  const rendererUrl = normalizeHttpUrl(rendererValue, 'NibelClaw renderer URL');
   return { serverUrl, rendererUrl };
 }
 
@@ -310,7 +310,7 @@ function createApplicationMenu(): void {
         {
           label: `${APP_NAME} on GitHub`,
           click: () =>
-            void openExternalUrl('https://github.com/yftx293/miniclaw'),
+            void openExternalUrl('https://github.com/yftx293/NibelClaw'),
         },
       ],
     },

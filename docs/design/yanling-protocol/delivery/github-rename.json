@@ -1,0 +1,31 @@
+{
+  "before": {
+    "id": 1376961173,
+    "full_name": "yftx293/miniclaw",
+    "default_branch": "main",
+    "main": "12300dbae96a7767a0726e490f515c1597d0536b"
+  },
+  "after": {
+    "created_at": "2026-09-19T09:11:52Z",
+    "default_branch": "main",
+    "description": "NibelClaw — self-hosted AI Agent workspace powered by the Pi Agent Runtime",
+    "full_name": "yftx293/NibelClaw",
+    "homepage": "https://github.com/yftx293/NibelClaw",
+    "html_url": "https://github.com/yftx293/NibelClaw",
+    "id": 1376961173,
+    "node_id": "R_kgDOUhLClQ",
+    "permissions": {
+      "admin": true,
+      "maintain": true,
+      "pull": true,
+      "push": true,
+      "triage": true
+    }
+  },
+  "origin": "https://github.com/yftx293/NibelClaw.git",
+  "mainUnchanged": true,
+  "pushed": false,
+  "merged": false,
+  "deployed": false,
+  "checkedAt": "2026-10-21T06:32:00.157Z"
+}

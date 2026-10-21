@@ -292,7 +292,7 @@ for (const width of [1440, 390]) {
               },
               setupStatus: { needsSetup: false },
               appearance: {
-                appName: '言灵序列',
+                appName: 'NibelClaw',
                 aiName: 'Fixture',
                 aiAvatarMode: 'brand',
               },

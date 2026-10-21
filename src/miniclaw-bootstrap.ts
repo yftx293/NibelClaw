@@ -7,12 +7,10 @@ export interface MiniclawBootstrapTurn {
 
 /**
  * Restrict the one-shot first-wake ritual to a real interactive turn of the
- * built-in Miniclaw in Home. Process warmups have no turnId; scheduled runs,
+ * built-in NibelClaw in Home. Process warmups have no turnId; scheduled runs,
  * custom Agents, and non-Home workspaces are always excluded.
  */
-export function isMiniclawBootstrapTurn(
-  input: MiniclawBootstrapTurn,
-): boolean {
+export function isMiniclawBootstrapTurn(input: MiniclawBootstrapTurn): boolean {
   return Boolean(
     input.turnId &&
     input.isHome &&

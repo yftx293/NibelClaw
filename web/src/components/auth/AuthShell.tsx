@@ -37,7 +37,7 @@ export function AuthShell({
           </span>
         )}
         <a
-          href="https://github.com/yftx293/miniclaw"
+          href="https://github.com/yftx293/NibelClaw"
           target="_blank"
           rel="noopener noreferrer"
           className="auth-source-link"
@@ -65,7 +65,7 @@ export function AuthShell({
           <div className="auth-rain" />
           <div className="auth-scene-caption">
             <span className="archive-eyebrow">
-              YANLING PROTOCOL / EXECUTION ARCHIVE
+              NIBELCLAW / EXECUTION ARCHIVE
             </span>
             <p>
               长夜未尽，

@@ -672,8 +672,7 @@ export function MessageList({
             >
               <div className="w-full max-w-3xl">
                 <p className="archive-eyebrow">
-                  YANLING PROTOCOL <span aria-hidden="true">/</span> FIELD
-                  ARCHIVE
+                  NIBELCLAW <span aria-hidden="true">/</span> FIELD ARCHIVE
                 </p>
                 <h2 className="archive-hero-title">
                   以言为契，

@@ -32,7 +32,7 @@ export function BrandMark({
             className="h-full w-full object-contain p-0.5"
           />
         ) : (
-          '言'
+          'N'
         )}
       </span>
       {!compact && (
@@ -41,7 +41,7 @@ export function BrandMark({
             {PRODUCT_BRAND.name}
           </span>
           <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-            {PRODUCT_BRAND.englishName}
+            {PRODUCT_BRAND.tagline}
           </span>
         </span>
       )}

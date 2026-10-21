@@ -64,8 +64,8 @@ jobs:
           sbom: true
           provenance: mode=max
           labels: |
-            org.opencontainers.image.title=Miniclaw Agent
-            org.opencontainers.image.description=Isolated multi-platform agent runtime for Miniclaw
+            org.opencontainers.image.title=NibelClaw Agent
+            org.opencontainers.image.description=Isolated multi-platform agent runtime for NibelClaw
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
 

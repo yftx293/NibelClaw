@@ -1,5 +1,5 @@
 {
-  "name": "miniclaw-web",
+  "name": "nibelclaw-web",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -55,12 +55,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yftx293/miniclaw.git",
+    "url": "git+https://github.com/yftx293/NibelClaw.git",
     "directory": "web"
   },
-  "homepage": "https://github.com/yftx293/miniclaw#readme",
+  "homepage": "https://github.com/yftx293/NibelClaw#readme",
   "bugs": {
-    "url": "https://github.com/yftx293/miniclaw/issues"
+    "url": "https://github.com/yftx293/NibelClaw/issues"
   },
   "author": "yftx293"
 }

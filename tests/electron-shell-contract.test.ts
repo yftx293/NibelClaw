@@ -28,7 +28,7 @@ describe('Electron Desktop Shell contract', () => {
   });
 
   it('keeps packaging focused on the desktop shell', () => {
-    expect(builderConfig).toContain('productName: 言灵序列');
+    expect(builderConfig).toContain('productName: NibelClaw');
     expect(builderConfig).toContain('appId: cc.miniclaw.desktop');
     expect(builderConfig).toContain('icon: assets/miniclaw-icon.png');
     expect(builderConfig).toContain('icon: assets/miniclaw.icns');

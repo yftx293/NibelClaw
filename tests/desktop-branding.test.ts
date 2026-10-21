@@ -8,7 +8,7 @@ import {
 
 describe('desktop display branding preserves existing installations', () => {
   test('new display name keeps legacy profile location and explicit overrides', () => {
-    expect(DESKTOP_BRAND.name).toBe('言灵序列');
+    expect(DESKTOP_BRAND.name).toBe('NibelClaw');
     expect(resolveDesktopUserDataPath('D:/isolated-appdata')).toBe(
       path.join('D:/isolated-appdata', 'Miniclaw'),
     );
@@ -22,7 +22,7 @@ describe('desktop display branding preserves existing installations', () => {
     const html = desktopErrorPageHtml(
       'https://example.invalid/?x=<img src=x onerror=alert(1)>&y="test"',
     );
-    expect(html).toContain('言灵序列');
+    expect(html).toContain('NibelClaw');
     expect(html).toContain('服务未连接');
     expect(html).not.toContain('<img src=x');
     expect(html).toContain('&lt;img');

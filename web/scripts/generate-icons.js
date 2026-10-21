@@ -149,7 +149,7 @@ await fs.writeFile(path.join(root, 'web/public/favicon.svg'), glyph);
 await fs.writeFile(path.join(root, 'web/public/icons/loading-logo.svg'), glyph);
 await fs.writeFile(
   path.join(root, 'web/public/icons/logo-text.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><image href="${embedded}" x="0" y="0" width="160" height="160"/><text x="185" y="75" fill="#c4a46a" font-family="serif" font-size="48">言灵序列</text><text x="188" y="115" fill="#9ba8b1" font-family="sans-serif" font-size="22" letter-spacing="3">YANLING PROTOCOL</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><image href="${embedded}" x="0" y="0" width="160" height="160"/><text x="185" y="75" fill="#c4a46a" font-family="serif" font-size="48">NibelClaw</text><text x="188" y="115" fill="#9ba8b1" font-family="sans-serif" font-size="22" letter-spacing="3">NIBELUNG ARCHIVE</text></svg>`,
 );
 
 // PNG-compressed Windows ICO and modern PNG ICNS chunks; no platform binaries needed.

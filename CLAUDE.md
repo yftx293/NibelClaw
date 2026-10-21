@@ -1,4 +1,4 @@
-# Miniclaw — 工程协作指南
+# NibelClaw — 工程协作指南
 
 本文档描述当前代码的工程约束和导航入口，供人类与 AI 协作者共同使用。
 
@@ -19,7 +19,7 @@
 
 ## 2. 产品模型
 
-Miniclaw 是基于 Pi Agent Runtime 的自托管、多用户 Agent 工作台，支持 Web 与飞书、
+NibelClaw 是基于 Pi Agent Runtime 的自托管、多用户 Agent 工作台，支持 Web 与飞书、
 Telegram、QQ、钉钉、微信、Discord、WhatsApp。
 
 当前产品层级：
@@ -103,7 +103,7 @@ Radix UI。路由以 `web/src/App.tsx` 为准：
 - stdout 使用 `OUTPUT_START_MARKER` / `OUTPUT_END_MARKER` 输出结构化结果。
 - 后续消息、工具请求和关闭控制通过独立 IPC 目录传递。
 - `container/agent-runner/prompts/` 中的 Prompt 在启动时加载。
-- Miniclaw MCP 工具由 `container/agent-runner/src/mcp-tools.ts` 注册。
+- NibelClaw MCP 工具由 `container/agent-runner/src/mcp-tools.ts` 注册。
 - `shared/stream-event.ts` 同步到主服务、Web 和 Runner。
 
 不要在文档中维护固定的 MCP 工具数量或 StreamEvent 数量；它们会随能力演进变化，

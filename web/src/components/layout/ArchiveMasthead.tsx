@@ -28,11 +28,11 @@ export function ArchiveMasthead() {
       />
       <span className="archive-masthead-number">{number}</span>
       <div className="archive-masthead-type">
-        <span>YANLING PROTOCOL</span>
+        <span>NIBELCLAW</span>
         <strong>{title}</strong>
         <span>执行档案 / {label}</span>
       </div>
-      <span className="archive-masthead-seal">言</span>
+      <span className="archive-masthead-seal">N</span>
     </div>
   );
 }

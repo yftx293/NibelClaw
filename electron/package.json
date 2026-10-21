@@ -1,10 +1,10 @@
 {
-  "name": "miniclaw-desktop",
+  "name": "nibelclaw-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "言灵序列 / Yanling Protocol desktop shell",
+  "description": "NibelClaw desktop shell",
   "main": "dist/main.cjs",
   "author": "yftx293",
   "license": "MIT",
-  "homepage": "https://github.com/yftx293/miniclaw#readme"
+  "homepage": "https://github.com/yftx293/NibelClaw#readme"
 }

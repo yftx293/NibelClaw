@@ -27,12 +27,12 @@ export function AboutSection() {
         <div className="flex items-center gap-3">
           <Github className="w-4 h-4 text-muted-foreground shrink-0" />
           <a
-            href="https://github.com/yftx293/miniclaw"
+            href="https://github.com/yftx293/NibelClaw"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-primary hover:text-primary/80 inline-flex items-center gap-1"
           >
-            yftx293/miniclaw
+            yftx293/NibelClaw
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>

@@ -1,7 +1,7 @@
 {
-  "name": "言灵序列",
-  "short_name": "言灵序列",
-  "description": "Yanling Protocol · 个人 AI 工作台",
+  "name": "NibelClaw",
+  "short_name": "NibelClaw",
+  "description": "NibelClaw · 个人 AI 工作台",
   "start_url": "./chat",
   "display": "standalone",
   "display_override": ["standalone"],

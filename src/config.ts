@@ -1,4 +1,5 @@
 import path from 'path';
+import { PRODUCT_BRAND } from './product-brand.js';
 import fs from 'fs';
 import crypto from 'crypto';
 import { execFile } from 'node:child_process';
@@ -13,7 +14,7 @@ const envWithLegacyAlias = (
 export const ASSISTANT_NAME = envWithLegacyAlias(
   'MINICLAW_ASSISTANT_NAME',
   'ASSISTANT_NAME',
-  'Miniclaw',
+  PRODUCT_BRAND.name,
 );
 export const POLL_INTERVAL = 2000;
 export const SCHEDULER_POLL_INTERVAL = 60000;

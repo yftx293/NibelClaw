@@ -57,8 +57,8 @@ test('PWA 品牌资源更新，安装身份保持，退休缓存清理不影响�
     await page.request.get('/manifest.webmanifest')
   ).json();
   expect(manifest).toMatchObject({
-    name: '言灵序列',
-    short_name: '言灵序列',
+    name: 'NibelClaw',
+    short_name: 'NibelClaw',
     id: './',
     scope: './',
     start_url: './chat',

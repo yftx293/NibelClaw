@@ -209,11 +209,11 @@ export const ShareCardRenderer = forwardRef<
       >
         <img
           src="/icons/icon-192.png?v=yanling-20261020"
-          alt="Miniclaw"
+          alt="NibelClaw"
           style={{ width: 16, height: 16, borderRadius: 3 }}
         />
         <span style={{ fontSize: 12, color: '#94a3b8' }}>
-          Miniclaw · github.com/yftx293/miniclaw
+          NibelClaw · github.com/yftx293/NibelClaw
         </span>
       </div>
     </div>

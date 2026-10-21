@@ -1,0 +1,29 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "cwd": "D:\\miniclaw",
+  "mocked": false,
+  "checks": [
+    "Existing authentication, product name and working model configuration preserved",
+    "Actual model response stored and visible after identity update",
+    "Desktop and mobile layout; login, sidebar, About repository link and PWA identity"
+  ],
+  "errors": [],
+  "screenshots": [
+    "workbench-1440.png",
+    "workbench-390.png",
+    "appearance-1440.png",
+    "skills-1440.png",
+    "about-1440.png",
+    "login-1440.png",
+    "login-390.png"
+  ],
+  "realModelRequested": true,
+  "realModel": {
+    "model": "kimi-k2.6",
+    "reply": "NibelClaw 本地运行正常。",
+    "replyId": "e426b7d4-b388-421f-a491-222cda6bdc8d",
+    "elapsedMs": 13726,
+    "finalizationReason": "completed"
+  },
+  "checkedAt": "2026-10-21T06:34:19.706Z"
+}

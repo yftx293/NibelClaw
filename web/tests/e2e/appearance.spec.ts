@@ -106,7 +106,7 @@ test('新设备默认深色，显式浅色、字体和动效能跨刷新保存',
   await mockApp(page);
   await page.goto(preferences);
   await expect(
-    page.getByRole('img', { name: '言灵序列', exact: true }),
+    page.getByRole('img', { name: 'NibelClaw', exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole('button', { name: '深色', exact: true }),

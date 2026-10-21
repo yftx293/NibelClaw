@@ -125,7 +125,7 @@ import {
 /**
  * 宿主机的 ~/.claude.json 路径。
  * 所有工作区共享此文件，确保 deviceId (userID) 一致。
- * 即使 Miniclaw 项目删除重建，此文件始终存在于宿主机上。
+ * 即使 NibelClaw 项目删除重建，此文件始终存在于宿主机上。
  */
 function getHostClaudeJsonPath(): string {
   return path.join(os.homedir(), '.claude.json');
@@ -382,7 +382,7 @@ export interface ContainerInput {
     id: string;
     name: string;
     version: number;
-    /** Host-authoritative marker for the built-in Miniclaw AgentProfile. */
+    /** Host-authoritative marker for the built-in NibelClaw AgentProfile. */
     isDefault: boolean;
     identityHash: string;
     identityPrompt: string;
@@ -392,13 +392,13 @@ export interface ContainerInput {
     runtimePolicy?: AgentProfileRuntimePolicy;
   };
   /**
-   * True only for an interactive turn in the built-in Miniclaw Home
+   * True only for an interactive turn in the built-in NibelClaw Home
    * Workspace before the owner-preferred-address memory has been established.
    */
   miniclawBootstrapPending?: boolean;
   /**
    * Host-authoritative initial Owner Profile projection. Present only for an
-   * actual-owner interactive turn of built-in Miniclaw in Home. The runner
+   * actual-owner interactive turn of built-in NibelClaw in Home. The runner
    * refreshes it over dedicated IPC before every cold/warm model turn.
    */
   miniclawOwnerProfile?: {
@@ -416,7 +416,7 @@ export interface ContainerInput {
   /** Structural capability only; exact owner authorization is re-evaluated by
    * the host for every dedicated IPC request, including warm turns. */
   miniclawOwnerProfileEnabled?: boolean;
-  /** Host-derived capability flag for main-Miniclaw interactive sessions. */
+  /** Host-derived capability flag for main-NibelClaw interactive sessions. */
   agentBuilderEnabled?: boolean;
   agentId?: string;
   agentName?: string;
@@ -1198,7 +1198,7 @@ export function buildVolumeMounts(
     settingsFile,
     resolveRuntimeMcpServers(group, agentProfile),
     {
-      // The session settings file is Miniclaw-owned. Always replace this map
+      // The session settings file is NibelClaw-owned. Always replace this map
       // with the resolved layers so removed/unselected managed MCP cannot
       // survive from a previous Agent run.
       replaceMcpServers: true,
@@ -1264,7 +1264,7 @@ export function buildVolumeMounts(
 
   // Per-user native feishu-cli state (profiles, token.json, config.yaml).
   // Without this mount, every container restart loses the user's feishu OAuth
-  // authorization, forcing re-auth every IDLE_TIMEOUT (#477). Miniclaw never
+  // authorization, forcing re-auth every IDLE_TIMEOUT (#477). NibelClaw never
   // creates or switches profiles here: the CLI keeps ownership of its native
   // config, while a bound Bot's App credentials are overlaid via env below.
   if (ownerId) {
@@ -1623,7 +1623,7 @@ export function detectContainerHostIdentity(
     | null = probeContainerSecurityOptions,
 ): ContainerHostIdentity {
   // Probe every launch. Docker context/daemon security options can change
-  // while Miniclaw is running; reusing an earlier direct result could bypass
+  // while NibelClaw is running; reusing an earlier direct result could bypass
   // rootless/userns fail-closed handling, while caching unknown blocks recovery.
   const securityOptions = readSecurityOptions();
   return resolveContainerHostIdentity({
@@ -2499,7 +2499,7 @@ export async function runHostAgent(
   // environment even when this run intentionally resolves to an empty set.
   delete hostEnv['MINICLAW_USER_MCP_SERVERS_JSON'];
   // Provider selection is authoritative. Do not let API settings inherited
-  // from the Miniclaw parent process leak into a host-mode child after the
+  // from the NibelClaw parent process leak into a host-mode child after the
   // user switches providers (especially third-party -> official OAuth).
   clearInheritedClaudeProviderEnv(hostEnv);
 

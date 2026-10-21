@@ -1,5 +1,5 @@
 {
-  "name": "miniclaw",
+  "name": "nibelclaw",
   "version": "1.0.0",
   "description": "Self-hosted AI Agent workspace powered by the Pi Agent Runtime.",
   "type": "module",
@@ -79,11 +79,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yftx293/miniclaw.git"
+    "url": "git+https://github.com/yftx293/NibelClaw.git"
   },
-  "homepage": "https://github.com/yftx293/miniclaw#readme",
+  "homepage": "https://github.com/yftx293/NibelClaw#readme",
   "bugs": {
-    "url": "https://github.com/yftx293/miniclaw/issues"
+    "url": "https://github.com/yftx293/NibelClaw/issues"
   },
   "author": "yftx293",
   "keywords": [

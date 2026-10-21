@@ -390,7 +390,7 @@ export function BugReportDialog({ open, onClose }: BugReportDialogProps) {
               </span>{' '}
               的身份提交 Issue 到
             </p>
-            <p className="text-sm text-muted-foreground">yftx293/miniclaw</p>
+            <p className="text-sm text-muted-foreground">yftx293/NibelClaw</p>
           </div>
         )}
 

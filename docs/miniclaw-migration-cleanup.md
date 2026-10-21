@@ -1,5 +1,7 @@
 # Miniclaw 品牌清理记录
 
+> 历史清理记录。2026-10-21 最终品牌与仓库已改为 NibelClaw；当前参见 [第八阶段交付](design/yanling-protocol/delivery/README.md)。
+
 本文记录 Miniclaw 的项目身份清理范围。项目维护者统一使用 `yftx293`，公开仓库统一使用 `https://github.com/yftx293/miniclaw`。
 
 ## 清理规则

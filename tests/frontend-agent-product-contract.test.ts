@@ -53,9 +53,9 @@ describe('Agent-first frontend product contracts', () => {
     });
   });
 
-  it('shows the legacy built-in Agent name as Miniclaw', () => {
-    expect(getAgentProfileDisplayName('Default Agent')).toBe('Miniclaw');
-    expect(getAgentProfileDisplayName(undefined)).toBe('Miniclaw');
+  it('shows the legacy built-in Agent name as NibelClaw', () => {
+    expect(getAgentProfileDisplayName('Default Agent')).toBe('NibelClaw');
+    expect(getAgentProfileDisplayName(undefined)).toBe('NibelClaw');
     expect(getAgentProfileDisplayName('代码审查员')).toBe('代码审查员');
   });
 
@@ -135,21 +135,21 @@ describe('Agent-first frontend product contracts', () => {
     ]);
   });
 
-  it('keeps the default Miniclaw Agent first and retains its internal home context', () => {
-    const home = workspace('web:main', 'agent-miniclaw', 'Miniclaw');
+  it('keeps the default NibelClaw Agent first and retains its internal home context', () => {
+    const home = workspace('web:main', 'agent-miniclaw', 'NibelClaw');
     home.is_my_home = true;
 
     const sections = groupWorkspacesByAgent(
       [
         workspace('web:review', 'agent-reviewer', '代码审查员'),
-        workspace('web:project', 'agent-miniclaw', 'Miniclaw'),
+        workspace('web:project', 'agent-miniclaw', 'NibelClaw'),
         home,
       ],
       'agent-miniclaw',
     );
 
     expect(sections.map((section) => section.name)).toEqual([
-      'Miniclaw',
+      'NibelClaw',
       '代码审查员',
     ]);
     expect(sections[0]).toMatchObject({
@@ -159,10 +159,10 @@ describe('Agent-first frontend product contracts', () => {
   });
 
   it('keeps the home context separate from additional Agent workspaces for navigation', () => {
-    const home = workspace('web:main', 'agent-miniclaw', 'Miniclaw');
+    const home = workspace('web:main', 'agent-miniclaw', 'NibelClaw');
     home.is_my_home = true;
     const [section] = groupWorkspacesByAgent(
-      [workspace('web:project', 'agent-miniclaw', 'Miniclaw'), home],
+      [workspace('web:project', 'agent-miniclaw', 'NibelClaw'), home],
       'agent-miniclaw',
     );
 
@@ -173,10 +173,10 @@ describe('Agent-first frontend product contracts', () => {
   });
 
   it('presents the home context as the named main workspace of the primary Agent', () => {
-    const home = workspace('web:main', 'agent-miniclaw', 'Miniclaw');
+    const home = workspace('web:main', 'agent-miniclaw', 'NibelClaw');
     home.is_my_home = true;
     const [section] = groupWorkspacesByAgent(
-      [workspace('web:project', 'agent-miniclaw', 'Miniclaw'), home],
+      [workspace('web:project', 'agent-miniclaw', 'NibelClaw'), home],
       'agent-miniclaw',
     );
 
@@ -186,28 +186,28 @@ describe('Agent-first frontend product contracts', () => {
         name,
       })),
     ).toEqual([
-      { jid: 'web:main', name: 'Miniclaw' },
+      { jid: 'web:main', name: 'NibelClaw' },
       { jid: 'web:project', name: 'web:project' },
     ]);
   });
 
-  it('separates Miniclaw as the primary Agent from custom Agents', () => {
+  it('separates NibelClaw as the primary Agent from custom Agents', () => {
     const sections = groupWorkspacesByAgent(
       [
-        workspace('web:main', 'agent-miniclaw', 'Miniclaw'),
+        workspace('web:main', 'agent-miniclaw', 'NibelClaw'),
         workspace('web:review', 'agent-reviewer', '代码审查员'),
       ],
       'agent-miniclaw',
     );
 
     const partitioned = partitionAgentWorkspaceSections(sections);
-    expect(partitioned.primary?.name).toBe('Miniclaw');
+    expect(partitioned.primary?.name).toBe('NibelClaw');
     expect(partitioned.custom.map((section) => section.name)).toEqual([
       '代码审查员',
     ]);
   });
 
-  it('keeps the primary Miniclaw Agent fixed open while custom Agents remain collapsible', () => {
+  it('keeps the primary NibelClaw Agent fixed open while custom Agents remain collapsible', () => {
     expect(isAgentSectionCollapsible({ isDefault: true })).toBe(false);
     expect(isAgentSectionCollapsible({ isDefault: false })).toBe(true);
   });
