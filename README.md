@@ -1,336 +1,153 @@
-# NibelClaw
+<p align="center">
+  <img src="web/public/icons/logo-1024.png" width="76" alt="NibelClaw 金色龙纹标志" />
+</p>
+
+<h1 align="center">NibelClaw</h1>
 
 <p align="center">
-  <img src="web/public/icons/logo-1024.png" alt="NibelClaw logo" width="96" />
+  <strong>让智能体走进你的项目。</strong><br />
+  自托管 AI 工作台，把对话、文件、记忆与工具留在同一个工作现场。
 </p>
 
 <p align="center">
-  <strong>自托管、Pi Agent 驱动的多渠道智能体工作台</strong><br />
-  把 Agent、工作区、记忆、工具、渠道与自动化任务组织在同一个可控的运行环境中。
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/node-24-1F6F50?style=flat-square" alt="CI 使用 Node.js 24" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C4A46A?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/earendil-works/pi"><img src="https://img.shields.io/badge/runtime-Pi-943F45?style=flat-square" alt="Pi Agent Runtime" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/yftx293/NibelClaw">GitHub</a> ·
+  <a href="#快速开始">开始使用</a> ·
+  <a href="#在这里完成工作">界面预览</a> ·
+  <a href="docs/usage.md">使用指南</a> ·
   <a href="docs/API.md">API</a> ·
-  <a href="docs/ACL-MATRIX.md">权限模型</a> ·
-  <a href="SECURITY.md">安全策略</a>
-</p>
-
-> 一句话：聊天界面让你向 Agent 提问；NibelClaw 让 Agent 拥有长期运行的工作区、可审计的能力边界，以及能够被 Web、桌面端和消息渠道共同使用的运行时。
-
-## 产品定位
-
-NibelClaw 采用智能体优先工作模型，是一个面向个人与团队的自托管 AI Agent 工作台，把以下对象放在同一个产品模型中：
-
-- Agent 身份、模型策略与能力配置。
-- Workspace 文件、执行环境、权限和渠道绑定。
-- 持久化 Session、流式输出、取消、恢复和后台运行。
-- Workspace 级 Memory、Skills、MCP、Plugins 与 Subagents。
-- Web、Electron Desktop、飞书、Telegram、QQ、钉钉、微信、Discord、WhatsApp 等入口。
-- Cron、间隔和一次性任务，以及任务运行历史、通知与恢复。
-
-NibelClaw 采用本地优先和显式集成的思路：数据库、工作区元数据、会话状态和配置由自己的服务管理；模型、消息渠道、Docker 与外部工具都作为可配置边界接入。
-
-## 界面与体验
-
-工作台围绕 `Agent → Workspace → Runtime Session` 组织信息。左侧导航提供工作台、智能体、能力库、任务、用量、账单和设置入口；进入工作台后，可以在同一个界面中切换 Agent、Workspace 和对话上下文。
-
-界面以雨夜、黄金瞳、城堡与执行档案为视觉线索，将动漫叙事融入登录场景和业务页面；工作台保留适合长期使用的对话与文件布局。
-
-以下均为更名后在正式本地服务上采集的真实运行截图：
-
-<p align="center">
-  <img src="docs/design/yanling-protocol/delivery/screenshots/login-1440.png" alt="NibelClaw 登录页：雨夜、黄金瞳与城堡场景" width="900" />
+  <a href="https://github.com/yftx293/NibelClaw/issues">反馈问题</a> ·
+  <a href="https://github.com/yftx293/NibelClaw/actions/workflows/ci.yml">CI</a>
 </p>
 
 <p align="center">
-  <em>登录：雨夜人物与执行档案构图，进入 NibelClaw 工作台。</em>
+  <img src="docs/showcase/screenshots/workspace.png" width="1100" alt="NibelClaw 雨夜工作台：项目工作区、任务起点与消息输入" />
 </p>
 
-<p align="center">
-  <img src="docs/design/yanling-protocol/delivery/screenshots/workbench-1440.png" alt="NibelClaw 智能体工作台与真实模型回复" width="900" />
-</p>
+<p align="center"><sub>雨夜、黄金瞳与执行档案 · 浏览器与桌面共用同一个工作台</sub></p>
+
+## 从一次对话，到一个持续工作的空间
+
+NibelClaw 采用智能体优先工作模型：把智能体放进项目目录，先理解文件，再制定计划、执行工具、保留结果。下次回来，对话与工作区仍然在一起。
+
+| 你想做的事             | NibelClaw 提供的入口                                           |
+| ---------------------- | -------------------------------------------------------------- |
+| 让 AI 理解正在做的项目 | 为智能体创建工作区，选择宿主机目录，读取文件并在对话中推进任务 |
+| 为不同任务配置不同助手 | 智能体身份、模型与推理设置，以及独立的能力策略                 |
+| 把工具接到工作流中     | Skills、MCP、Plugins 与 Subagents，通过 Pi Agent Runtime 执行  |
+| 让上下文延续下去       | 持久化 Session、工作区记忆、流式输出、取消与恢复               |
+| 把任务交给后台         | Cron、间隔与一次性任务，查看运行历史与结果投递                 |
+| 从习惯的入口使用       | 浏览器、Electron 桌面窗口，以及可配置的消息渠道                |
+
+支持 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 接口接入；具体模型、工具调用能力与可用额度取决于你的服务商。模型接入不限定为 Claude，当前执行引擎为 **Pi Agent Runtime**。
+
+## 在这里完成工作
+
+**一个工作区，一段连续的任务。** 文件、工具活动和模型回复处在同一条任务上下文中；左侧切换项目，右侧查看工作区信息。
 
 <p align="center">
-  <em>工作台：管理 Agent、Workspace、Session 与对话；画面保留历史消息，最新回复为「NibelClaw 本地运行正常。」。</em>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/screenshots/workbench-dark.png" />
+    <img src="docs/showcase/screenshots/workbench-light.png" width="1100" alt="NibelClaw 真实完成的文档任务：读取 README 后整理本地使用流程" />
+  </picture>
 </p>
 
-<p align="center">
-  <img src="docs/design/yanling-protocol/delivery/screenshots/skills-1440.png" alt="NibelClaw 能力库实际运行" width="49%" />
-  <img src="docs/design/yanling-protocol/delivery/screenshots/appearance-1440.png" alt="NibelClaw 外观设置实际运行" width="49%" />
-</p>
+<p align="center"><sub>读取工作区文件 → 调用模型 → 保存回复 · 随 GitHub 外观切换深浅主题</sub></p>
+
+**雨夜、黄金瞳与执行档案。** 龙族主题的场景、字体和动效贯穿登录与业务界面，提供深浅外观、减少动态和关闭动效选项。
 
 <p align="center">
-  <em>能力库与外观设置：管理 Skills、MCP、Plugins，并配置站点品牌。</em>
+  <img src="docs/showcase/screenshots/login.png" width="1100" alt="NibelClaw 登录页的雨夜人物与城堡场景" />
 </p>
 
 <details>
-<summary>查看移动端登录界面</summary>
+<summary><strong>更多界面：外观、动效与移动端</strong></summary>
+
+<p>按使用习惯选择主题、字体与动态强度，手机视口也可继续同一段工作区对话。</p>
 
 <p align="center">
-  <img src="docs/design/yanling-protocol/delivery/screenshots/login-390.png" alt="NibelClaw 在 390 像素视口下的登录界面" width="300" />
+  <img src="docs/showcase/screenshots/preferences.png" width="1100" alt="NibelClaw 外观设置：深浅主题、字体和动态强度" />
+</p>
+
+<p align="center">
+  <img src="docs/showcase/screenshots/mobile.png" width="300" alt="NibelClaw 在手机视口中的成功任务对话" />
 </p>
 
 </details>
 
-[运行图册](docs/design/yanling-protocol/runtime/index.html)分别标记真实运行、隔离状态示例、生成概念和先前版本；[验收记录](docs/design/yanling-protocol/runtime/verification.md)说明检查结果与未验证范围。本地 Moonshot 真实对话已验证；外部渠道、Docker 和安装包升级保持各自的验证边界。最终更名和运行证据见[第八阶段交付](docs/design/yanling-protocol/delivery/README.md)。
-
-NibelClaw 图标已接入 Web/PWA 与 Electron 资源配置：
-
-<p align="center">
-  <img src="web/public/icons/logo-1024.png" alt="NibelClaw application icon" width="160" />
-</p>
-
-## 核心功能
-
-### Agent 与 Workspace
-
-- 用 Agent Profile 保存身份、模型、思考级别、Skills、MCP 与执行策略。
-- 每个 Workspace 拥有独立的文件、Session、Memory、渠道绑定和执行边界。
-- Home Workspace 与自定义 Agent 分层管理，支持创建、重命名、重建、清空和删除。
-- 支持 Host 与 Docker 两种执行方式；需要隔离的任务可以在 Agent Runner 容器中运行。
-
-### Pi Agent Runtime
-
-- 基于 Pi Agent Runtime 提供 prompt、流式输出、工具调用、Session 持久化与恢复。
-- 支持 abort、follow-up、原生 compaction 和持久化 JSONL Session。
-- 复用 NibelClaw 已有的 MCP capability handler，并映射为稳定的 `mcp__miniclaw__*` 工具。
-- Subagents 通过 Pi extension 与显式的 spawn/stop 生命周期桥接。
-- Runtime 不会静默假装拥有缺失能力；尚未接入 Pi 的 Web Search/Web Fetch 能力会保持明确不可用。
-
-### Memory 与上下文
-
-- Memory 按 Workspace 隔离，不在不同工作区之间隐式共享。
-- 支持事实、偏好、决策和经验等知识类型，以及搜索、编辑、忘记和版本历史。
-- 写入使用 revision 与 compare-and-set，避免并发编辑覆盖彼此的修改。
-- 每条 Memory 可记录来源 Session、来源类型、观察时间和变更历史，便于回溯 provenance。
-- Runtime 只注入当前 Workspace 允许使用的记忆，不把平台身份约束当作普通用户记忆。
-
-### Skills、MCP 与 Plugins
-
-- 内置、宿主机、项目、用户、Workspace 和 Plugin 层级的 Skills 统一解析。
-- 能力库集中展示 Skills、MCP 与 Plugins 的可用状态、依赖和能力预览。
-- Plugin Catalog 支持扫描、导入、版本快照和用户启用配置。
-- Agent 运行前会计算有效能力 Manifest，并把 Skills、MCP、Memory、Workspace 与渠道上下文按策略注入。
-- 路径穿越、符号链接逃逸、越权 Workspace 与未授权 capability 会在边界层拒绝。
-
-### 渠道与自动化
-
-- 支持将消息渠道绑定到指定 Workspace 或 Session，并按用户、群聊、话题和 owner 规则进行 ACL 判断。
-- 支持飞书、Telegram、QQ、钉钉、微信、Discord、WhatsApp 等消息入口。
-- Scheduler 支持 Cron、固定间隔和一次性任务，提供立即运行、暂停、取消、运行历史和结果投递。
-- 后台任务、Subagent 和渠道回复都沿用同一套 Workspace、Session、owner 与权限上下文。
-
-### Electron Desktop
-
-- Electron 只是 Desktop Shell，复用现有 Web Client，不在 Renderer 中承载数据库、文件系统、凭证、Docker 或 shell/process 权限。
-- Main Process 负责窗口生命周期、外部链接、菜单和受限 IPC；Preload 只暴露白名单 API。
-- 默认提供 macOS arm64 打包配置，并保留 Windows、Linux 目标配置。
-- 同一套 Renderer 可以连接本地 Backend，也可以通过 `MINICLAW_SERVER_URL` 连接远程 NibelClaw 服务。
-
-## 工作原理
-
-```text
-Web Client / Electron Desktop / Message Channels
-                         │ HTTP + WebSocket / Channel Adapters
-                         ▼
-                NibelClaw Backend
-        Auth · API · Queue · Scheduler · ACL
-                         │
-        ┌────────────────┼─────────────────┐
-        ▼                ▼                 ▼
-   Workspace         Capability         Channel
-   Session           Registry            Binding
-   Memory            Skills/MCP          Delivery
-                         │
-                         ▼
-                 Pi Agent Runner
-                   Host / Docker
-                         │
-                         ▼
-                Pi Agent Runtime
-          Tools · Extensions · Subagents
-```
-
-核心边界保持清晰：Backend 负责认证、持久化、队列、调度、渠道和授权；Pi Runner 负责 Agent 执行；Workspace 决定文件与运行边界；Electron Renderer 只负责界面和受限的桌面桥接。
+截图来自实际应用；任务内容为公开项目文档演示，模型回复经过真实调用。截图范围与采集方式见[展示素材说明](docs/showcase/README.md)。
 
 ## 快速开始
 
-### 环境要求
+准备 Node.js、npm 和一个可用的模型 API。建议使用 CI 验证的 **Node.js 24**。宿主机模式无需 Docker；容器模式另需 Docker。下面的 npm 启动流程不要求 GNU Make。
 
-- Node.js 20 或更高版本
-- npm
-- GNU Make
-- 如果使用容器执行模式，需要 Docker
-
-### 启动 Backend 与 Web Client
-
-```bash
+```sh
 git clone https://github.com/yftx293/NibelClaw.git
 cd NibelClaw
 
-npm install
-npm --prefix web install
-npm --prefix container/agent-runner install
+npm ci
+npm --prefix web ci
+npm --prefix container/agent-runner ci
 
-# 首次安装或依赖更新后构建 Backend、Web 与 Agent Runner
 npm run build:all
-
-# 启动生产式本地服务
 npm start
 ```
 
-默认地址：<http://127.0.0.1:3000>
+打开 **[http://127.0.0.1:3000](http://127.0.0.1:3000)**，完成管理员初始化，在“设置 → 模型配置”中添加服务。模型与消息渠道可以稍后配置；调用 AI 前需完成模型配置。
 
-开发模式可以直接启动 Backend 和 Vite Web Client：
+下一次使用，进入项目目录执行 `npm start` 即可。后台运行期间，也可以在另一个终端打开桌面窗口：
 
-```bash
-npm run dev:all
-```
-
-首次进入时完成管理员初始化和 Provider 配置即可。Provider/渠道接入步骤现在可以选择“稍后设置”，跳过后仍可进入工作台，之后在设置中补齐模型和渠道配置。
-
-Agent 容器镜像默认使用 `ghcr.io/yftx293/miniclaw-agent:latest`，可以通过 `MINICLAW_CONTAINER_IMAGE` 或 `CONTAINER_IMAGE` 覆盖。
-
-镜像由本仓库的 GitHub Actions 构建并发布到 GitHub Container Registry，使用内置的
-`GITHUB_TOKEN`，无需 Docker Hub 凭据。首次发布后，在 GitHub Packages 中将
-`miniclaw-agent` 的可见性设为 Public，才能直接匿名拉取；私有镜像需要先执行
-`docker login ghcr.io`。首次镜像构建完成前，可以使用 Host 执行模式。
-
-### 启动 Electron Desktop
-
-先启动 Backend 与 Vite：
-
-```bash
-npm run dev:all
-```
-
-再在另一个终端启动桌面端：
-
-```bash
-MINICLAW_RENDERER_URL=http://127.0.0.1:5173 npm run desktop:dev
-```
-
-如果直接使用 Backend 提供的构建后页面，可以省略 `MINICLAW_RENDERER_URL`：
-
-```bash
+```sh
 npm run desktop:dev
 ```
 
-连接远程 Backend 时：
+**桌面端当前采用 Electron Shell + 独立 Backend。** 已有打包命令和 Windows / macOS / Linux 目标配置；尚未交付内置后台、安装后双击即用的完整桌面安装包。桌面窗口关闭与后台停止是两件事。
 
-```bash
-MINICLAW_SERVER_URL=https://your-miniclaw.example.com npm run desktop:dev
+日常启动、连接本机项目、远程桌面连接与打包边界见[使用指南](docs/usage.md)。
+
+## 工作在哪里发生
+
+```mermaid
+flowchart LR
+    Entry[Web / Electron / 消息渠道] --> Backend[Backend · 认证与调度]
+    Backend --> Workspace[工作区 · Session · Memory]
+    Workspace --> Runner[Pi Agent Runner]
+    Runner --> Host[宿主机文件与工具]
+    Runner --> Docker[Docker 执行环境]
+    Runner --> Model[你配置的模型服务]
 ```
 
-打包命令：
+- **宿主机**：智能体在运行 Backend 的电脑上执行，使用该进程的系统权限。选择的工作目录是起点，不是文件系统沙箱。
+- **Docker**：隔离 Agent 的执行环境；后台仍负责身份、工作区权限和渠道授权。
+- **数据**：账号、历史、配置和会话等主要位于项目 `data/`；自定义目录中的文件保留在原位置。
+- **桌面**：Renderer 负责界面，通过受限 Preload 桥接桌面功能；Backend 负责数据和执行。
 
-```bash
-# 生成未安装目录，适合本地冒烟验证
-npm run desktop:package:dir
+内部环境变量、MCP 工具前缀及桌面 App ID 保留 `miniclaw` 兼容标识，避免破坏既有数据与部署。详见[权限模型](docs/ACL-MATRIX.md)与[架构说明](docs/architecture.md)。
 
-# 生成当前平台的安装包
-npm run desktop:package
-```
+## 当前状态
 
-打包配置位于 [`electron/electron-builder.yml`](electron/electron-builder.yml)，图标资源位于 [`electron/assets`](electron/assets)。正式发布前请为目标平台配置签名与公证。
+Web 工作台、Pi 执行路径、智能体与工作区管理、记忆、能力管理、任务调度、多用户权限和 Electron Shell 已在仓库实现。
 
-## 常用命令
+真实模型对话与文件读取已验证；消息渠道、Docker、远程部署需要各自的环境和凭据，不能由界面截图推定全部可用。桌面安装升级、实体移动设备与冷启动离线尚未完成验收。Web Search / Web Fetch 的专门运行时适配仍在计划中。
 
-| 命令                          | 说明                                                 |
-| ----------------------------- | ---------------------------------------------------- |
-| `npm run dev:all`             | 启动 Backend 与 Vite Web Client                      |
-| `npm run build:all`           | 构建 Backend、Web Client 与 Agent Runner             |
-| `npm run typecheck`           | 检查 Backend TypeScript                              |
-| `make typecheck`              | 执行 Backend、Web、Agent Runner 的完整类型与文档检查 |
-| `npm test -- --run`           | 运行 Vitest 测试                                     |
-| `npm run desktop:typecheck`   | 检查 Electron Main/Preload 类型                      |
-| `npm run desktop:build`       | 构建 Electron Main/Preload bundle                    |
-| `npm run desktop:package:dir` | 构建并生成目录形式的桌面应用                         |
-| `npm run desktop:package`     | 构建并打包桌面应用                                   |
-| `make backup`                 | 创建运行时数据备份                                   |
-| `make restore FILE=...`       | 恢复指定备份                                         |
-| `make status`                 | 查看 Backend、日志和 Docker 状态                     |
-| `make stop`                   | 停止当前端口上的 NibelClaw 服务                      |
+后续重点：完整桌面分发、模型限流与失败恢复、渠道接入体验，以及更清晰的运行轨迹。
 
-## 配置入口
+## 文档与贡献
 
-| 环境变量                   | 用途                                                | 默认值                                  |
-| -------------------------- | --------------------------------------------------- | --------------------------------------- |
-| `MINICLAW_SERVER_URL`      | Electron 要连接的 Backend 地址                      | `http://127.0.0.1:3000`                 |
-| `MINICLAW_RENDERER_URL`    | Electron 要加载的 Renderer 地址，适合本地 Vite 开发 | 与 Server URL 相同                      |
-| `MINICLAW_CONTAINER_IMAGE` | Agent Runner 使用的容器镜像                         | `ghcr.io/yftx293/miniclaw-agent:latest` |
-| `CONTAINER_IMAGE`          | 容器镜像的兼容覆盖项                                | 同上                                    |
-| `WEB_PORT`                 | Makefile 启动 Backend 使用的端口                    | `3000`                                  |
+| 文档                             | 内容                                           |
+| -------------------------------- | ---------------------------------------------- |
+| [使用指南](docs/usage.md)        | 启动、工作区、模型配置、桌面端、数据与常见问题 |
+| [架构说明](docs/architecture.md) | Runtime、记忆、能力、渠道与桌面边界            |
+| [API](docs/API.md)               | HTTP 接口、认证与资源模型                      |
+| [权限模型](docs/ACL-MATRIX.md)   | 用户、工作区、渠道与宿主机授权                 |
+| [安全策略](SECURITY.md)          | 漏洞报告与安全边界                             |
 
-不要把 API Key、Session Cookie 或其他凭证写入命令行历史、截图或提交到仓库。远程部署时使用 HTTPS/WSS，并为反向代理、Cookie 和访问控制配置独立的安全边界。
+欢迎通过 Issue 反馈问题或提交 Pull Request。开发与验证命令见[贡献说明](docs/usage.md#开发与验证)；排障时请提供复现步骤和脱敏日志，不要提交密钥或登录凭据。
 
-## 执行与安全边界
+## License 与素材
 
-- Backend 由 Node.js 运行，负责认证、API、WebSocket、队列、调度、渠道连接、Provider、用量和 SQLite 持久化。
-- Docker 只隔离 Agent 执行环境，不承载 Desktop UI，也不替代 Backend 的授权层。
-- Electron BrowserWindow 使用 `contextIsolation`、关闭 `nodeIntegration` 和 sandbox。
-- Renderer 不直接读取文件、数据库或凭据；需要本机能力时只通过受限 Preload IPC 调用。
-- 外部链接由 Main Process 校验协议后打开；Renderer 导航限制在允许的 Backend/Renderer origin 内。
-- Workspace ACL、owner、用户角色、系统权限和 Host 执行策略在服务端共同判定，不能因为拥有某一层权限就自动越过其他边界。
-- Memory、Skills、MCP、Plugins 和 Scheduler 任务都继承用户、Agent、Workspace 与 Session 上下文。
-
-更多权限约束见 [`docs/ACL-MATRIX.md`](docs/ACL-MATRIX.md)，安全问题请参考 [`SECURITY.md`](SECURITY.md)。
-
-## 项目状态
-
-NibelClaw 当前处于持续开发阶段。仓库已经包含：
-
-- Pi Agent Runtime 生产执行路径与 runtime-neutral contract。
-- Web Client 与 Electron Desktop Shell。
-- Agent Profile、Workspace、Session、Memory、Skills、MCP、Plugins 和 Subagents。
-- 多用户认证、ACL、owner 生命周期、调度任务、用量和渠道接入。
-- Host/Docker 双执行边界，以及 macOS arm64 的 Electron 打包配置。
-
-真实模型调用、Docker 执行、渠道连接和远程部署仍然依赖本地凭证、服务配置与运行环境；没有外部 Provider 时，可以先启动 UI、完成本地初始化，并在设置中稍后补齐配置。
-
-## 路线图
-
-### 近期
-
-- 补充 Pi Runtime 的 Web Search/Web Fetch 等能力适配。
-- 完善渠道 onboarding、运行监控和失败恢复提示。
-- 增加更多 Electron 打包、签名和发布验证路径。
-- 持续收敛 Workspace、Memory、Skills 与 Scheduler 的产品文档。
-
-### 长期
-
-- 更完整的跨平台桌面构建。
-- 更丰富的 Agent/Plugin/Provider 扩展模型。
-- 可视化的运行轨迹、证据链与成本分析。
-- 面向贡献者的能力注册、Skill 开发和渠道适配指南。
-
-## 文档
-
-- [`docs/API.md`](docs/API.md) — HTTP API、认证和主要资源接口
-- [`docs/ACL-MATRIX.md`](docs/ACL-MATRIX.md) — 用户、Workspace、Channel、Host 与任务权限矩阵
-- [`docs/workspace-memory-v2.md`](docs/workspace-memory-v2.md) — Workspace Memory 的数据模型、版本与交互边界
-- [`docs/runtime-migration.md`](docs/runtime-migration.md) — 从旧运行时到 Pi Agent Runtime 的迁移记录
-- [`docs/PROMPT-SKILL-RUNTIME-TEST-PLAN.md`](docs/PROMPT-SKILL-RUNTIME-TEST-PLAN.md) — Prompt、Skill、Runtime 与 Agent Builder 验证计划
-- [`docs/miniclaw-migration-cleanup.md`](docs/miniclaw-migration-cleanup.md) — 品牌和运行时命名迁移记录
-- [`SECURITY.md`](SECURITY.md) — 安全问题报告与处理策略
-
-## 参与贡献
-
-欢迎提交 Issue 与 Pull Request。提交前建议运行：
-
-```bash
-make typecheck
-npm test -- --run
-npm run build:all
-npm run desktop:typecheck
-npm run desktop:build
-```
-
-如果改动了 UI、桌面窗口或交互流程，请附上截图或简短的视觉 QA 说明。新增桌面能力优先放在 Main/Preload，并保持 Renderer 不接触 SQLite、filesystem、credentials、Docker 和 shell/process。
-
-## License
-
-NibelClaw 使用 MIT License，详见 [`LICENSE`](LICENSE)。
-
-NibelClaw 前端主题的图标、场景与人物素材来源及运行验收见[集成记录](docs/design/yanling-protocol/integration/README.md)。角色主题美术的公开分发权利尚未核验，软件 MIT License 不替代第三方美术授权。
+代码采用 [MIT License](LICENSE)，保留原有贡献者署名。前端场景、人物与图标的来源见[素材记录](docs/design/yanling-protocol/integration/README.md)；角色主题美术的公开分发权利尚未核验，软件许可不替代美术授权。

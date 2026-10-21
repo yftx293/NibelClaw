@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-10-21T11:52:59.417Z",
+  "origin": "http://127.0.0.1:3000",
+  "source": "Actual local Backend and Web client; no mocked HTTP responses or substituted DOM",
+  "workspace": "flow-mvi1gpek-vm9u",
+  "screenshots": [
+    {
+      "name": "workspace.png",
+      "route": "/chat/flow-mvi1gpek-vm9u",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "capturedBeforeTask": true
+    },
+    {
+      "name": "workbench-dark.png",
+      "route": "/chat/flow-mvi1gpek-vm9u",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "workbench-light.png",
+      "route": "/chat/flow-mvi1gpek-vm9u",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "preferences.png",
+      "route": "/settings",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      }
+    },
+    {
+      "name": "mobile.png",
+      "route": "/chat/flow-mvi1gpek-vm9u",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      }
+    },
+    {
+      "name": "login.png",
+      "route": "/login",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      }
+    }
+  ],
+  "errors": [],
+  "task": {
+    "prompt": "读取 README.md，整理四步使用流程：构建、启动后台、打开桌面、连接项目。每步一句话，命令单独成行，不用表格。只读，不执行命令或修改文件。",
+    "reply": "根据 README.md「快速开始」与「工作在哪里发生」的内容，整理如下：\n\n**构建**：安装依赖后执行全量构建，编译 Web、后端与 Agent 执行器。  \n`npm run build:all`\n\n**启动后台**：启动主服务，默认在 3000 端口提供 Web 与 API。  \n`npm start`\n\n**打开桌面**：在后台已运行的情况下，另开一个终端启动 Electron 桌面窗口。  \n`npm run desktop:dev`\n\n**连接项目**：浏览器访问本地地址完成管理员初始化与模型配置，随后在工作台中为智能体创建工作区并选择宿主机项目目录。  \n`http://127.0.0.1:3000`",
+    "replyId": "ab63ba02-6687-422a-9a6e-2b94d88217b5",
+    "finalizationReason": "completed",
+    "elapsedMs": 60566,
+    "model": {
+      "provider": "miniclaw-openai-completions",
+      "modelId": "kimi-k2.6"
+    },
+    "tools": [
+      {
+        "name": "read",
+        "path": "D:\\miniclaw\\README.md",
+        "completed": true
+      }
+    ],
+    "inputFileSha256": "bdbc4818c3881bd4e7d58de943fe205ff0d208020c141757cdc504ad076ebc15"
+  }
+}

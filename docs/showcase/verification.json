@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-10-21T11:53:36.546Z",
+  "markdownRenderer": "GitHub Markdown API (GFM)",
+  "oldFailureScreenshotsReferenced": false,
+  "commandReferences": "passed",
+  "applicationPageErrors": 0,
+  "taskFinalization": "completed",
+  "images": [
+    {
+      "file": "web/public/icons/logo-1024.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 586624,
+      "sha256": "b3b22d20a58962c096e83c3d66b0c569d5c3a6e090cd9a37e2e5c393962b09e3"
+    },
+    {
+      "file": "docs/showcase/screenshots/workspace.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1384556,
+      "sha256": "c921617e7e37b0b8383ed0e221d905c08e89566fdbd8ca629b6124633d8263c4"
+    },
+    {
+      "file": "docs/showcase/screenshots/workbench-dark.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 96336,
+      "sha256": "c5948b42cd765641f4a56714701265e3c96fffdf9801d8f5019594cf379cc10e"
+    },
+    {
+      "file": "docs/showcase/screenshots/workbench-light.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 103532,
+      "sha256": "42f8eefab2795bfeb6c402e53f182b096b24401bfdb0dbcefbc932983d1fc4fc"
+    },
+    {
+      "file": "docs/showcase/screenshots/login.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1206905,
+      "sha256": "c8dcef255df26b82a1b9caefda50b43ec13ec63968e7e6743a0fbb4a328ab32a"
+    },
+    {
+      "file": "docs/showcase/screenshots/preferences.png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 297495,
+      "sha256": "624ddca8ce0af0d30cc77b43d62cc9278f9410a2bade9c936e0012956ae5568d"
+    },
+    {
+      "file": "docs/showcase/screenshots/mobile.png",
+      "width": 390,
+      "height": 1000,
+      "bytes": 63477,
+      "sha256": "2963f5222674281b8e93144ee1fbb60e4eed9b8f545dc3bbd0a218e7178e3139"
+    }
+  ],
+  "previews": [
+    {
+      "theme": "light",
+      "localImagesDecoded": true
+    },
+    {
+      "theme": "dark",
+      "localImagesDecoded": true
+    }
+  ]
+}
