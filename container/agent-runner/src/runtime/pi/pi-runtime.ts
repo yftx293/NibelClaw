@@ -64,6 +64,7 @@ export class PiRuntimeAdapter implements AgentRuntime {
     });
     const modelResolution = await resolvePiProvider(modelRuntime, {
       model: options.model,
+      apiProtocol: options.provider?.apiProtocol,
       endpointKind: options.provider?.endpointKind,
       baseUrl: options.provider?.baseUrl,
       apiKey: options.provider?.apiKey,

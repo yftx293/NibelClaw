@@ -1,6 +1,10 @@
 // ─── 统一供应商类型 (V4) ─────────────────────────────────────
 
 export interface UnifiedProviderPublic {
+  apiProtocol?:
+    | 'anthropic-messages'
+    | 'openai-completions'
+    | 'openai-responses';
   id: string;
   name: string;
   type: 'official' | 'third_party';

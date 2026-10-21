@@ -305,6 +305,34 @@ describe('attachStdoutHandler — framed output parsing (marker collision)', () 
     expect(out[0].result).toBe('hi');
   });
 
+  test.each([
+    '401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"}}',
+    '401 Incorrect API key provided',
+    '404 Model or endpoint not found',
+    'No API key found for miniclaw-openai-completions',
+  ])(
+    'routes an empty Pi provider error through visible failure handling: %s',
+    async (error) => {
+      const out = await runParser([
+        `${S}${JSON.stringify({ status: 'error', result: null, error, inputTurnCompleted: false })}${E}`,
+      ]);
+      expect(out[0]).toMatchObject({
+        status: 'error',
+        result: null,
+        error,
+        providerFailure: true,
+      });
+    },
+  );
+
+  test('does not quarantine a provider for application errors or normal replies discussing authentication', async () => {
+    const out = await runParser([
+      `${S}${JSON.stringify({ status: 'error', result: null, error: 'Pi session ended with uncompleted input turns' })}${E}`,
+      `${S}${JSON.stringify({ status: 'success', result: '401 authentication_error means invalid x-api-key; check your configuration.' })}${E}`,
+    ]);
+    expect(out.every((output) => !output.providerFailure)).toBe(true);
+  });
+
   test('preserves a hidden proactive final candidate for host recovery', async () => {
     const out = await runParser([
       `${S}${JSON.stringify({

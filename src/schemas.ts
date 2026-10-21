@@ -1157,6 +1157,9 @@ const ProviderBaseUrlSchema = z
 
 export const UnifiedProviderCreateSchema = z
   .object({
+    apiProtocol: z
+      .enum(['anthropic-messages', 'openai-completions', 'openai-responses'])
+      .optional(),
     name: z.string().min(1).max(64),
     type: z.enum(['official', 'third_party']),
     anthropicBaseUrl: ProviderBaseUrlSchema.optional(),
@@ -1185,6 +1188,9 @@ export const UnifiedProviderCreateSchema = z
 
 export const UnifiedProviderPatchSchema = z
   .object({
+    apiProtocol: z
+      .enum(['anthropic-messages', 'openai-completions', 'openai-responses'])
+      .optional(),
     name: z.string().min(1).max(64).optional(),
     anthropicBaseUrl: ProviderBaseUrlSchema.optional(),
     anthropicModel: z.string().max(128).optional(),
@@ -1194,6 +1200,7 @@ export const UnifiedProviderPatchSchema = z
   .refine(
     (data) =>
       data.name !== undefined ||
+      data.apiProtocol !== undefined ||
       data.anthropicBaseUrl !== undefined ||
       data.anthropicModel !== undefined ||
       data.customEnv !== undefined ||

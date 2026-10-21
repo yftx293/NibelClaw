@@ -239,6 +239,17 @@ export function attachStdoutHandler(
         if (parsed.newSessionId) {
           state.newSessionId = parsed.newSessionId;
         }
+        // Pi returns provider rejections as error frames with no answer text.
+        // Classify the error channel before forwarding it so warm runners do
+        // not silently idle after a rejected request. Never apply these broad
+        // patterns to a normal assistant reply.
+        if (
+          parsed.status === 'error' &&
+          !parsed.providerFailure &&
+          isApiError(parsed.error || '')
+        ) {
+          parsed.providerFailure = true;
+        }
         if (parsed.providerFailure) {
           // Current agent-runners derive this from the SDK's structured
           // rate_limit_event, so it remains authoritative even when the
@@ -741,8 +752,11 @@ function parseLegacyOutput(ctx: CloseHandlerContext): void {
 
 /** Patterns that indicate an API-level error (provider issue, not user code bug) */
 const API_ERROR_PATTERNS = [
+  /^\s*[45]\d\d\b/,
+  /^\s*no api key found\b/i,
   /\bapi[_ ]?key\b.*\b(invalid|missing|expired|required)\b/i,
-  /\bauthentication\s+(failed|error|required)\b/i,
+  /\bauthentication[_\s]+(failed|error|required)\b/i,
+  /\binvalid\s+x-api-key\b/i,
   /\b(401|403)\b.*\bunauthorized\b/i,
   /\brate[_ ]?limit(ed)?\b/i,
   /\bquota\s+(exceeded|exhausted)\b/i,

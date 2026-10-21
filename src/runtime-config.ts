@@ -78,6 +78,7 @@ const TELEGRAM_CONFIG_FILE = path.join(
 );
 const ENV_KEY_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const RESERVED_CLAUDE_ENV_KEYS = new Set([
+  'MINICLAW_MODEL_API',
   'CLAUDE_CODE_OAUTH_TOKEN',
   'ANTHROPIC_BASE_URL',
   'ANTHROPIC_AUTH_TOKEN',
@@ -89,6 +90,7 @@ const RESERVED_CLAUDE_ENV_KEYS = new Set([
 export const CLAUDE_ENDPOINT_KIND_ENV = 'MINICLAW_CLAUDE_ENDPOINT_KIND';
 
 const INHERITED_CLAUDE_PROVIDER_ENV_KEYS = [
+  'MINICLAW_MODEL_API',
   CLAUDE_ENDPOINT_KIND_ENV,
   'CLAUDE_CODE_OAUTH_TOKEN',
   'ANTHROPIC_BASE_URL',
@@ -244,7 +246,43 @@ export interface CachedOAuthUsage {
   error?: string;
 }
 
+export type ModelApiProtocol =
+  | 'anthropic-messages'
+  | 'openai-completions'
+  | 'openai-responses';
+
+function normalizeApiProtocol(value?: string): ModelApiProtocol {
+  if (value === undefined) return 'anthropic-messages';
+  if (
+    ['anthropic-messages', 'openai-completions', 'openai-responses'].includes(
+      value,
+    )
+  )
+    return value as ModelApiProtocol;
+  throw new Error('Unsupported model API protocol');
+}
+
+function validateGenericProvider(
+  provider: Pick<
+    UnifiedProvider,
+    'type' | 'apiProtocol' | 'anthropicBaseUrl' | 'anthropicModel'
+  >,
+): void {
+  if (normalizeApiProtocol(provider.apiProtocol) === 'anthropic-messages')
+    return;
+  if (
+    provider.type !== 'third_party' ||
+    !provider.anthropicBaseUrl.trim() ||
+    !provider.anthropicModel.trim()
+  ) {
+    throw new Error(
+      'OpenAI 兼容配置需要使用通用 API，并填写 Base URL 和模型名称',
+    );
+  }
+}
+
 export interface ClaudeProviderConfig {
+  apiProtocol?: ModelApiProtocol;
   anthropicBaseUrl: string;
   anthropicAuthToken: string;
   anthropicApiKey: string;
@@ -432,6 +470,7 @@ const DEFAULT_BALANCING_CONFIG: BalancingConfig = {
 
 /** V4 磁盘格式 — 每个供应商的 secrets 独立加密 */
 interface StoredProviderV4 {
+  apiProtocol?: ModelApiProtocol;
   id: string;
   name: string;
   type: 'official' | 'third_party';
@@ -463,6 +502,7 @@ interface StoredClaudeProviderConfigV5 {
 
 /** 解密后的统一供应商运行时结构 */
 export interface UnifiedProvider {
+  apiProtocol?: ModelApiProtocol;
   id: string;
   name: string;
   type: 'official' | 'third_party';
@@ -480,6 +520,7 @@ export interface UnifiedProvider {
 
 /** UnifiedProvider 的公开（脱敏）版本 */
 export interface UnifiedProviderPublic {
+  apiProtocol?: ModelApiProtocol;
   id: string;
   name: string;
   type: 'official' | 'third_party';
@@ -1137,6 +1178,7 @@ function toStoredProviderV4(provider: UnifiedProvider): StoredProviderV4 {
   });
   return {
     id: provider.id,
+    apiProtocol: normalizeApiProtocol(provider.apiProtocol),
     name: provider.name,
     type: provider.type,
     enabled: provider.enabled,
@@ -1155,6 +1197,7 @@ function fromStoredProviderV4(stored: StoredProviderV4): UnifiedProvider {
   const secrets = decryptSecrets(stored.secrets);
   return {
     id: stored.id,
+    apiProtocol: normalizeApiProtocol(stored.apiProtocol),
     name: stored.name,
     type: stored.type,
     enabled: stored.enabled,
@@ -1440,6 +1483,7 @@ export function saveBalancingConfig(
 }
 
 export function createProvider(input: {
+  apiProtocol?: ModelApiProtocol;
   name: string;
   type: 'official' | 'third_party';
   anthropicBaseUrl?: string;
@@ -1464,6 +1508,7 @@ export function createProvider(input: {
 
   const now = new Date().toISOString();
   const provider: UnifiedProvider = {
+    apiProtocol: normalizeApiProtocol(input.apiProtocol),
     id: crypto.randomBytes(8).toString('hex'),
     name: normalizeProfileName(input.name),
     type: input.type,
@@ -1491,6 +1536,7 @@ export function createProvider(input: {
     updatedAt: now,
   };
 
+  validateGenericProvider(provider);
   state.providers.push(provider);
   const defaultProviderId =
     state.defaultProviderId ?? (provider.enabled ? provider.id : null);
@@ -1501,6 +1547,7 @@ export function createProvider(input: {
 export function updateProvider(
   id: string,
   patch: {
+    apiProtocol?: ModelApiProtocol;
     name?: string;
     anthropicBaseUrl?: string;
     anthropicModel?: string;
@@ -1517,6 +1564,9 @@ export function updateProvider(
   const current = state.providers[idx];
   const updated: UnifiedProvider = {
     ...current,
+    ...(patch.apiProtocol !== undefined
+      ? { apiProtocol: normalizeApiProtocol(patch.apiProtocol) }
+      : {}),
     ...(patch.name !== undefined
       ? { name: normalizeProfileName(patch.name) }
       : {}),
@@ -1539,6 +1589,7 @@ export function updateProvider(
     updatedAt: new Date().toISOString(),
   };
 
+  validateGenericProvider(updated);
   state.providers[idx] = updated;
   writeStoredStateV4(state.providers, state.balancing, state.defaultProviderId);
   return updated;
@@ -1674,6 +1725,7 @@ export function providerToConfig(
   provider: UnifiedProvider,
 ): ClaudeProviderConfig {
   return {
+    apiProtocol: normalizeApiProtocol(provider.apiProtocol),
     anthropicBaseUrl: provider.anthropicBaseUrl,
     anthropicAuthToken: provider.anthropicAuthToken,
     anthropicApiKey: provider.anthropicApiKey,
@@ -1689,6 +1741,7 @@ export function toPublicProvider(
   provider: UnifiedProvider,
 ): UnifiedProviderPublic {
   return {
+    apiProtocol: normalizeApiProtocol(provider.apiProtocol),
     id: provider.id,
     name: provider.name,
     type: provider.type,
@@ -2942,6 +2995,7 @@ export function mergeClaudeEnvConfig(
   override: ContainerEnvConfig,
 ): ClaudeProviderConfig {
   const merged: ClaudeProviderConfig = {
+    apiProtocol: normalizeApiProtocol(global.apiProtocol),
     anthropicBaseUrl: override.anthropicBaseUrl || global.anthropicBaseUrl,
     anthropicAuthToken:
       override.anthropicAuthToken || global.anthropicAuthToken,
@@ -3037,6 +3091,7 @@ export function buildContainerEnvLines(
 ): string[] {
   const merged = mergeClaudeEnvConfig(global, override);
   const lines = [
+    `MINICLAW_MODEL_API=${normalizeApiProtocol(merged.apiProtocol)}`,
     `${CLAUDE_ENDPOINT_KIND_ENV}=${merged.anthropicBaseUrl ? 'custom' : 'official'}`,
     ...buildClaudeEnvLines(merged, profileCustomEnv),
   ];

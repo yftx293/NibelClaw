@@ -1,0 +1,13 @@
+{
+  "cwd": "D:\\miniclaw",
+  "origin": "http://127.0.0.1:3000",
+  "model": "kimi-k2.6",
+  "mocked": false,
+  "startedAt": "2026-10-21T05:55:47.373Z",
+  "messageId": "2d68c8b7-4a98-4032-bdae-5b9a04b3067b",
+  "replyId": "30f5ad00-4906-4a47-aae5-cd931da86e80",
+  "reply": "本地服务已连通。我是 Miniclaw，刚刚启动。请问您希望我怎么称呼您？",
+  "finalizationReason": "completed",
+  "elapsedMs": 25839,
+  "success": true
+}

@@ -32,6 +32,7 @@ const RESERVED_ENV_KEYS = new Set([
   'ANTHROPIC_API_KEY',
   'CLAUDE_CODE_OAUTH_TOKEN',
   'ANTHROPIC_MODEL',
+  'MINICLAW_MODEL_API',
 ]);
 
 function buildCustomEnv(rows: EnvRow[]): {
@@ -73,7 +74,10 @@ export function SetupProvidersPage() {
   const navigate = useNavigate();
   const { user, setupStatus, checkAuth, initialized } = useAuthStore();
 
-  const [providerMode, setProviderMode] = useState<ProviderMode>('official');
+  const [providerMode, setProviderMode] = useState<ProviderMode>('third_party');
+  const [apiProtocol, setApiProtocol] = useState<
+    'openai-completions' | 'openai-responses' | 'anthropic-messages'
+  >('openai-completions');
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -180,11 +184,15 @@ export function SetupProvidersPage() {
     let customEnv: Record<string, string> = {};
     if (providerMode === 'third_party') {
       if (!baseUrl.trim()) {
-        setError('第三方渠道必须填写 ANTHROPIC_BASE_URL');
+        setError('请填写模型服务 Base URL');
         return;
       }
       if (!authToken.trim()) {
-        setError('第三方渠道必须填写 ANTHROPIC_AUTH_TOKEN');
+        setError('请填写模型服务 API 密钥');
+        return;
+      }
+      if (!model.trim()) {
+        setError('请填写模型名称');
         return;
       }
       const envResult = buildCustomEnv(customEnvRows);
@@ -262,7 +270,8 @@ export function SetupProvidersPage() {
         }
       } else {
         await api.post<UnifiedProviderPublic>('/api/config/claude/providers', {
-          name: '默认第三方',
+          name: model.trim(),
+          apiProtocol,
           type: 'third_party',
           anthropicBaseUrl: baseUrl.trim(),
           anthropicAuthToken: authToken.trim(),
@@ -368,7 +377,7 @@ export function SetupProvidersPage() {
           <div className="flex items-center gap-2 mb-3">
             <KeyRound className="w-4 h-4 text-primary" />
             <h2 className="text-base font-semibold text-foreground">
-              Claude Code 配置（二选一）
+              模型服务配置
             </h2>
           </div>
 
@@ -382,7 +391,7 @@ export function SetupProvidersPage() {
                   : 'text-muted-foreground'
               }`}
             >
-              官方渠道
+              Claude 官方
             </button>
             <button
               type="button"
@@ -393,7 +402,7 @@ export function SetupProvidersPage() {
                   : 'text-muted-foreground'
               }`}
             >
-              第三方渠道
+              通用 API
             </button>
           </div>
 
@@ -591,45 +600,76 @@ export function SetupProvidersPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Server className="w-4 h-4 text-primary" />
-                第三方渠道会写入系统全局默认环境变量。必填项为
-                ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN。
+                选择服务支持的接口协议，填写端点、密钥与模型名称。Agent
+                能力需要模型支持工具调用。
               </div>
 
               <div className="grid grid-cols-1 gap-3">
                 <div>
+                  <label
+                    htmlFor="setup-api-protocol"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    接口协议
+                  </label>
+                  <select
+                    id="setup-api-protocol"
+                    value={apiProtocol}
+                    onChange={(e) =>
+                      setApiProtocol(e.target.value as typeof apiProtocol)
+                    }
+                    disabled={saving}
+                    className="min-h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  >
+                    <option value="openai-completions">
+                      OpenAI 兼容 · Chat Completions（通用）
+                    </option>
+                    <option value="openai-responses">
+                      OpenAI 兼容 · Responses
+                    </option>
+                    <option value="anthropic-messages">
+                      Anthropic 兼容 · Messages
+                    </option>
+                  </select>
+                </div>
+                <div>
                   <label className="block text-sm font-medium text-foreground mb-1">
-                    ANTHROPIC_BASE_URL（必填）
+                    Base URL（必填）
                   </label>
                   <Input
                     type="text"
                     value={baseUrl}
                     onChange={(e) => setBaseUrl(e.target.value)}
-                    placeholder="https://your-relay.example.com/v1"
+                    placeholder={
+                      apiProtocol === 'anthropic-messages'
+                        ? 'https://api.example.com/anthropic'
+                        : 'https://api.example.com/v1'
+                    }
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1">
-                    ANTHROPIC_MODEL（可选）
+                    模型名称（必填）
                   </label>
                   <Input
                     type="text"
                     value={model}
                     onChange={(e) => setModel(e.target.value)}
-                    placeholder="opus[1m] / opus / sonnet[1m] / sonnet / haiku"
+                    placeholder="服务提供的模型 ID，例如 vendor/model"
                     className="font-mono"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1">
-                    ANTHROPIC_AUTH_TOKEN（必填）
+                    API 密钥（必填）
                   </label>
                   <Input
                     type="password"
                     value={authToken}
                     onChange={(e) => setAuthToken(e.target.value)}
-                    placeholder="输入第三方网关 Token"
+                    placeholder="输入模型服务 API 密钥"
                   />
                 </div>
               </div>
@@ -649,7 +689,7 @@ export function SetupProvidersPage() {
                   </button>
                 </div>
                 <p className="mb-2 text-xs text-muted-foreground">
-                  这些变量属于系统全局设置，后续切换第三方配置时不会跟随切换。
+                  这些变量保存在当前模型配置中；通常无需填写。
                 </p>
 
                 {customEnvRows.length === 0 ? (

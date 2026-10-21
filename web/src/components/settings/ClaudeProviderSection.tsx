@@ -186,6 +186,7 @@ export function ClaudeProviderSection({
         await api.post('/api/config/claude/providers', {
           name: `${provider.name} (副本)`,
           type: 'third_party',
+          apiProtocol: provider.apiProtocol || 'anthropic-messages',
           anthropicBaseUrl: provider.anthropicBaseUrl,
           anthropicModel: provider.anthropicModel,
           customEnv: provider.customEnv,

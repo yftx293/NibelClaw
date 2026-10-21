@@ -154,6 +154,18 @@ afterEach(async () => {
 });
 
 afterAll(() => {
+  db.closeDatabase();
+  if (
+    !path
+      .resolve(tmpDir)
+      .startsWith(
+        path.join(
+          path.resolve(os.tmpdir()),
+          'miniclaw-provider-runtime-apply-',
+        ),
+      )
+  )
+    throw new Error('Unsafe test cleanup');
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
@@ -795,6 +807,37 @@ describe('provider runtime apply is a lossless configuration mutation', () => {
 });
 
 describe('provider session invalidation only removes attributable sessions', () => {
+  test.each([false, true])(
+    'changing protocol clears a session with bound=%s even if the workspace overrides URL and model',
+    async (bound) => {
+      const folder = unique('protocol-change');
+      const jid = `web:${folder}`;
+      const sessionId = unique('old-protocol-session');
+      bindIdleWorkspace(jid, folder, sessionId);
+      db.setSession(folder, sessionId);
+      runtimeConfig.saveContainerEnvConfig(folder, {
+        anthropicBaseUrl: 'https://workspace.example.test/v1',
+        anthropicModel: 'override-model',
+      });
+      const provider = runtimeConfig.createProvider({
+        name: 'Generic',
+        type: 'third_party',
+        anthropicBaseUrl: 'https://gateway.example.test/v1',
+        anthropicModel: 'vendor/model',
+        anthropicAuthToken: 'fixture-key',
+      });
+      if (bound) db.setSessionProviderId(folder, '', provider.id);
+      const response = await patchProvider(provider.id, {
+        apiProtocol: 'openai-completions',
+      });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({
+        provider: { apiProtocol: 'openai-completions' },
+      });
+      expect(db.getSession(folder)).toBeUndefined();
+    },
+  );
+
   function bindIdleWorkspace(jid: string, folder: string, sessionId: string) {
     const group = registerWorkspace(jid, folder);
     const sessions = { [folder]: sessionId };

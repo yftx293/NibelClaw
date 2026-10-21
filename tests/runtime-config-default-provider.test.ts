@@ -139,4 +139,40 @@ describe('default model configuration', () => {
       defaultProviderId: firstEnabledId,
     });
   });
+  test('persists a generic protocol and carries it into the Runner without inheriting or overriding it', () => {
+    const provider = runtimeConfig.createProvider({
+      name: 'OpenAI compatible',
+      type: 'third_party',
+      apiProtocol: 'openai-completions',
+      anthropicBaseUrl: 'https://gateway.example.test/v1',
+      anthropicModel: 'vendor/model',
+      anthropicAuthToken: 'fixture-key',
+    } as any);
+    const loaded = runtimeConfig
+      .getProviders()
+      .find((p) => p.id === provider.id)!;
+    expect(loaded).toMatchObject({ apiProtocol: 'openai-completions' });
+    expect(runtimeConfig.toPublicProvider(loaded)).toMatchObject({
+      apiProtocol: 'openai-completions',
+    });
+    const lines = runtimeConfig.buildContainerEnvLines(
+      runtimeConfig.providerToConfig(loaded),
+      { customEnv: { MINICLAW_MODEL_API: 'anthropic-messages' } },
+    );
+    expect(
+      lines.filter((line) => line.startsWith('MINICLAW_MODEL_API=')),
+    ).toEqual(['MINICLAW_MODEL_API=openai-completions']);
+    const env = { MINICLAW_MODEL_API: 'openai-responses', PATH: 'keep' };
+    runtimeConfig.clearInheritedClaudeProviderEnv(env);
+    expect(env).toEqual({ PATH: 'keep' });
+    const updated = runtimeConfig.updateProvider(provider.id, {
+      apiProtocol: 'openai-responses',
+    } as any);
+    expect(updated).toMatchObject({ apiProtocol: 'openai-responses' });
+    expect(() =>
+      runtimeConfig.updateProvider(provider.id, {
+        apiProtocol: 'invalid',
+      } as any),
+    ).toThrow();
+  });
 });

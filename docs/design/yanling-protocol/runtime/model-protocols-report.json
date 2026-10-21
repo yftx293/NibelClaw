@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Existing provider preserved; new default and all three protocols; opaque model ID; intercepted save; 390px layout",
+    "Provider failure notice renders from a controlled WebSocket event",
+    "First-run setup defaults to generic API and submits the selected protocol with an intercepted save"
+  ],
+  "errors": [],
+  "source": "Live production UI; save and error events are intercepted fixtures. No credentials or provider data are changed."
+}

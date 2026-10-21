@@ -131,6 +131,10 @@ export type RuntimeSessionOptions = {
   extensionPaths?: string[];
   /** Runtime-specific provider configuration. */
   provider?: {
+    apiProtocol?:
+      | 'anthropic-messages'
+      | 'openai-completions'
+      | 'openai-responses';
     endpointKind?: 'official' | 'custom';
     baseUrl?: string;
     apiKey?: string;

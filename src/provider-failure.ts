@@ -1,5 +1,5 @@
 export const PROVIDER_FAILURE_USER_NOTICE =
-  '⚠️ 当前模型服务额度已用尽或暂时不可用，本次处理已停止。请稍后重试，或联系管理员切换可用模型。';
+  '⚠️ 模型服务认证失败、额度不足或暂时不可用，本次处理已停止。请在模型配置中检查接口协议、端点和 API 密钥，或切换可用模型。';
 
 export interface ProviderFailureHealth {
   profileId: string;

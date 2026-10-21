@@ -248,12 +248,14 @@ interface ApplyOptions {
    */
   clearSessionsForProviderId?: string;
   sessionInvalidation?: {
+    apiProtocolChanged?: boolean;
     modelChanged: boolean;
     baseUrlChanged: boolean;
   };
 }
 
 interface PendingProviderSessionInvalidation {
+  apiProtocolChanged?: boolean;
   providerId: string;
   modelChanged: boolean;
   baseUrlChanged: boolean;
@@ -285,12 +287,14 @@ function getPendingProviderSessionInvalidation(
       if (parsed.providerId === providerId) {
         durable = {
           providerId,
+          apiProtocolChanged: parsed.apiProtocolChanged === true,
           modelChanged: parsed.modelChanged === true,
           baseUrlChanged: parsed.baseUrlChanged === true,
         };
       } else {
         durable = {
           providerId,
+          apiProtocolChanged: true,
           modelChanged: true,
           baseUrlChanged: true,
         };
@@ -301,6 +305,7 @@ function getPendingProviderSessionInvalidation(
       // this provider is next PATCHed.
       durable = {
         providerId,
+        apiProtocolChanged: true,
         modelChanged: true,
         baseUrlChanged: true,
       };
@@ -310,6 +315,8 @@ function getPendingProviderSessionInvalidation(
   if (!volatile) return durable;
   return {
     providerId,
+    apiProtocolChanged:
+      durable.apiProtocolChanged || volatile.apiProtocolChanged,
     modelChanged: durable.modelChanged || volatile.modelChanged,
     baseUrlChanged: durable.baseUrlChanged || volatile.baseUrlChanged,
   };
@@ -321,6 +328,8 @@ function setPendingProviderSessionInvalidation(
   const previous = getPendingProviderSessionInvalidation(pending.providerId);
   const merged = {
     providerId: pending.providerId,
+    apiProtocolChanged:
+      pending.apiProtocolChanged || previous?.apiProtocolChanged === true,
     modelChanged: pending.modelChanged || previous?.modelChanged === true,
     baseUrlChanged: pending.baseUrlChanged || previous?.baseUrlChanged === true,
   };
@@ -467,6 +476,7 @@ function hasWorkspaceProviderOverride(
   invalidation?: ApplyOptions['sessionInvalidation'],
 ): boolean {
   if (!invalidation) return false;
+  if (invalidation.apiProtocolChanged) return false;
   const override = getContainerEnvConfig(folder);
   // Shadowing is field-specific. Credentials do not protect a workspace from
   // inheriting a changed global model or Base URL, and when both fields change
@@ -1029,10 +1039,20 @@ configRoutes.patch(
           JSON.stringify(validation.data.customEnv) !==
             JSON.stringify(previous.customEnv)
         );
+        const apiProtocolChanged =
+          validation.data.apiProtocol !== undefined &&
+          validation.data.apiProtocol !==
+            (previous.apiProtocol || 'anthropic-messages');
         const protocolFieldChanged =
-          baseUrlChanged || modelChanged || customEnvChanged;
+          baseUrlChanged ||
+          modelChanged ||
+          customEnvChanged ||
+          apiProtocolChanged;
         const pendingInvalidation = getPendingProviderSessionInvalidation(id);
         const sessionInvalidation = {
+          apiProtocolChanged:
+            apiProtocolChanged ||
+            pendingInvalidation?.apiProtocolChanged === true,
           modelChanged:
             modelChanged || pendingInvalidation?.modelChanged === true,
           baseUrlChanged:

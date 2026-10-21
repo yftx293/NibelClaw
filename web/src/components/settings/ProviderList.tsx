@@ -202,7 +202,13 @@ export function ProviderList({
                             : 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'
                         }`}
                       >
-                        {provider.type === 'official' ? '官方' : '第三方'}
+                        {provider.type === 'official'
+                          ? 'Claude 官方'
+                          : provider.apiProtocol === 'openai-completions'
+                            ? 'OpenAI 兼容'
+                            : provider.apiProtocol === 'openai-responses'
+                              ? 'Responses'
+                              : 'Anthropic 兼容'}
                       </span>
                       {isDefault && (
                         <span className="inline-flex items-center gap-1 rounded bg-primary/10 px-1.5 py-0.5 text-[11px] text-primary">

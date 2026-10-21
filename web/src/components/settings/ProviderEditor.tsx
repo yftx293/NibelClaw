@@ -31,9 +31,14 @@ import type { ProviderWithHealth, EnvRow } from './types';
 import { getErrorMessage } from './types';
 
 type ProviderType = 'official' | 'third_party';
+type ApiProtocol =
+  | 'anthropic-messages'
+  | 'openai-completions'
+  | 'openai-responses';
 type OfficialAuthTab = 'oauth' | 'setup_token' | 'api_key';
 
 const RESERVED_ENV_KEYS = new Set([
+  'MINICLAW_MODEL_API',
   'ANTHROPIC_BASE_URL',
   'ANTHROPIC_AUTH_TOKEN',
   'ANTHROPIC_API_KEY',
@@ -115,6 +120,10 @@ export function ProviderEditor({
 
   // 基础字段
   const [providerType, setProviderType] = useState<ProviderType>('third_party');
+  const [apiProtocol, setApiProtocol] =
+    useState<ApiProtocol>('openai-completions');
+  const anthropicCompatible =
+    providerType === 'official' || apiProtocol === 'anthropic-messages';
   const [name, setName] = useState('');
   const [baseUrl, setBaseUrl] = useState('');
   const [model, setModel] = useState('');
@@ -156,6 +165,7 @@ export function ProviderEditor({
     setShowCustomEnvValues({});
 
     if (isCreate) {
+      setApiProtocol('openai-completions');
       setProviderType('third_party');
       setName('');
       setBaseUrl('');
@@ -172,6 +182,7 @@ export function ProviderEditor({
       setCustomEnvRows([]);
       setProviderEnvOverrides({});
     } else {
+      setApiProtocol(provider.apiProtocol || 'anthropic-messages');
       setProviderType(provider.type);
       setName(provider.name);
       setBaseUrl(provider.anthropicBaseUrl || '');
@@ -300,7 +311,7 @@ export function ProviderEditor({
   // ─── 保存 ──────────────────────────────────────────────────
   const handleSave = async () => {
     const normalizedModel =
-      providerType === 'third_party'
+      providerType === 'third_party' && anthropicCompatible
         ? buildProviderModel(model, oneMillionContext)
         : model.trim();
     if (providerType === 'third_party' && !normalizedModel) {
@@ -333,7 +344,9 @@ export function ProviderEditor({
     }
     const savedCustomEnv = {
       ...envResult.customEnv,
-      ...(providerType === 'third_party' ? providerEnvOverrides : {}),
+      ...(providerType === 'third_party' && anthropicCompatible
+        ? providerEnvOverrides
+        : {}),
     };
 
     setSaving(true);
@@ -343,6 +356,8 @@ export function ProviderEditor({
       if (isCreate) {
         // ── 创建模式 ──
         const createBody: Record<string, unknown> = {
+          apiProtocol:
+            providerType === 'official' ? 'anthropic-messages' : apiProtocol,
           name: trimmedName,
           type: providerType,
           customEnv: savedCustomEnv,
@@ -412,6 +427,8 @@ export function ProviderEditor({
       } else {
         // ── 编辑模式 ──
         const patchBody: Record<string, unknown> = {
+          apiProtocol:
+            providerType === 'official' ? 'anthropic-messages' : apiProtocol,
           name: trimmedName,
           customEnv: savedCustomEnv,
         };
@@ -520,7 +537,7 @@ export function ProviderEditor({
           </DialogTitle>
           <DialogDescription className="text-left text-xs leading-5">
             {providerType === 'third_party'
-              ? '填写端点、密钥和模型即可；Claude Code 运行参数会自动预填，也可在高级设置中调整。'
+              ? '选择服务支持的协议，填写 Base URL、API 密钥和模型名。支持云端网关及本地兼容服务。'
               : '配置 Claude 官方认证方式与默认模型。'}
           </DialogDescription>
         </DialogHeader>
@@ -543,7 +560,7 @@ export function ProviderEditor({
                       : 'text-muted-foreground'
                   }`}
                 >
-                  官方
+                  Claude 官方
                 </button>
                 <button
                   type="button"
@@ -555,7 +572,7 @@ export function ProviderEditor({
                       : 'text-muted-foreground'
                   }`}
                 >
-                  第三方
+                  通用 API
                 </button>
               </div>
             </div>
@@ -778,36 +795,85 @@ export function ProviderEditor({
           {providerType === 'third_party' && (
             <div className="space-y-5">
               <div>
-                <label className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-foreground">
-                  <span>API 端点</span>
+                <label
+                  htmlFor="provider-api-protocol"
+                  className="mb-1.5 block text-xs font-medium text-foreground"
+                >
+                  接口协议
+                </label>
+                <select
+                  id="provider-api-protocol"
+                  value={apiProtocol}
+                  disabled={saving}
+                  onChange={(e) =>
+                    setApiProtocol(e.target.value as ApiProtocol)
+                  }
+                  className="min-h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                >
+                  <option value="openai-completions">
+                    OpenAI 兼容 · Chat Completions（通用）
+                  </option>
+                  <option value="openai-responses">
+                    OpenAI 兼容 · Responses
+                  </option>
+                  <option value="anthropic-messages">
+                    Anthropic 兼容 · Messages
+                  </option>
+                </select>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  按服务文档选择协议；同一模型名称不代表接口协议相同。Agent
+                  工具能力还需要模型支持工具调用。
+                </p>
+              </div>
+              <div>
+                <label
+                  htmlFor="provider-base-url"
+                  className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-foreground"
+                >
+                  <span>API 端点 · Base URL</span>
                   <span className="font-normal text-muted-foreground">
-                    ANTHROPIC_BASE_URL
+                    {anthropicCompatible
+                      ? 'Messages'
+                      : apiProtocol === 'openai-responses'
+                        ? 'Responses'
+                        : 'Chat Completions'}
                   </span>
                 </label>
                 <Input
+                  id="provider-base-url"
                   type="url"
                   inputMode="url"
                   value={baseUrl}
                   onChange={(e) => setBaseUrl(e.target.value)}
                   disabled={saving}
-                  placeholder="https://api.example.com/anthropic"
+                  placeholder={
+                    anthropicCompatible
+                      ? 'https://api.example.com/anthropic'
+                      : 'https://api.example.com/v1'
+                  }
                   autoComplete="off"
                 />
                 <p className="mt-1.5 text-xs text-muted-foreground">
-                  填写 Anthropic 兼容接口的完整地址。
+                  {anthropicCompatible
+                    ? '填写 Anthropic 兼容服务的基础地址。'
+                    : '填写服务文档提供的基础地址，通常以 /v1 结尾；不要附加 /chat/completions 或 /responses。'}
                 </p>
               </div>
 
               <div>
-                <label className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-foreground">
+                <label
+                  htmlFor="provider-api-key"
+                  className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-foreground"
+                >
                   <span>API 密钥</span>
                   <span className="font-normal text-muted-foreground">
                     {!isCreate && provider?.hasAnthropicAuthToken
                       ? `当前 ${provider.anthropicAuthTokenMasked}`
-                      : 'ANTHROPIC_AUTH_TOKEN'}
+                      : '仅用于此模型服务'}
                   </span>
                 </label>
                 <Input
+                  id="provider-api-key"
                   type="password"
                   value={authToken}
                   onChange={(e) => {
@@ -846,13 +912,17 @@ export function ProviderEditor({
 
               <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-end">
                 <div className="min-w-0">
-                  <label className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-foreground">
+                  <label
+                    htmlFor="provider-model-id"
+                    className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-foreground"
+                  >
                     <span>模型名称</span>
                     <span className="font-normal text-muted-foreground">
-                      ANTHROPIC_MODEL
+                      服务提供的模型 ID
                     </span>
                   </label>
                   <Input
+                    id="provider-model-id"
                     type="text"
                     value={model}
                     onChange={(e) => setModel(e.target.value)}
@@ -862,51 +932,55 @@ export function ProviderEditor({
                   />
                 </div>
 
-                <div className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border/80 bg-muted/35 px-3.5 py-2.5">
-                  <label
-                    htmlFor="provider-one-million-context"
-                    className="min-w-0"
-                  >
-                    <span className="block text-xs font-medium text-foreground">
-                      1M 上下文
-                    </span>
-                    <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground">
-                      自动添加 [1m]
-                    </span>
-                  </label>
-                  <Switch
-                    id="provider-one-million-context"
-                    checked={oneMillionContext}
-                    onCheckedChange={setOneMillionContext}
-                    disabled={saving}
-                    aria-label="启用 1M 上下文"
-                  />
-                </div>
+                {anthropicCompatible && (
+                  <div className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border/80 bg-muted/35 px-3.5 py-2.5">
+                    <label
+                      htmlFor="provider-one-million-context"
+                      className="min-w-0"
+                    >
+                      <span className="block text-xs font-medium text-foreground">
+                        1M 上下文
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground">
+                        自动添加 [1m]
+                      </span>
+                    </label>
+                    <Switch
+                      id="provider-one-million-context"
+                      checked={oneMillionContext}
+                      onCheckedChange={setOneMillionContext}
+                      disabled={saving}
+                      aria-label="启用 1M 上下文"
+                    />
+                  </div>
+                )}
               </div>
 
-              <div className="rounded-xl border border-primary/15 bg-primary/[0.035] px-3.5 py-3">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <div className="min-w-0">
-                    <div className="text-xs font-medium text-foreground">
-                      系统预填 Claude Code 运行环境
+              {anthropicCompatible && (
+                <div className="rounded-xl border border-primary/15 bg-primary/[0.035] px-3.5 py-3">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-foreground">
+                        系统预填 Claude Code 运行环境
+                      </div>
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                        实际模型：
+                        <code className="break-all font-medium text-foreground">
+                          {buildProviderModel(model, oneMillionContext) ||
+                            '填写模型后生成'}
+                        </code>
+                        {' · '}
+                        上下文窗口：
+                        {oneMillionContext ? '1,000,000' : '200,000'} tokens
+                      </p>
+                      <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                        默认同步模型映射、压缩窗口、请求超时与兼容参数；可在高级设置中调整。
+                      </p>
                     </div>
-                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                      实际模型：
-                      <code className="break-all font-medium text-foreground">
-                        {buildProviderModel(model, oneMillionContext) ||
-                          '填写模型后生成'}
-                      </code>
-                      {' · '}
-                      上下文窗口：
-                      {oneMillionContext ? '1,000,000' : '200,000'} tokens
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-                      默认同步模型映射、压缩窗口、请求超时与兼容参数；可在高级设置中调整。
-                    </p>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 
@@ -940,7 +1014,7 @@ export function ProviderEditor({
               {providerType === 'third_party'
                 ? '高级设置 · 环境变量'
                 : '高级设置 · 自定义环境变量'}
-              {providerType === 'third_party' && (
+              {providerType === 'third_party' && anthropicCompatible && (
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
                   {defaultProviderEnv.length} 项默认配置
                 </span>
@@ -953,7 +1027,7 @@ export function ProviderEditor({
             </summary>
 
             <div className="mt-4 space-y-5">
-              {providerType === 'third_party' && (
+              {providerType === 'third_party' && anthropicCompatible && (
                 <section aria-labelledby="default-provider-env-heading">
                   <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                     <div>
