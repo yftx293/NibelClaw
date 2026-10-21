@@ -35,28 +35,47 @@ NibelClaw 采用本地优先和显式集成的思路：数据库、工作区元�
 
 工作台围绕 `Agent → Workspace → Runtime Session` 组织信息。左侧导航提供工作台、智能体、能力库、任务、用量、账单和设置入口；进入工作台后，可以在同一个界面中切换 Agent、Workspace 和对话上下文。
 
-以下为 NibelClaw 在正式本地服务上的真实运行界面：
+界面以雨夜、黄金瞳、城堡与执行档案为视觉线索，将动漫叙事融入登录场景和业务页面；工作台保留适合长期使用的对话与文件布局。
+
+以下均为更名后在正式本地服务上采集的真实运行截图：
 
 <p align="center">
-  <img src="docs/design/yanling-protocol/delivery/screenshots/workbench-1440.png" alt="NibelClaw智能体工作台实际运行" width="900" />
+  <img src="docs/design/yanling-protocol/delivery/screenshots/login-1440.png" alt="NibelClaw 登录页：雨夜、黄金瞳与城堡场景" width="900" />
 </p>
 
 <p align="center">
-  <em>工作台：在同一个窗口中管理 Agent、Workspace、Session 与对话。</em>
+  <em>登录：雨夜人物与执行档案构图，进入 NibelClaw 工作台。</em>
 </p>
 
 <p align="center">
-  <img src="docs/design/yanling-protocol/delivery/screenshots/skills-1440.png" alt="NibelClaw能力库实际运行" width="49%" />
+  <img src="docs/design/yanling-protocol/delivery/screenshots/workbench-1440.png" alt="NibelClaw 智能体工作台与真实模型回复" width="900" />
+</p>
+
+<p align="center">
+  <em>工作台：管理 Agent、Workspace、Session 与对话；画面保留历史消息，最新回复为「NibelClaw 本地运行正常。」。</em>
+</p>
+
+<p align="center">
+  <img src="docs/design/yanling-protocol/delivery/screenshots/skills-1440.png" alt="NibelClaw 能力库实际运行" width="49%" />
   <img src="docs/design/yanling-protocol/delivery/screenshots/appearance-1440.png" alt="NibelClaw 外观设置实际运行" width="49%" />
 </p>
 
 <p align="center">
-  <em>能力库与模型配置：把 Skills、MCP、Plugins 和 Provider 配置放在清晰的管理边界内。</em>
+  <em>能力库与外观设置：管理 Skills、MCP、Plugins，并配置站点品牌。</em>
 </p>
+
+<details>
+<summary>查看移动端登录界面</summary>
+
+<p align="center">
+  <img src="docs/design/yanling-protocol/delivery/screenshots/login-390.png" alt="NibelClaw 在 390 像素视口下的登录界面" width="300" />
+</p>
+
+</details>
 
 [运行图册](docs/design/yanling-protocol/runtime/index.html)分别标记真实运行、隔离状态示例、生成概念和先前版本；[验收记录](docs/design/yanling-protocol/runtime/verification.md)说明检查结果与未验证范围。本地 Moonshot 真实对话已验证；外部渠道、Docker 和安装包升级保持各自的验证边界。最终更名和运行证据见[第八阶段交付](docs/design/yanling-protocol/delivery/README.md)。
 
-NibelClaw图标已接入 Web/PWA 与 Electron 资源配置：
+NibelClaw 图标已接入 Web/PWA 与 Electron 资源配置：
 
 <p align="center">
   <img src="web/public/icons/logo-1024.png" alt="NibelClaw application icon" width="160" />
@@ -314,4 +333,4 @@ npm run desktop:build
 
 NibelClaw 使用 MIT License，详见 [`LICENSE`](LICENSE)。
 
-NibelClaw前端主题的图标、场景与人物素材来源及运行验收见[集成记录](docs/design/yanling-protocol/integration/README.md)。角色主题美术的公开分发权利尚未核验，软件 MIT License 不替代第三方美术授权。
+NibelClaw 前端主题的图标、场景与人物素材来源及运行验收见[集成记录](docs/design/yanling-protocol/integration/README.md)。角色主题美术的公开分发权利尚未核验，软件 MIT License 不替代第三方美术授权。
