@@ -4,55 +4,37 @@
     {
       "id": "workbench-a",
       "runtime": "docs/design/yanling-protocol/concepts/workbench-a.png",
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "require_transparency": false
     },
     {
       "id": "workbench-b",
       "runtime": "docs/design/yanling-protocol/concepts/workbench-b.png",
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "require_transparency": false
     },
     {
       "id": "login",
       "runtime": "docs/design/yanling-protocol/concepts/login.png",
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "require_transparency": false
     },
     {
       "id": "conversation",
       "runtime": "docs/design/yanling-protocol/concepts/conversation.png",
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "require_transparency": false
     },
     {
       "id": "light-workbench",
       "runtime": "docs/design/yanling-protocol/concepts/light-workbench.png",
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "require_transparency": false
     },
     {
       "id": "mobile",
       "runtime": "docs/design/yanling-protocol/concepts/mobile.png",
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "require_transparency": false
     }
   ]

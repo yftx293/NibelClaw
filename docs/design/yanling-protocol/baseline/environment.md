@@ -4,14 +4,14 @@
 
 ## 分支与成果保存
 
-| 项目 | 实际结果 |
-| --- | --- |
-| 先前基点 | `12300dbae96a7767a0726e490f515c1597d0536b` |
+| 项目         | 实际结果                                                             |
+| ------------ | -------------------------------------------------------------------- |
+| 先前基点     | `12300dbae96a7767a0726e490f515c1597d0536b`                           |
 | 原分支保存点 | `codex/frontend-cobalt` → `5be804bef3fdeea872d6ab67f401efb100e9ecd8` |
-| 保存内容 | 68 个既有前端、设计、测试文件，加 1 个清单文件；总计 69 个文件 |
-| 新分支 | `codex/yanling-protocol-redesign`，从保存点创建 |
-| 原始文件校验 | 文档进度更新前复核 68/68 个文件的 SHA-256，与保存前清单一致 |
-| 远端 | 仍为 `https://github.com/yftx293/miniclaw.git`；本阶段未推送 |
+| 保存内容     | 68 个既有前端、设计、测试文件，加 1 个清单文件；总计 69 个文件       |
+| 新分支       | `codex/yanling-protocol-redesign`，从保存点创建                      |
+| 原始文件校验 | 文档进度更新前复核 68/68 个文件的 SHA-256，与保存前清单一致          |
+| 远端         | 仍为 `https://github.com/yftx293/miniclaw.git`；本阶段未推送         |
 
 逐项路径、字节数和保存前哈希见 [checkpoint-files.json](checkpoint-files.json)。该清单记录文件原始字节；Git 的换行归一化与工作区原始字节是不同概念。仅对明确清单执行暂存，未使用 `git add -A`。
 
@@ -21,13 +21,13 @@
 
 Windows x64；Node.js `24.14.0`；npm `11.9.0`；Git `2.53.0.windows.2`；Vite `6.4.3`；Vitest `4.1.8`；Playwright `1.62.1`；系统 Chrome `155.0.8059.82`。
 
-| 服务 | 实际位置／地址 | 隔离方式 |
-| --- | --- | --- |
-| 后端入口 | `D:\miniclaw\dist\index.js`；端口 `3107` | 使用本次构建后的生产后端入口 |
-| 后端 cwd | `D:\miniclaw\data\yanling-phase0-runtime` | 全新目录，不读取仓库根 `.env` |
-| 测试数据库 | 上述 cwd 下的 `data/db/messages.db` | 与根目录运行数据分离 |
-| 前端 | `http://127.0.0.1:5173` | API/WS 显式代理到本次后端 `3107` |
-| 浏览器 | 独立无头 Chrome Context | 与用户的浏览器登录、Cookie 和 localStorage 分离 |
+| 服务       | 实际位置／地址                            | 隔离方式                                        |
+| ---------- | ----------------------------------------- | ----------------------------------------------- |
+| 后端入口   | `D:\miniclaw\dist\index.js`；端口 `3107`  | 使用本次构建后的生产后端入口                    |
+| 后端 cwd   | `D:\miniclaw\data\yanling-phase0-runtime` | 全新目录，不读取仓库根 `.env`                   |
+| 测试数据库 | 上述 cwd 下的 `data/db/messages.db`       | 与根目录运行数据分离                            |
+| 前端       | `http://127.0.0.1:5173`                   | API/WS 显式代理到本次后端 `3107`                |
+| 浏览器     | 独立无头 Chrome Context                   | 与用户的浏览器登录、Cookie 和 localStorage 分离 |
 
 启动检查确认：`load-env.ts` 从 cwd 读取 `.env`，`config.ts` 由 cwd 推导 `DATA_DIR`，`main()` 会迁移旧目录、恢复任务与渠道。故未直接在仓库根启动后端，也未假设存在 `DATA_DIR` 环境变量。
 
@@ -73,14 +73,14 @@ node docs/design/yanling-protocol/baseline/capture-runtime.mjs --initialize-isol
 
 ## 构建与测试结果
 
-| 检查 | 结果 | 边界／已知问题 |
-| --- | --- | --- |
-| `npm run build:all` | 通过 | 后端、Web、Runner 均退出 0；Web 保留大于 500kB 的 chunk 警告 |
-| `npm run desktop:typecheck` | 通过 | 仅类型检查；没有启动 Electron 或安装桌面包 |
-| 4 个相关 Vitest 文件 | 15/15 通过 | 外观配置、chat source、workspace-memory model、MemoryPage |
-| 既有 Playwright 全套 | 首次 24/25 通过 | 1 个浅色公共组件边框断言失败，不能表述为全套通过 |
-| 同一失败项定向复跑 | 1/1 通过 | 有时序敏感迹象，未确认根因，未改测试或产品代码 |
-| 文档一致性 | 通过，见本阶段最终检查 | 不是运行验证或视觉接受的替代 |
+| 检查                        | 结果                   | 边界／已知问题                                               |
+| --------------------------- | ---------------------- | ------------------------------------------------------------ |
+| `npm run build:all`         | 通过                   | 后端、Web、Runner 均退出 0；Web 保留大于 500kB 的 chunk 警告 |
+| `npm run desktop:typecheck` | 通过                   | 仅类型检查；没有启动 Electron 或安装桌面包                   |
+| 4 个相关 Vitest 文件        | 15/15 通过             | 外观配置、chat source、workspace-memory model、MemoryPage    |
+| 既有 Playwright 全套        | 首次 24/25 通过        | 1 个浅色公共组件边框断言失败，不能表述为全套通过             |
+| 同一失败项定向复跑          | 1/1 通过               | 有时序敏感迹象，未确认根因，未改测试或产品代码               |
+| 文档一致性                  | 通过，见本阶段最终检查 | 不是运行验证或视觉接受的替代                                 |
 
 首次失败位置：`web/tests/e2e/appearance.spec.ts:183`，错误输入框边框与普通框边框均读到 `rgb(213, 220, 230)`，触发 `expect(errorBorder).not.toBe(metrics.border)`。定向命令：`npm --prefix web run test:e2e -- appearance.spec.ts --grep '钴蓝公共组件 light'`。后续第 2 阶段处理错误/焦点样式时复核，保留断言意图，不通过移除检查制造成功。
 

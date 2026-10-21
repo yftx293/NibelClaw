@@ -20,14 +20,14 @@ describe('shared selection interaction states', () => {
     const trigger = componentSource(source, 'SelectTrigger', 'SelectContent');
     const item = componentSource(source, 'SelectItem', 'SelectSeparator');
 
-    expect(trigger).toContain('hover:bg-foreground/[0.04]');
+    expect(trigger).toContain('hover:bg-accent');
     expect(trigger).toContain('data-[state=open]:bg-foreground/[0.04]');
-    expect(trigger).toContain('focus-visible:ring-3');
+    expect(trigger).toContain('focus-visible:ring-2');
 
-    expect(item).toContain('hover:bg-foreground/[0.06]');
-    expect(item).toContain('focus:bg-foreground/[0.06]');
-    expect(item).toContain('data-[highlighted]:bg-foreground/[0.06]');
-    expect(item).toContain('active:bg-foreground/[0.1]');
+    expect(item).toContain('hover:bg-accent');
+    expect(item).toContain('focus:bg-accent');
+    expect(item).toContain('data-[highlighted]:bg-accent');
+    expect(item).toContain('active:bg-accent');
     expect(item).toContain('data-disabled:cursor-not-allowed');
   });
 

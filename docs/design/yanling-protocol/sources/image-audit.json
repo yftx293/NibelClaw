@@ -4,90 +4,54 @@
     {
       "id": "workbench-a",
       "ok": true,
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "frames": 1,
-      "alpha_range_first_frame": [
-        255,
-        255
-      ],
+      "alpha_range_first_frame": [255, 255],
       "format": "PNG",
       "runtime": "docs/design/yanling-protocol/concepts/workbench-a.png"
     },
     {
       "id": "workbench-b",
       "ok": true,
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "frames": 1,
-      "alpha_range_first_frame": [
-        255,
-        255
-      ],
+      "alpha_range_first_frame": [255, 255],
       "format": "PNG",
       "runtime": "docs/design/yanling-protocol/concepts/workbench-b.png"
     },
     {
       "id": "login",
       "ok": true,
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "frames": 1,
-      "alpha_range_first_frame": [
-        255,
-        255
-      ],
+      "alpha_range_first_frame": [255, 255],
       "format": "PNG",
       "runtime": "docs/design/yanling-protocol/concepts/login.png"
     },
     {
       "id": "conversation",
       "ok": true,
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "frames": 1,
-      "alpha_range_first_frame": [
-        255,
-        255
-      ],
+      "alpha_range_first_frame": [255, 255],
       "format": "PNG",
       "runtime": "docs/design/yanling-protocol/concepts/conversation.png"
     },
     {
       "id": "light-workbench",
       "ok": true,
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "frames": 1,
-      "alpha_range_first_frame": [
-        255,
-        255
-      ],
+      "alpha_range_first_frame": [255, 255],
       "format": "PNG",
       "runtime": "docs/design/yanling-protocol/concepts/light-workbench.png"
     },
     {
       "id": "mobile",
       "ok": true,
-      "size": [
-        1536,
-        1024
-      ],
+      "size": [1536, 1024],
       "frames": 1,
-      "alpha_range_first_frame": [
-        255,
-        255
-      ],
+      "alpha_range_first_frame": [255, 255],
       "format": "PNG",
       "runtime": "docs/design/yanling-protocol/concepts/mobile.png"
     }

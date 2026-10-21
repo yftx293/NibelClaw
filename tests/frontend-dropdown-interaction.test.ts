@@ -11,8 +11,8 @@ describe('dropdown menu interaction states', () => {
   test('shows the same selection feedback for hover and roving focus', () => {
     expect(source).toContain('hover:bg-accent');
     expect(source).toContain('data-[highlighted]:bg-accent');
-    expect(source).toContain('hover:shadow-md');
-    expect(source).toContain('data-[highlighted]:shadow-md');
+    expect(source).toContain('hover:text-accent-foreground');
+    expect(source).toContain('data-[highlighted]:text-accent-foreground');
   });
 
   test('keeps destructive items visually destructive when selected', () => {

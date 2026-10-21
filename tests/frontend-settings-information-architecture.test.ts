@@ -111,7 +111,7 @@ describe('settings information architecture', () => {
     expect(validTabs).toBeDefined();
     expect(validTabs).not.toContain("'automation'");
     expect(page).toContain("rawTabValue === 'automation' ? 'system'");
-    expect(system).toMatch(/Pi 运行时在上下文接近窗口\s+上限时自动压缩/);
+    expect(system).toMatch(/Pi\s+运行时在上下文接近窗口\s+上限时自动压缩/);
     expect(system).toMatch(/百分比与固定阈值仅作为历史兼容配置保留/);
     expect(system).toMatch(
       /当前目录同时作为提示词、Rules、Skills、MCP 与 Plugin\s+Marketplace\s+的来源/,

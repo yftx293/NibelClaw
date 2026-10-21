@@ -31,13 +31,15 @@ describe('product terminology', () => {
   });
 
   test('keeps Pi runtime and subagent terminology technically explicit', () => {
-    const login = read('web/src/pages/LoginPage.tsx');
+    const runtimeSettings = read(
+      'web/src/components/settings/SystemSettingsSection.tsx',
+    );
     const streaming = read('web/src/components/chat/StreamingDisplay.tsx');
     const workflow = read('web/src/components/chat/WorkflowRunCard.tsx');
     const tools = read('web/src/components/chat/ToolActivityCard.tsx');
     const readme = read('README.md');
 
-    expect(login).toContain('Powered by Pi Agent Runtime');
+    expect(runtimeSettings).toMatch(/Pi\s+运行时/);
     expect(streaming).toContain('子 Agent:');
     expect(workflow).toContain('个 Agent');
     expect(tools).toContain("case 'Agent':");
